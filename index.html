@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>인생게임 룰렛</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:#17324d;font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  background:linear-gradient(#7fd0f5 0 55%,#8fd46a 55%)fixed}
+main{max-width:940px;margin:auto;padding:20px 16px 32px;display:grid;gap:32px 36px;justify-items:center;align-items:center}
+h1{margin:0;font-size:clamp(1.6rem,6vw,2.3rem);font-weight:900}
+.stage{position:relative;width:min(100%,520px,72vh);min-width:260px;aspect-ratio:1}
+#wheel{width:100%;height:100%;display:block;border-radius:50%;cursor:pointer;touch-action:manipulation}
+.pin{position:absolute;left:50%;top:-20px;width:38px;height:50px;overflow:visible;transform:translateX(-50%);transform-origin:50% 20%;pointer-events:none}
+.panel{width:100%;max-width:340px;background:#fff;border-radius:20px;padding:20px;display:grid;gap:16px}
+#result{text-align:center;font-size:4.5rem;line-height:1.1;font-weight:900;min-height:5rem;font-variant-numeric:tabular-nums}
+#result.pop{animation:pop .45s}
+@keyframes pop{50%{transform:scale(1.3)}}
+button{font:inherit;font-weight:800;border:0;border-radius:12px;cursor:pointer;color:inherit}
+#spin{background:#e23b3b;color:#fff;font-size:1.4rem;padding:14px;box-shadow:0 5px 0 #a32222}
+#spin:active{transform:translateY(4px);box-shadow:0 1px 0 #a32222}
+button:disabled,input:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #17324d;outline-offset:3px}
+.range{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end}
+.range span{padding-bottom:12px}
+label{font-weight:700;font-size:.95rem}
+input[type=number]{display:block;width:100%;margin-top:4px;padding:9px;font:inherit;font-size:1.25rem;font-weight:800;text-align:center;border:2px solid #9db4c7;border-radius:10px;color:inherit;background:#fff}
+input[aria-invalid=true]{border-color:#c62828}
+#error{margin:0;color:#b71c1c;font-weight:700;font-size:.95rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.row button{background:#e5eef5;padding:8px 12px;font-size:.9rem}
+#history{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+#history li{background:#e5eef5;border-radius:8px;padding:4px 10px;font-weight:800}
+#history li:first-child{background:#ffd93b}
+@media(min-width:800px){main{grid-template-columns:1fr 340px;min-height:100vh;align-content:center}h1{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){#result.pop{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>인생게임 룰렛</h1>
+  <div class="stage">
+    <canvas id="wheel" aria-hidden="true"></canvas>
+    <svg class="pin" id="pin" viewBox="0 0 38 50" aria-hidden="true"><path d="M19 47 4 17a16 16 0 1 1 30 0Z" fill="#e23b3b" stroke="#fff" stroke-width="3"/><circle cx="19" cy="14" r="5" fill="#fff"/></svg>
+  </div>
+  <section class="panel">
+    <div id="result" role="status">?</div>
+    <button id="spin">돌리기</button>
+    <div class="range">
+      <label>최소<input id="min" type="number" step="1" value="1" aria-describedby="error"></label>
+      <span>~</span>
+      <label>최대<input id="max" type="number" step="1" value="10" aria-describedby="error"></label>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <div class="row">
+      <label><input id="sound" type="checkbox" checked> 효과음</label>
+      <button id="reset">1~10으로</button>
+    </div>
+    <div id="past" hidden>
+      <div class="row" style="margin-bottom:8px"><strong>지난 결과</strong><button id="clear">지우기</button></div>
+      <ol id="history"></ol>
+    </div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const COLORS = ['#e23b3b','#f58a1f','#ffd93b','#58b947','#1fa89a','#2f8fe0','#4a5bc4','#9450b5','#ee6fa5','#9a6a43'];
+const MAX_SLOTS = 100, LIMIT = 9999, TAU = Math.PI * 2;
+const canvas = $('wheel'), ctx = canvas.getContext('2d');
+let min = 1, max = 10, angle = 0, spinning = false, history = [], audio;
+
+const store = {
+  get(){ try { return JSON.parse(localStorage.getItem('life-roulette')) || {}; } catch { return {}; } },
+  set(){ try { localStorage.setItem('life-roulette', JSON.stringify({min, max, sound: $('sound').checked})); } catch {} }
+};
+const count = () => max - min + 1;
+
+function check(a, b){
+  if (![a, b].every(Number.isInteger)) return '최소와 최대에 정수를 입력하세요.';
+  if (Math.abs(a) > LIMIT || Math.abs(b) > LIMIT) return `-${LIMIT}부터 ${LIMIT}까지 입력할 수 있습니다.`;
+  if (a >= b) return '최대는 최소보다 커야 합니다.';
+  if (b - a + 1 > MAX_SLOTS) return `숫자는 한 번에 ${MAX_SLOTS}개까지 넣을 수 있습니다.`;
+  return '';
+}
+function applyRange(){
+  const a = $('min').valueAsNumber, b = $('max').valueAsNumber, err = check(a, b);
+  $('error').textContent = err; $('error').hidden = !err;
+  for (const id of ['min','max']) $(id).setAttribute('aria-invalid', !!err);
+  $('spin').disabled = !!err;
+  if (err || (a === min && b === max)) return;
+  min = a; max = b; angle = 0; $('result').textContent = '?';
+  store.set(); draw();
+}
+
+function color(i, n){
+  // 첫 칸과 마지막 칸이 같은 색으로 붙지 않게 한다
+  if (i === n - 1 && n > 1 && i % COLORS.length === 0) return COLORS[5];
+  return COLORS[i % COLORS.length];
+}
+function draw(){
+  const size = canvas.clientWidth, dpr = devicePixelRatio || 1, px = Math.round(size * dpr);
+  if (canvas.width !== px) canvas.width = canvas.height = px;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, size, size);
+  const n = count(), step = TAU / n, c = size / 2, R = c - 2, r = R * .91;
+  ctx.translate(c, c);
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.fill();
+  const digits = Math.max(String(min).length, String(max).length);
+  const font = Math.max(7, Math.min(size * .1, r * .84 * step * .8, r * .42 / (digits * .6)));
+  ctx.save(); ctx.rotate(angle - Math.PI / 2);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  ctx.font = `900 ${font}px sans-serif`;
+  // 칸이 좁으면 숫자를 바퀴살 방향으로 눕힌다
+  const sideways = ctx.measureText('0'.repeat(digits)).width > r * .75 * step * .85;
+  for (let i = 0; i < n; i++){
+    ctx.fillStyle = color(i, n);
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, r, (i - .5) * step, (i + .5) * step); ctx.fill();
+    if (n <= 50){ ctx.strokeStyle = '#fff'; ctx.lineWidth = n > 24 ? 1 : 3; ctx.stroke(); }
+    ctx.save(); ctx.rotate(i * step);
+    ctx.translate(sideways ? r * .97 - ctx.measureText(min + i).width / 2 : r * .78, 0);
+    if (!sideways) ctx.rotate(Math.PI / 2);
+    ctx.strokeStyle = '#17324d'; ctx.lineWidth = font * .2; ctx.strokeText(min + i, 0, 0);
+    ctx.fillStyle = '#fff'; ctx.fillText(min + i, 0, 0);
+    ctx.restore();
+  }
+  // 가운데 손잡이
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, r * .3, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#17324d';
+  for (let i = 0; i < 6; i++){ ctx.rotate(TAU / 6); ctx.beginPath(); ctx.roundRect(r * .06, -r * .03, r * .19, r * .06, r * .03); ctx.fill(); }
+  ctx.beginPath(); ctx.arc(0, 0, r * .11, 0, TAU); ctx.fill();
+  ctx.restore();
+}
+
+function beep(freq, len, delay = 0, vol = .08){
+  if (!$('sound').checked) return;
+  try {
+    audio ||= new AudioContext();
+    if (audio.state === 'suspended') audio.resume();
+    const t = audio.currentTime + delay, o = audio.createOscillator(), g = audio.createGain();
+    o.type = 'triangle'; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + len);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + len);
+  } catch {}
+}
+// 모든 숫자가 정확히 같은 확률로 나오도록 나머지 치우침을 버린다
+function randomInt(n){
+  const buf = new Uint32Array(1), cap = Math.floor(2 ** 32 / n) * n;
+  do crypto.getRandomValues(buf); while (buf[0] >= cap);
+  return buf[0] % n;
+}
+function lock(on){
+  spinning = on;
+  for (const id of ['spin','min','max','reset']) $(id).disabled = on;
+}
+function spin(){
+  if (spinning || $('spin').disabled) return;
+  lock(true);
+  const n = count(), step = TAU / n, pick = randomInt(n);
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const from = angle % TAU;
+  const offset = (Math.random() - .5) * .8 * step;
+  const target = ((-pick * step + offset - from) % TAU + TAU) % TAU;
+  const travel = target + TAU * (calm ? 0 : 5 + randomInt(3));
+  const time = calm ? 300 : 4200 + Math.random() * 1000;
+  const start = performance.now();
+  let slot = Math.floor(from / step + .5), lastTick = 0;
+  $('result').classList.remove('pop'); $('result').textContent = '…';
+  (function frame(now){
+    const p = Math.min(1, Math.max(0, (now - start) / time));
+    angle = from + travel * (1 - (1 - p) ** 3);
+    const s = Math.floor(angle / step + .5);
+    if (s !== slot && now - lastTick > 35 && !calm){
+      slot = s; lastTick = now; beep(900, .03);
+      $('pin').animate([{transform:'translateX(-50%) rotate(-14deg)'},{transform:'translateX(-50%)'}], 90);
+    }
+    draw();
+    if (p < 1) return requestAnimationFrame(frame);
+    finish(min + pick);
+  })(start);
+}
+function finish(value){
+  angle %= TAU;
+  $('result').textContent = value; $('result').classList.add('pop');
+  [523, 659, 784, 1047].forEach((f, i) => beep(f, .25, i * .09, .12));
+  history = [value, ...history].slice(0, 20); showHistory();
+  lock(false);
+}
+function showHistory(){
+  $('past').hidden = !history.length;
+  $('history').replaceChildren(...history.map(v => Object.assign(document.createElement('li'), {textContent: v})));
+}
+
+$('spin').onclick = canvas.onclick = spin;
+$('min').oninput = $('max').oninput = applyRange;
+$('reset').onclick = () => { $('min').value = 1; $('max').value = 10; applyRange(); };
+$('clear').onclick = () => { history = []; showHistory(); };
+$('sound').onchange = store.set;
+addEventListener('keydown', e => {
+  if (e.code === 'Space' && !e.repeat && !e.target.closest('button,input')){ e.preventDefault(); spin(); }
+});
+new ResizeObserver(draw).observe(canvas);
+
+const saved = store.get();
+if (!check(saved.min, saved.max)){ $('min').value = saved.min; $('max').value = saved.max; }
+if (saved.sound === false) $('sound').checked = false;
+applyRange(); draw();
+</script>
+</body>
+</html>
