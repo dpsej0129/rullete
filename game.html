@@ -133,6 +133,7 @@ input[type=text],input[type=number],select{width:100%;padding:9px 10px;border:2p
 .pad{background:var(--c);color:#fff;border-radius:16px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr 1fr;align-items:center;column-gap:10px;padding:6px 14px;text-align:left;box-shadow:inset 0 -8px 0 rgba(4,22,34,.28);touch-action:none;min-width:0;overflow:hidden;position:relative}
 .pad.down{box-shadow:inset 0 5px 0 rgba(4,22,34,.35);filter:brightness(1.15)}.pad canvas{grid-row:1/3;width:58px;height:62px;pointer-events:none;background:rgba(255,255,255,.9);border-radius:14px}.pad b{font-weight:900;font-size:1.1rem;align-self:end;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pad small{font-weight:800;font-size:.95rem;align-self:start;min-height:1.5em;white-space:nowrap}
 .pad[data-k] small{max-width:100%;font-size:.88rem}.pad[data-k=good] small{background:#fff;color:var(--up);border-radius:6px;padding:0 7px;justify-self:start}.pad[data-k=bad] small{background:#fff;color:var(--down);border-radius:6px;padding:0 7px;justify-self:start}
+@media(max-height:500px){#pChips .chip{padding-top:2px;padding-bottom:2px}}
 @media(max-width:430px){.pad{padding:6px 9px;column-gap:8px}.pad canvas{width:46px;height:50px}.pad small{font-size:.86rem}}
 @media(orientation:landscape) and (min-height:501px){.pad canvas{width:104px!important;height:113px!important}.pad b{font-size:1.25rem}.pad small{font-size:1.05rem}}
 .pad kbd{display:none;position:absolute;right:8px;top:8px;background:rgba(255,255,255,.92);color:var(--ink);border-radius:6px;padding:0 9px;font:800 .9rem/1.6 inherit}@media(hover:hover) and (pointer:fine){.pad kbd{display:block}}
@@ -147,8 +148,8 @@ input[type=text],input[type=number],select{width:100%;padding:9px 10px;border:2p
 #btns.roll{grid-template-columns:repeat(var(--k),minmax(0,1fr));gap:8px}#btns.roll>:first-child{grid-column:1/-1}#btns.roll>:not(:first-child){padding:7px 10px 9px;font-size:.98rem;line-height:1.3;text-align:center}#btns.roll>:not(:first-child) small{font-size:.8rem;line-height:1.3}
 @media(orientation:portrait){#panel:has(#ring:not([hidden])) #scene:not(.tall) #pKind{display:none}}
 .chip.wide{display:grid;grid-template-columns:1fr auto;width:100%;border-radius:12px;padding:8px 14px;gap:0 10px;text-align:left}.chip.wide small{grid-column:1/-1;font-weight:600;font-size:.86rem}
-@media(orientation:portrait) and (max-height:700px){#game:has(.wayed){grid-template-rows:auto minmax(0,1fr) 302px}.wayed #scene{display:none}}
-.windy #scene{display:none}@media(orientation:portrait){#panel:has(#btns.roll>:nth-child(2)) #ring:not(.has) #dial{width:clamp(104px,17dvh,230px)}}
+@media(orientation:portrait) and (max-height:700px){#game:has(.wayed){grid-template-rows:auto minmax(0,1fr) 314px}.wayed #scene{display:none}}
+.windy #scene{display:none}.windy #peek span{font-size:0}.windy #peek span b{font-size:.95rem}@media(orientation:portrait){#panel:has(#btns.roll>:nth-child(2)) #ring:not(.has) #dial{width:clamp(104px,17dvh,230px)}}
 @media(max-height:700px),(max-height:500px) and (orientation:landscape){#btns.roll>:not(:first-child){padding:6px 8px 8px}#btns.roll>:not(:first-child) small{display:none}}
 @media(max-height:500px) and (orientation:landscape){#panel:has(#btns.roll>:nth-child(2)) #ring:not(.has) #dial{width:128px}}
 .btn.gust{background:var(--c);color:#fff}.btn.gust small{color:#fff}
@@ -185,7 +186,7 @@ input[type=text],input[type=number],select{width:100%;padding:9px 10px;border:2p
 
 .bare #btns.many{grid-template-columns:1fr 1fr}.bare #btns.many .btn:last-child:nth-child(odd){grid-column:1/-1}.bare .chips{gap:4px}.bare .chip{padding:2px 8px;font-size:.86rem}
 @media(max-height:700px){.btn.now{font-size:1.25rem;padding:4px 12px}}
-@media(max-height:700px){#btns.many:has(>:nth-child(7)){gap:6px}#btns.many:has(>:nth-child(7)) .btn{padding:3px 11px}#panel:has(#btns>:nth-child(7)) #pText{display:none}}@media(max-height:500px){#panel:has(#peek:not([hidden])) #pText{display:none}}
+@media(max-height:700px){#btns.many:has(>:nth-child(7)){gap:6px}#btns.many:has(>:nth-child(7)) .btn{padding:3px 8px 3px 14px}#btns.many:has(>:nth-child(7)) small{letter-spacing:-.03em}#panel:has(#btns>:nth-child(7)) #pText{display:none}}@media(max-height:500px){#panel:has(#peek:not([hidden])) #pText{display:none}}
 #pState i{display:none;font-style:normal}#pState u{text-decoration:none}
 @media(orientation:portrait){#pState i{display:block}#scene:not(.tall) #pState u{display:none}#scene:not(.tall) #pState i{overflow:hidden;text-overflow:ellipsis}#scene.tall .plate{top:10px;bottom:auto;left:0;border-radius:0 9px 9px 0;max-width:72%}#scene.tall #pKind{left:auto;right:10px;top:10px;font-size:.9rem;padding:3px 10px}}
 .tag .nm span{overflow:hidden;text-overflow:ellipsis}
@@ -2304,7 +2305,7 @@ async function pickWay(p, list, title, text){
   aim = ways.map((x, i) => ({id: x.id, c: WAYCOL[i % 8], t: x.d})); stage = mine(p); setPanel(p, {title, text}); $('panel').classList.add(ways.length > 4 ? 'windy' : 'wayed');
   const {w, h} = view(), dx = Math.max(...xs) - Math.min(...xs), dy = Math.max(...ys) - Math.min(...ys), z = Math.min(baseZoom(), w / (dx + 200), Math.max(90, h - 62) / (dy + 170)); await glide((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2 - 14 - 28 / z, z, 320);
   const val = ways.map(x => { const own = G.shops[x.id]; return tileValue(p, MAP.nodes[x.id].type) + x.pays * 4 - (own != null && own !== p.i ? 2 : 0) + randomInt(200) / 100; });
-  const guess = peek(p, ways), i = await choose(p, ways.map((x, i) => { const n = MAP.nodes[x.id], own = G.shops[x.id], who = G.players.find(q => q !== p && q.at === x.id && x.id && p.met !== G.stage), more = [x.lane != null && ERAS[G.stage].lanes[x.lane].n, x.pays && `월급 ${x.pays}번 지나감`, own != null && (own === p.i ? '내 가게' : `${G.players[own].name}님 가게`), who && `${josa(who.name, '과', '와')} 마주침`].filter(Boolean).join(', '); return {l: `${x.d}칸 · ${KINDS[n.type][1]}`, dot: WAYCOL[i % 8], d: more || (ways.length > 4 ? '' : KINDS[n.type][2]), slow: G.players.some(q => q !== p && !q.cpu) ? 1700 : 0}; }), val.indexOf(Math.max(...val)));
+  const many = ways.length > 4, guess = peek(p, ways), i = await choose(p, ways.map((x, i) => { const n = MAP.nodes[x.id], own = G.shops[x.id], who = G.players.find(q => q !== p && q.at === x.id && x.id && p.met !== G.stage), more = [x.lane != null && ERAS[G.stage].lanes[x.lane].n, x.pays && (many ? '월급' : `월급 ${x.pays}번 지나감`), own != null && (own === p.i ? '내 가게' : many ? '남의 가게' : `${G.players[own].name}님 가게`), who && (many ? '만남' : `${josa(who.name, '과', '와')} 마주침`)].filter(Boolean).join(', '); return {l: `${x.d}칸 · ${KINDS[n.type][1]}`, dot: WAYCOL[i % 8], d: more || (ways.length > 3 ? '' : KINDS[n.type][2].split('. ')[0]), slow: G.players.some(q => q !== p && !q.cpu) ? 1700 : 0}; }), val.indexOf(Math.max(...val)));
   guess.settle(i, p);
   aim = [aim[i]]; $('btns').replaceChildren(); return ways[i];
 }
