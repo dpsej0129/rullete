@@ -105,7 +105,7 @@ input[type=text],input[type=number],select{width:100%;padding:9px 10px;border:2p
 .delta.bad{color:var(--down)}
 @keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.08)}}
 .chip{padding:4px 10px;border-radius:8px;font-weight:800;background:#d8eee0;color:#0d5a34}
-.chip.bad{background:#fadbd2;color:#8c2a10}
+.chip.bad{background:#fadbd2;color:#8c2a10}.chip.seed{background:#f6dcea;color:#8a2059}
 #ring{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;justify-items:center;flex:none}
 #dial{width:300px;aspect-ratio:1;touch-action:none;cursor:pointer}#ring.has #dial{width:200px}
 .bets{display:grid;justify-items:center;line-height:1.25}.bets b{font-weight:900}.bets small{font-weight:800;font-size:.82rem;white-space:nowrap}.bets .up{color:var(--up)}.bets .down{color:var(--down)}.bets div{display:grid;gap:5px;margin-top:7px}
@@ -124,6 +124,18 @@ input[type=text],input[type=number],select{width:100%;padding:9px 10px;border:2p
 .party .who{display:flex;justify-content:center}.party canvas{height:min(46vh,380px);max-width:48vw;object-fit:contain;margin:0 -3vw;animation:hop .55s ease-out 3}.party canvas+canvas{animation-delay:.14s}
 @keyframes hop{40%{transform:translateY(-34px) rotate(-3deg)}}
 .conf{position:absolute;top:-24px;width:11px;height:17px;pointer-events:none;z-index:7;animation:conf 2.5s linear both}@keyframes conf{100%{transform:translate(var(--x),112vh) rotate(var(--r))}}
+.arena{position:fixed;inset:0;z-index:4;display:grid;background:var(--deep);gap:6px;padding:6px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;grid-template:"h h" auto "y y" minmax(0,1fr) "a b" 118px/1fr 1fr}
+.arena.p0{grid-template:"h" auto "y" minmax(0,1fr)/1fr}.arena.p1{grid-template:"h" auto "y" minmax(0,1fr) "a" 118px/1fr}.arena.p3{grid-template:"h h" auto "c c" 104px "y y" minmax(0,1fr) "a b" 104px/1fr 1fr}.arena.p4{grid-template:"h h" auto "c d" 104px "y y" minmax(0,1fr) "a b" 104px/1fr 1fr}
+.ahead{grid-area:h;color:#fff;text-align:center;padding:4px 8px;line-height:1.35}.ahead b{display:block;font-size:1.3rem;font-weight:900;color:var(--lamp)}.ahead span{font-size:.92rem;display:block;min-height:2.7em;text-wrap:balance}
+.yard{grid-area:y;width:100%;height:100%;min-height:0;border-radius:12px;display:block}
+.pad{background:var(--c);color:#fff;border-radius:16px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr 1fr;align-items:center;column-gap:10px;padding:6px 14px;text-align:left;box-shadow:inset 0 -8px 0 rgba(4,22,34,.28);touch-action:none;min-width:0;overflow:hidden;position:relative}
+.pad.down{box-shadow:inset 0 5px 0 rgba(4,22,34,.35);filter:brightness(1.15)}.pad canvas{grid-row:1/3;width:58px;height:62px;pointer-events:none}.pad b{font-weight:900;font-size:1.1rem;align-self:end;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pad small{font-weight:800;font-size:.95rem;align-self:start;min-height:1.5em;white-space:nowrap}
+.pad[data-k=good] small{background:#fff;color:var(--up);border-radius:6px;padding:0 7px;justify-self:start}.pad[data-k=bad] small{background:#fff;color:var(--down);border-radius:6px;padding:0 7px;justify-self:start}
+@media(orientation:landscape) and (min-height:501px){.pad canvas{width:104px!important;height:113px!important}.pad b{font-size:1.25rem}.pad small{font-size:1.05rem}}
+.pad kbd{display:none;position:absolute;right:8px;top:8px;background:rgba(255,255,255,.92);color:var(--ink);border-radius:6px;padding:0 9px;font:800 .9rem/1.6 inherit}@media(hover:hover) and (pointer:fine){.pad kbd{display:block}}
+@media(orientation:landscape){.arena{grid-template:"h h h" auto "a y b" minmax(0,1fr)/clamp(104px,15vw,200px) minmax(0,1fr) clamp(104px,15vw,200px)}.arena.p1{grid-template:"h h" auto "y a" minmax(0,1fr)/minmax(0,1fr) clamp(104px,15vw,200px)}.arena.p3{grid-template:"h h h" auto "a y b" minmax(0,1fr) "c y b" minmax(0,1fr)/clamp(104px,15vw,200px) minmax(0,1fr) clamp(104px,15vw,200px)}.arena.p4{grid-template:"h h h" auto "a y b" minmax(0,1fr) "c y d" minmax(0,1fr)/clamp(104px,15vw,200px) minmax(0,1fr) clamp(104px,15vw,200px)}
+.pad{grid-template:auto auto auto/1fr;justify-items:center;align-content:center;text-align:center;padding:8px}.pad canvas{grid-row:auto}.pad b,.pad small{max-width:100%}.pad[data-k] small{justify-self:center!important}.ahead span{min-height:1.35em}}
+@media(max-height:500px){.ahead{display:flex;gap:12px;align-items:baseline;justify-content:center}.ahead b{font-size:1.05rem;white-space:nowrap}.ahead span{font-size:.8rem;text-align:left}.pad canvas{width:44px;height:47px}.pad b{font-size:.95rem}.pad small{font-size:.82rem}}
 #btns{display:grid;gap:10px;padding-bottom:4px}
 @media(orientation:landscape){#btns{margin-top:4px}}
 @media(orientation:portrait){
@@ -170,12 +182,15 @@ input[type=text],input[type=number],select{width:100%;padding:9px 10px;border:2p
 .step{flex:1;max-width:180px;min-width:0;text-align:center;color:#fff}
 .step canvas{width:min(100%,124px);display:block;margin:0 auto -9px;transition:opacity .3s}.step .sum{white-space:nowrap;font-size:clamp(.72rem,3.1vw,1.02rem);letter-spacing:-.02em}
 .podium{height:clamp(290px,45vh,390px);cursor:pointer}@media(orientation:landscape){.podium{height:clamp(290px,51vh,430px)}}.step.wait .block{height:0;padding:0;opacity:0}.step.wait canvas{opacity:.25}.champ canvas{animation:hop .6s ease-out infinite}
-#end h2{min-height:2.6em;display:grid;align-content:center}.soon .two,.soon .ledger{visibility:hidden}
+#end h2{min-height:2.6em;display:grid;align-content:center}.soon .two,.soon .ledger,.soon .album{visibility:hidden}
 #end h2 span{display:block;color:var(--lamp);white-space:nowrap}
 .block{background:var(--c);border-radius:10px 10px 0 0;height:calc(clamp(150px,27vh,215px)*var(--n));overflow:hidden;padding:12px 2px 4px;transition:height .55s cubic-bezier(.2,.9,.3,1.15),opacity .2s;box-shadow:inset 0 9px 0 rgba(255,255,255,.28);display:flex;flex-direction:column;justify-content:flex-start;line-height:1.3}
 .block b{font-size:clamp(1.3rem,5vw,1.9rem);font-weight:900}
 .block span{font-weight:700;font-size:clamp(.78rem,3vw,1rem)}
 @media(max-height:500px) and (orientation:landscape){#end{padding-top:8px}#end .wrap{gap:10px}#end h2{min-height:1.3em;display:block;font-size:1.4rem}#end h2 span{display:inline;margin-left:10px}.podium{height:236px}.block{height:calc(56px + 64px*var(--n));padding-top:9px}.block b{font-size:1.1rem;line-height:1.2}.step canvas{width:82px}}
+.album{background:var(--paper);border-radius:14px;padding:16px 18px;display:grid;gap:20px}.album h3{margin:0;font-size:1.3rem;font-weight:900}.album section>b{font-size:1.1rem;font-weight:900;color:var(--c)}.album p{margin:0 0 10px;color:var(--soft);font-size:.95rem}
+.shots{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.shots figure{margin:0;background:#fff;padding:7px 7px 9px;box-shadow:0 2px 7px rgba(8,30,44,.22);border-radius:3px;min-width:0}.shots figure:nth-child(odd){transform:rotate(-1.6deg)}.shots figure:nth-child(even){transform:rotate(1.4deg)}.shots canvas{width:100%;display:block;border-radius:2px}.shots figcaption{font-weight:800;font-size:.88rem;line-height:1.3;padding-top:6px;text-align:center;text-wrap:balance}.shots small{display:block;color:var(--soft);font-weight:700;font-size:.78rem}
+@media(max-width:620px){.shots{grid-template-columns:repeat(6,1fr)}.shots figure{grid-column:span 2}.shots figure:nth-child(-n+2){grid-column:span 3}}
 .ledger{background:var(--paper);border-radius:14px;padding:6px 18px}
 .ledger summary,#more summary{cursor:pointer;font-weight:800;padding:8px 0}#more{border-top:2px solid var(--line);border-bottom:2px solid var(--line)}#more[open]{padding-bottom:14px}#more fieldset{margin-top:10px}#more summary span{float:right;font-weight:600;color:var(--soft);font-size:.86rem;padding-top:.15em}
 .ledger article{padding:14px 0;border-bottom:2px solid var(--line);display:grid;gap:3px}
@@ -606,6 +621,7 @@ const KINDS = {
   grow: ['#4c9a2a', '자기 계발', '체력, 지혜, 끼 중 하나를 골라 키워요.'],
   family: ['#b8337c', '가족', '아이를 맞이하거나 가족과 일을 벌여요. 혼자라면 나를 위한 시간을 보내요.'],
   hobby: ['#8e44ad', '취미', '갈고닦은 능력으로 돈을 벌어요.'],
+  echo: ['#b8337c', '그때 그 일', '예전에 고른 일이 돌아와요.'],
   home: ['#10283a', '출발점', '한 바퀴 돌 때마다 보너스를 받아요.'],
 };
 const PROP_OF = {pay: 'bills', grow: 'sprout', friend: 'dice', pal: 'ball', shop: 'sign', promo: 'medal', home: 'light', love: 'heart', club: 'cap', family: 'stroller', hobby: 'palette'};
@@ -738,7 +754,7 @@ const sfx = {
   good: () => [523, 659, 784].forEach((f, i) => tone(f, .2, i * .08)), bad: () => { tone(300, .2); tone(220, .3, .14); },
   end: () => [523, 659, 784, 1047, 784, 1047].forEach((f, i) => tone(f, .3, i * .14, .09)),
 };
-const SAVE = 'rolling-life-3';
+const SAVE = 'rolling-life-4';
 const store = {
   get: () => { try { const g = JSON.parse(localStorage.getItem(SAVE)); return g && g.players ? g : null; } catch { return null; } },
   // 차례가 시작될 때의 판(snap)과 그 뒤에 고른 것(done)을 함께 적어, 결과를 보고 되돌릴 수 없게 한다
@@ -1158,7 +1174,7 @@ function choose(p, buttons, ai = 0){
     else if (keyed) bs.find(b => !b.disabled)?.focus({preventScroll: true});
   }));
 }
-async function say(p, title, text, chips = [], label = '다음'){ chips = [...chips, ...pending]; pending = []; setPanel(p, {title, text, chips}); await choose(p, [{l: label, main: 1}]); }
+async function say(p, title, text, chips = [], label = '다음'){ snapPhoto(p, title); chips = [...chips, ...pending]; pending = []; setPanel(p, {title, text, chips}); await choose(p, [{l: label, main: 1}]); }
 function winLine(p, s, base){ const n = G.max - G.min + 1, k = clamp(Math.round((base - .2 + .06 * p[s]) * n), 1, n - 1); return {from: G.max - k + 1, pct: Math.round(k / n * 100)}; }
 const YES = ['성공!', '해냈다!', '됐다!', '이게 되네!'], NO = ['아깝다!', '이런!', '아이고…', '오늘은 아닌가 봐요'];
 // 도전하기 전에 구경하는 사람들이 고른다. 응원은 성공하면 돌리는 사람과 함께 벌고, 설마는 실패하면 크게 벌지만 틀리면 잃는다
@@ -1203,7 +1219,7 @@ async function handoff(p){
 }
 function confetti(box, n = 44){ if (calm.matches) return; for (let i = 0; i < n; i++){ const s = el('i', {className: 'conf'}); s.style.cssText = `left:${Math.random() * 100}%;background:${['#ffc531', '#e2502f', '#7cc6de', '#fff', '#4c9a2a', '#f58aa9'][i % 6]};--x:${Math.random() * 160 - 80}px;--r:${Math.random() * 900 - 450}deg;animation-delay:${Math.random() * .5}s`; box.append(s); setTimeout(() => s.remove(), 3200); } }
 async function celebrate(p, title, sub = '', mate = null){
-  if (fast()) return; const r = Math.min(G.stage, 4);
+  heat = 6; if (fast()) return; const r = Math.min(G.stage, 4);
   const box = el('div', {className: 'party'}, el('b', {textContent: title}), el('div', {className: 'who'}, cutout(lookOf(p.i), r, 'good'), ...(mate !== null ? [cutout(MATES[mate], r, 'good')] : [])), el('span', {textContent: sub}));
   box.style.setProperty('--c', COLORS[p.i]); $('game').append(box); confetti(box); sfx.end();
   await live(new Promise(ok => { setTimeout(() => { box.onclick = ok; }, 350); setTimeout(ok, 2100 * pace()); })); box.remove();
@@ -1233,7 +1249,15 @@ function apply(p, fx, chips = [], who = '', src = 'event'){
   tags(); return chips;
 }
 const worth = (fx, r = 0) => !fx ? 0 : (fx.m || 0) + [300, 260, 220, 110, 30][r] * ((fx.st || 0) + (fx.wi || 0) + (fx.ch || 0)) + 160 * (fx.cl || 0) + 170 * (fx.lo || 0) - [100, 100, 350, 600, 700][r] * (fx.skip || 0) + 20 * (fx.mv || 0) + (fx.each || 0) * (G.players.length - 1) + (fx.top || 0) - (fx.low || 0);
-function remember(p, t){ p.log.push(t); }
+function remember(p, t){ p.log.push(t); heat = Math.max(heat, 4); }
+// 시기마다 가장 뜨거웠던 순간 하나를 사진으로 남겨 결과 화면의 사진첩에 붙인다
+let heat = 0;
+function snapPhoto(p, t){ const r = G.stage, w = heat || 1; heat = 0; if (r > 4 || w < (p.shots[r]?.w || 0)) return; p.shots[r] = {w, t, k: stage.prop, f: w >= 5 ? 'good' : stage.mood || '', ...(stage.rival != null ? {q: stage.rival} : stage.mate != null ? {h: stage.mate} : {})}; }
+function photo(p, r){
+  const v = el('canvas', {width: 300, height: 240}), c = v.getContext('2d'), s = p.shots[r]; field(c, 300, 240, r, .62); const pal = s.q != null ? lookOf(s.q) : s.h != null ? MATES[s.h] : null;
+  put(c, 226, 122, 1, () => { c.rotate(.06); prop(c, s.k, 118); }); put(c, pal ? 62 : 82, 226, pal ? 2 : 2.4, () => doll(c, p.i, r, s.f)); if (pal) put(c, 142, 228, 2, () => figure(c, pal, r, s.q != null ? {good: 'bad', bad: 'good'}[s.f] : s.f));
+  return el('figure', {}, v, el('figcaption', {}, el('small', {textContent: ERAS[r].n}), s.t));
+}
 function draw(key){ if (!G.decks[key]?.length) G.decks[key] = shuffle(DECK[key].map((_, i) => i)); return DECK[key][G.decks[key].pop()]; }
 
 const shown = []; let tagRun = 0;
@@ -1254,7 +1278,7 @@ function tags(){
 }
 function eraBar(){
   const s = Math.min(G.stage, 4), n = G.turns[s];
-  $('era').replaceChildren(el('b', {textContent: ERAS[s].n}), el('span', {textContent: G.phase === 'play' ? `${Math.min(G.round + 1, n)} / ${n}턴` : G.phase === 'intro' ? '시작' : G.phase === 'feast' ? '행사' : G.phase === 'final' ? '마지막 승부' : '마무리'}), el('div', {className: 'pips'}, ...ERAS.map((_, i) => el('i', {className: i < s ? 'done' : i === s ? 'now' : ''}))));
+  $('era').replaceChildren(el('b', {textContent: ERAS[s].n}), el('span', {textContent: G.phase === 'play' ? `${Math.min(G.round + 1, n)} / ${n}턴` : G.phase === 'intro' ? '시작' : G.phase === 'feast' ? '행사' : G.phase === 'fun' ? '다 함께 놀기' : G.phase === 'final' ? '마지막 승부' : '마무리'}), el('div', {className: 'pips'}, ...ERAS.map((_, i) => el('i', {className: i < s ? 'done' : i === s ? 'now' : ''}))));
 }
 
 /* ───────────── 칸마다 일어나는 일 ───────────── */
@@ -1297,14 +1321,72 @@ async function move(p, steps){
   }
   aim = null; redraw(); await focus(p, 220); return note;
 }
-async function growPick(p, title, text, opts, amount = 1){
+async function growPick(p, title, text, opts, amount = 1, tag = ''){
   setPanel(p, {title, text}); const j = JOBS[p.job], main = j ? j.s : STATS.reduce((a, s) => p[s] > p[a] ? s : a);
-  const i = await choose(p, STATS.map((s, k) => ({l: opts ? opts[k][0] : `${STAT[s]} 키우기`, d: opts ? opts[k][1] : p[s] >= MAXSTAT ? `이미 최고예요. 대신 ${fmt(SPARE[G.stage])}` : `지금 ${p[s]} → ${p[s] + 1}`})), randomInt(3) ? STATS.indexOf(main) : randomInt(3));
-  return apply(p, {[STATS[i]]: amount});
+  const i = await choose(p, STATS.map((s, k) => ({l: opts ? opts[k][0] : `${STAT[s]} 키우기`, d: opts ? opts[k][1] : p[s] >= MAXSTAT ? `이미 최고예요. 대신 ${fmt(SPARE[G.stage])}` : `지금 ${p[s]} → ${p[s] + 1}`})), randomInt(3) && p[main] ? STATS.indexOf(main) : randomInt(3));
+  plant(p, tag, i); return apply(p, {[STATS[i]]: amount});
 }
 async function check(p, s, base, title, opt = {}){ const {from} = winLine(p, s, base); return await spin(p, title, `${from === G.max ? josa(G.max, '이', '가') + ' 나오면' : from + ' 이상이면'} 성공! (${STAT[s]} ${p[s]})`, from, {bets: 1, ...opt}) >= from; }
+/* ───────────── 메아리: 어릴 때 한 일이 훗날 돌아온다 ───────────── */
+// ECHO[사건 이름][고른 것] = [돌아오는 시기, 그림, 제목, 글, 효과]. 'x'가 붙으면 도전에 실패했을 때다
+const ECHO = {
+  '돌잡이': {
+    0: [4, 'medal', '돌잡이 실타래', '다락에서 돌잡이 때 쥔 실타래가 나왔다. 장수하는 집의 보물이라며 박물관이 사 갔다.', {m: 700}],
+    1: [3, 'palette', '돌잡이 붓', '돌잡이 때 쥔 붓으로 간판을 하나 써 주었다. 온 골목이 줄을 섰다.', {m: 550}],
+    2: [2, 'note', '돌잡이 방울', '돌잡이 때 쥔 방울을 흔들었더니 거리가 무대가 되었다. 모자에 동전이 가득 찼다.', {m: 380}]},
+  '동네 학예회': {
+    '0': [2, 'mask', '그날의 주인공', '학예회를 기억하는 감독이 찾아왔다. "그때 그 아이 맞죠?" 광고를 찍었다.', {m: 420}],
+    '0x': [3, 'mic', '세 번의 인사', '대사를 잊고 인사만 한 날이 온 섬의 유행이 되었다. 인사 노래로 저작권료를 받았다.', {m: 650}],
+    '1': [3, 'sprout', '나무 3번', '가만히 서 있던 실력으로 거리 동상 공연을 했다. 관광객이 줄을 섰다.', {m: 480}]},
+  '나무에 걸린 연': {
+    '0': [3, 'kite', '꼭대기에서 본 풍경', '연을 꺼내러 올라가 본 그 풍경을 기억해 전망대 자리를 짚어 냈다.', {m: 600}],
+    '0x': [2, 'kite', '찢어진 바지', '그때 찢어진 바지를 기운 무늬가 유행이 되었다.', {m: 330}],
+    '1': [2, 'light', '빗자루 세 개', '등대 전구를 갈 긴 막대가 없단다. 이어 붙이는 건 자신 있다.', {m: 300}]},
+  '수수께끼 할아버지': {
+    '0': [3, 'riddle', '할아버지의 유산', '"내일을 맞힌 아이에게." 수수께끼 할아버지가 편지와 봉투를 남겼다.', {m: 800}],
+    '0x': [3, 'riddle', '드디어 온 내일', '이제는 답을 안다. 할아버지를 찾아가 둘이 한참을 웃었다.', {m: 350, wi: 1}],
+    '1': [2, 'riddle', '엉뚱한 답', '할아버지가 온 섬에 그 답을 퍼뜨렸다. 엉뚱한 상상 대회에 초대받아 상금을 탔다.', {m: 350}]},
+  '이사 온 아이': {
+    '0': [3, 'ship', '달걀말이의 답장', '도시락을 나눠 먹은 그 아이가 선장이 되어 돌아왔다. "한 번도 잊은 적 없어."', {m: 800}],
+    '1': [2, 'medal', '같이 뛰던 아이', '함께 결승선을 넘은 그 아이가 대표 선수가 되었다. 인터뷰에서 내 이름을 말했다.', {m: 420}],
+    '1x': [2, 'letter', '같은 자리의 흉터', '반창고를 나눠 붙인 그 아이에게서 편지가 왔다. 의사가 되었단다.', {m: 300, st: 1}]},
+  '두발자전거': {
+    '0': [2, 'bike', '아무도 잡지 않은 자전거', '그날처럼 뒤를 돌아보지 않고 달렸다. 섬 일주 대회 우승!', {m: 420}],
+    '0x': [2, 'bike', '그 덤불', '처음 넘어졌던 덤불 앞에서 또 넘어졌다. 그런데 누가 흘린 지갑이 있다. 사례금을 받았다.', {m: 300}],
+    '1': [3, 'note', '종소리 노래', '어릴 때 자전거 종으로 만든 노래가 섬 버스 안내음이 되었다.', {m: 550}]},
+  '체육대회': {
+    '0': [3, 'medal', '전설의 이어달리기', '반 바퀴를 뒤집은 그날의 영상이 다시 퍼졌다. 운동화 광고가 들어왔다.', {m: 750}],
+    '0x': [3, 'medal', '물병 든 주자', '바통 대신 물병을 들고 뛴 사진이 생수 광고가 되었다. 세상일은 모른다.', {m: 900}],
+    '1': [2, 'mic', '목소리로 흔든 깃발', '응원단 시절 목소리로 선착장 안내 방송을 맡았다.', {m: 330}]},
+  '기말고사': {
+    '0': [3, 'book', '게시판 맨 위의 이름', '전교 일등의 공책이 책으로 나왔다. 첫 장에 낙서가 그대로 실렸다.', {m: 650}],
+    '0x': [4, 'book', '한 칸씩 밀린 답', '한 칸씩 밀려 쓴 그 답안지로 복권 번호를 적었다. 이번에는 밀린 게 맞았다.', {m: 1000}],
+    '1': [3, 'book', '아는 문제만', '아는 것만 정확히 하는 사람. 그 평판 덕에 큰 계약을 맡았다.', {m: 450}]},
+  '축제 무대': {
+    '0': [2, 'mic', '그날 강당에 있던 사람', '즉흥 공연을 본 사람 하나가 음반사 사장이 되었다.', {m: 450}],
+    '0x': [3, 'mic', '꺼진 마이크', '마이크가 꺼진 그 공연이 전설의 침묵극으로 재평가되었다.', {m: 800}],
+    '1': [3, 'light', '빛을 나누던 손', '축제 조명을 맡던 솜씨로 등대 축제의 불빛을 디자인했다.', {m: 550}]},
+  '수학여행': {
+    '0': [3, 'map', '거꾸로 든 지도', '그때처럼 지도를 거꾸로 들었더니 아무도 모르던 해변이 나왔다. 땅값이 올랐다.', {m: 600}],
+    '1': [2, 'mic', '버스 안의 스타', '수학여행 버스에서 부른 노래를 기억하는 친구가 결혼식 사회를 맡겼다.', {m: 330}],
+    '2': [3, 'bag', '가방 여섯 개', '가방을 들어 준 친구 여섯이 하나씩 봉투를 내밀었다. "그땐 고마웠어."', {m: 600}]},
+  '여름 노점': {
+    '0': [2, 'ice', '전설의 빙수', '그 여름의 빙수를 기억하는 손님이 줄을 섰다. 하루만 다시 문을 열었다.', {m: 420}],
+    '0x': [4, 'ice', '사흘 동안 먹은 빙수', '팔리지 않던 빙수의 맛을 살려 가게를 냈다. 이번엔 비가 와도 줄이 길다.', {m: 1000}],
+    '1': [2, 'mic', '목이 쉬던 여름', '손님 부르던 목소리로 시장 경매사를 하루 맡았다.', {m: 320}]},
+  '동아리': {
+    ball:  [3, 'ball',   '축구부 동창회', '비 오는 날 운동장에 다시 모였다. 진 팀이 밥을 샀는데 우리는 이겼다.', {m: 500}],
+    hike:  [3, 'tent',   '등산부 동창회', '산꼭대기 라면 맛은 그대로다. 그 맛으로 산장을 열었다.', {m: 500}],
+    lab:   [3, 'flask',  '과학부 동창회', '보라색 연기의 정체를 이제야 알아냈다. 특허가 나왔다.', {m: 500}],
+    press: [3, 'news',   '신문부 동창회', '비어 있던 첫 장에 우리 이야기가 실렸다.', {m: 500}],
+    band:  [3, 'guitar', '밴드부 동창회', '얇은 벽 너머로 듣던 이웃들이 표를 사서 왔다.', {m: 500}],
+    act:   [3, 'mask',   '연극부 동창회', '함께 발성 연습을 하던 친구들과 하룻밤 공연을 올렸다.', {m: 500}]},
+};
+// 어떤 선택이 메아리로 남는지 적어 두고, 그 시기의 사건 칸에서 꺼낸다
+function plant(p, t, k){ if (!ECHO[t]?.[k]) return; p.seeds.push([t, k]); pending.push(el('span', {className: 'chip seed', textContent: `${ERAS[ECHO[t][k][0]].n}에 돌아올 기억`})); }
+function echoOf(p){ const i = p.seeds.findIndex(([t, k]) => ECHO[t][k][0] === G.stage); if (i < 0) return null; const [t, k] = p.seeds.splice(i, 1)[0], [, prop, title, x, fx] = ECHO[t][k]; return {i: prop, t: title, x, fx, from: t}; }
 async function finish(p, title, text, fx, src){
-  const v = worth(fx, G.stage); stage.mood = v > 0 ? 'good' : v < 0 || !v ? 'bad' : ''; if ((fx.m || 0) >= 1000) await celebrate(p, '대박!', signed(fx.m));
+  const v = worth(fx, G.stage); heat = Math.max(heat, Math.min(3.9, 1 + Math.abs(v) / [260, 220, 260, 420, 480][G.stage])); stage.mood = v > 0 ? 'good' : v < 0 || !v ? 'bad' : ''; if ((fx.m || 0) >= 1000) await celebrate(p, '대박!', signed(fx.m));
   const chips = apply(p, fx, [], '', src); if ((fx.m || 0) >= [99, 90, 450, 700, 900][G.stage] || fx.lo > 1) remember(p, title);
   await say(p, title, tell(p, text), chips); if (fx.mv) await land(p, await move(p, fx.mv));
 }
@@ -1312,10 +1394,10 @@ async function finish(p, title, text, fx, src){
 async function decide(p, e, src){
   const r = G.stage; stage.prop = e.i; setPanel(p, {title: e.t, text: tell(p, e.x)});
   const val = e.o.map(o => { if (o.go) return o.v; if (!o.s) return worth(o.fx, r); const k = winLine(p, o.s, o.p).pct / 100; return k * worth(o.wfx, r) + (1 - k) * worth(o.lfx, r); }).map(v => v + (randomInt(1000) / 1000) * [250, 250, 200, 250, 400][r]);
-  const o = e.o[await choose(p, e.o.map(o => o.go ? {l: o.l, d: o.d} : {l: o.l, kids: optionBody(p, o)}), val.indexOf(Math.max(...val)))];
+  const k = await choose(p, e.o.map(o => o.go ? {l: o.l, d: o.d} : {l: o.l, kids: optionBody(p, o)}), val.indexOf(Math.max(...val))), o = e.o[k];
   if (o.go) return o.go();
-  if (!o.s) return finish(p, e.t, o.r, o.fx, src);
-  const ok = await check(p, o.s, o.p, o.l); if (!ok) p.fails++;
+  if (!o.s){ plant(p, e.t, k); return finish(p, e.t, o.r, o.fx, src); }
+  const ok = await check(p, o.s, o.p, o.l); if (!ok) p.fails++; plant(p, e.t, k + (ok ? '' : 'x'));
   return finish(p, e.t, ok ? o.win : o.lose, ok ? o.wfx : o.lfx, src);
 }
 async function pickFriend(p, title, text){
@@ -1385,6 +1467,8 @@ async function land(p, note, feast){
   const n = MAP.nodes[p.at], t = feast || n.type, r = G.stage; stage = {prop: PROP_OF[t] || 'coin', kind: t};
   if (t === 'home') return say(p, '한 바퀴를 돌았다', ['간식을 먹고 나니 힘이 솟는다.', '집에서 용돈을 받았다.', '일을 잘한다는 소문에 보너스를 받았다.', '일을 잘한다는 소문에 보너스를 받았다.', '마을에서 장수 축하금을 받았다.'][r], note || []);
   if (t === 'pay') return say(p, r > 3 ? '연금날' : '월급날', r > 3 ? '우체국 앞 벤치가 북적인다.' : '봉투를 열기 전이 제일 두근거린다.', note || []);
+  const old = !feast && ['event', 'choice'].includes(t) && echoOf(p);
+  if (old){ stage.prop = old.i; stage.kind = 'echo'; sfx.good(); remember(p, old.t); heat = 4.5; return finish(p, old.t, old.x, old.fx); }
   if (t === 'event'){ const e = draw(n.deck); stage.prop = e.i; if (worth(e.fx, r) + worth(e.fx.all, r) < 0) sfx.bad(); else sfx.good(); return finish(p, e.t, e.x, e.fx); }
   if (t === 'choice') return decide(p, draw(n.deck));
   if (t === 'hobby') return decide(p, draw('h4'));
@@ -1443,12 +1527,12 @@ async function land(p, note, feast){
 /* ───────────── 시기의 시작과 끝 ───────────── */
 async function enter(p){
   const r = G.stage;
-  if (r === 0){ stage = {prop: 'toys', kind: ''}; return say(p, '돌잡이', '상 위에서 고른 물건이 첫 재능이 되었다.', await growPick(p, '돌잡이', `${p.name}님이 섬에서 태어났어요. 무엇을 잡을까요?`, [['실타래', '체력 +2'], ['붓', '지혜 +2'], ['방울', '끼 +2']], 2)); }
+  if (r === 0){ stage = {prop: 'toys', kind: ''}; return say(p, '돌잡이', '상 위에서 고른 물건이 첫 재능이 되었다.', await growPick(p, '돌잡이', `${p.name}님이 섬에서 태어났어요. 무엇을 잡을까요?`, [['실타래', '체력 +2'], ['붓', '지혜 +2'], ['방울', '끼 +2']], 2, '돌잡이')); }
   if (r === 1){
     const taken = G.players.map(q => q.club?.k), free = shuffle(Object.keys(CLUBS).filter(k => !taken.includes(k))), list = STATS.map(s => free.find(k => CLUBS[k].s === s)).filter(Boolean);
     stage = {prop: 'cap', kind: 'club'}; setPanel(p, {title: '어느 동아리에 들까?', text: '졸업 때 단계만큼 상금을 받고, 같은 계열 직업에 유리해요.'});
     const best = list.reduce((a, k, i) => p[CLUBS[k].s] > p[CLUBS[list[a]].s] ? i : a, 0), i = await choose(p, list.map(k => ({l: CLUBS[k].n, d: `${STAT[CLUBS[k].s]} 계열 (지금 ${p[CLUBS[k].s]})`})), best);
-    p.club = {k: list[i], lv: 1}; stage.prop = CLUBS[list[i]].i; return say(p, `${CLUBS[list[i]].n} 입부!`, '신입 부원 환영회에서 이름을 세 번 말했다.', apply(p, {[CLUBS[list[i]].s]: 1}));
+    p.club = {k: list[i], lv: 1}; plant(p, '동아리', list[i]); stage.prop = CLUBS[list[i]].i; return say(p, `${CLUBS[list[i]].n} 입부!`, '신입 부원 환영회에서 이름을 세 번 말했다.', apply(p, {[CLUBS[list[i]].s]: 1}));
   }
   if (r === 3){
     stage = {prop: 'house', kind: ''}; setPanel(p, {title: '어디에 살까?', text: '집은 마지막 정산 때 팔려요.'});
@@ -1546,11 +1630,189 @@ async function holiday(){
   const f = FEAST[G.stage], who = G.players.find(q => !q.cpu) || G.players[0]; stage = {prop: f.i, kind: ''}; sfx.good();
   await fitAll(500); setPanel(who, {title: f.t, text: f.x, all: 1}); await choose(who, [{l: '좋아요', main: 1}]);
 }
+/* ───────────── 시기의 마지막 놀이 ───────────── */
+// 모두가 버튼 하나로 동시에 한다. 손가락 여러 개를 함께 받고, 자판으로는 Q P Z M을 쓴다
+const PADKEY = ['KeyQ', 'KeyP', 'KeyZ', 'KeyM'], rnd = (a, b) => a + Math.random() * (b - a), bell = () => (Math.random() + Math.random() + Math.random() - 1.5) / .5;
+const byRank = (score, prize) => score.map(s => ({...prize[score.filter(x => x > s).length]}));
+function txt(c, s, x, y, size, col = '#fff', align = 'center'){ c.font = `900 ${size}px ${FONT}`; c.textAlign = align; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(s, x, y); }
+function label(c, s, x, y, size, bg = '#10283a', col = '#fff'){ c.font = `900 ${size}px ${FONT}`; const m = c.measureText(s).width / 2 + size * .6; c.fillStyle = bg; c.beginPath(); c.roundRect(x - m, y - size * .8, m * 2, size * 1.6, size * .35); c.fill(); txt(c, s, x, y + size * .05, size, col); }
+function put(c, x, y, k, fn){ c.save(); c.translate(x, y); c.scale(k, k); fn(); c.restore(); }
+function field(c, w, h, s, hz = .4){ const g = c.createLinearGradient(0, 0, 0, h * hz); g.addColorStop(0, SKY[s][0]); g.addColorStop(1, SKY[s][1]); c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = LAND[s][2]; c.fillRect(0, h * hz, w, h); c.fillStyle = LAND[s][1]; c.fillRect(0, h * hz, w, 6); }
+
+async function arena(e){
+  const n = G.players.length, s = G.stage, people = G.players.filter(p => !p.cpu), hold = Array(n).fill(false), ready = G.players.map(p => !!p.cpu), pads = {}, cv = el('canvas', {className: 'yard'}), line = el('span', {textContent: e.how});
+  const box = el('div', {className: `arena p${people.length}`}, el('div', {className: 'ahead'}, el('b', {textContent: e.n}), line), cv);
+  const a = {n, s, hold, tap(){}, up(){}, say: t => { if (line.textContent !== t) line.textContent = t; },
+    pad: (i, t = '', k = '') => { const b = pads[i]; if (b){ b.querySelector('small').textContent = t; b.dataset.k = k; } },
+    frame: fn => { const r = run; return live(new Promise(ok => { const t0 = performance.now(); let last = t0; (function f(now){ if (r !== run || !box.isConnected) return; const dt = clamp(now - last, 0, 50) / 1000, {c, w, h} = fit(cv); last = now; c.clearRect(0, 0, w, h); fn(Math.max(0, now - t0) / 1000, dt, c, w, h) ? ok() : requestAnimationFrame(f); })(t0); })); }};
+  const press = (i, on) => { if (hold[i] === on) return; hold[i] = on; pads[i].classList.toggle('down', on); on ? a.tap(i) : a.up(i); };
+  people.forEach((p, k) => {
+    const b = el('button', {className: 'pad', ariaLabel: `${p.name}님 버튼`}, portrait(p.i, Math.max(1, s)), el('b', {textContent: p.name}), el('small'), el('kbd', {textContent: people.length < 2 ? '스페이스' : 'QPZM'[k]}));
+    b.style.setProperty('--c', COLORS[p.i]); b.style.gridArea = 'abcd'[k]; b.onpointerdown = v => { v.preventDefault(); try { b.setPointerCapture(v.pointerId); } catch {} press(p.i, true); };
+    b.onpointerup = b.onpointercancel = b.onlostpointercapture = () => press(p.i, false); b.oncontextmenu = v => v.preventDefault(); pads[p.i] = b; box.append(b);
+  });
+  const key = v => { if (!box.isConnected) return stop.abort(); const p = people[people.length < 2 && v.code === 'Space' ? 0 : PADKEY.indexOf(v.code)]; if (!p) return; v.preventDefault(); if (!v.repeat) press(p.i, v.type === 'keydown'); }, stop = new AbortController();
+  for (const k of ['keydown', 'keyup']) addEventListener(k, key, {signal: stop.signal});
+  document.querySelectorAll('.arena').forEach(x => x.remove()); $('game').append(box); document.activeElement?.blur();
+  const lineup = (c, w, h) => { field(c, w, h, s, .5); const k = Math.min(w / n / 62, h / 230, 2.4); G.players.forEach((p, i) => put(c, w * (i + .5) / n, h * .82 - (ready[i] ? Math.abs(Math.sin(performance.now() / 160 + i)) * 12 : 0), k, () => doll(c, i, s, ready[i] ? 'good' : ''))); };
+  a.tap = i => { if (!ready[i]){ ready[i] = true; sfx.coin(); a.pad(i, '준비!'); } }; people.forEach(p => a.pad(p.i, '눌러서 준비'));
+  await a.frame((t, dt, c, w, h) => { lineup(c, w, h); label(c, '모두 자기 버튼을 눌러 보세요', w / 2, h * .16, Math.min(22, w / 17)); return ready.every(Boolean) && t > .8; });
+  a.tap = () => {}; people.forEach(p => a.pad(p.i)); let beat = 0;
+  await a.frame((t, dt, c, w, h) => { const k = 3 - Math.floor(t / .6); if (k !== beat){ beat = k; if (k) sfx.tick(); } lineup(c, w, h); if (k > 0) put(c, w / 2, h * .28, 1.4 - t % .6 / .6 * .5, () => { txt(c, k, 3, 5, h * .3, 'rgba(8,30,44,.4)'); txt(c, k, 0, 0, h * .3); }); return t >= 1.8; });
+  sfx.good(); const res = await e.play(a); a.tap = a.up = () => {}; stop.abort(); await sleep(500); box.remove(); return res;
+}
+
+// 유년기: 불이 꺼진 동안만 달린다
+async function playChant(a){
+  const pos = Array(a.n).fill(0), out = Array(a.n).fill(false), done = [], CHANT = '무궁화꽃이피었습니다'; let look = false, since = 0, dur = 2.2, went = dur, bend = 1, said = 0; const bot = pos.map(() => ({}));
+  const deal = () => { went = dur; bend = rnd(.6, 1.9); said = 0; bot.forEach(b => { b.go = rnd(.1, .45); b.stop = dur + rnd(-.5, .33); }); }; deal();
+  a.say('누르고 있으면 달려요. 등대에 불이 켜지면 멈춰요!');
+  await a.frame((t, dt, c, w, h) => {
+    since += dt;
+    if (since > dur){ look = !look; since = 0; if (look){ dur = rnd(.9, 1.6); sfx.bad(); } else { dur = rnd(1, 3); out.fill(false); deal(); sfx.step(); G.players.forEach((p, i) => { if (!done.includes(i)) a.pad(i); }); } }
+    const move = i => G.players[i].cpu ? (look ? bot[i].stop > went + since : since > bot[i].go && since < bot[i].stop) : a.hold[i];
+    const moving = pos.map((_, i) => !done.includes(i) && !out[i] && move(i));
+    moving.forEach((on, i) => { if (!on) return;
+      if (look && since > .25){ out[i] = true; pos[i] = Math.max(0, pos[i] - .22); sfx.bad(); navigator.vibrate?.(60); a.pad(i, '들켰다!', 'bad'); }
+      else { pos[i] += dt * .16; if (pos[i] >= 1){ pos[i] = 1; done.push(i); sfx.good(); a.pad(i, `${done.length}등!`, 'good'); } } });
+    const word = look ? CHANT.length : Math.floor((since / dur) ** bend * CHANT.length); if (word > said){ said = word; sfx.tick(); }
+    field(c, w, h, a.s, .3); const top = h * .34, lane = (h - top) / a.n, k = Math.min(lane / 78, 1.7), x0 = w * .09, x1 = w * .76;
+    for (let i = 0; i < a.n; i++){ c.fillStyle = i % 2 ? 'rgba(255,255,255,.16)' : 'rgba(255,255,255,.28)'; c.fillRect(0, top + lane * i + 2, w, lane - 4); }
+    c.fillStyle = '#fff'; for (let y = top, i = 0; y < h; y += 10, i++){ c.fillStyle = i % 2 ? '#fff' : '#10283a'; c.fillRect(x1 + 14 * k, y, 6, 10); }
+    if (look){ const lx = w * .9, ly = h * .3 - 40, g = c.createRadialGradient(lx, ly, 10, lx, ly, w); g.addColorStop(0, 'rgba(255,226,90,.95)'); g.addColorStop(1, 'rgba(255,226,90,.18)'); c.fillStyle = g; c.beginPath(); c.moveTo(lx, ly); c.lineTo(-w * .1, h * .22); c.lineTo(-w * .1, h * 1.3); c.lineTo(lx, h * 1.3); c.fill(); }
+    put(c, w * .9, h * .52, Math.min(h / 260, 1.5), () => drawLighthouse(c, 0, 0, null));
+    pos.forEach((p, i) => put(c, x0 + (x1 - x0) * p + (out[i] ? Math.sin(t * 50) * 3 : 0), top + lane * (i + .9) - (moving[i] ? Math.abs(Math.sin(t * 13 + i)) * 7 : 0), k, () => { if (moving[i]) c.rotate(Math.sin(t * 13 + i) * .1); doll(c, i, a.s, done.includes(i) ? 'good' : out[i] ? 'bad' : ''); }));
+    const sz = Math.min(w / 13, h * .1, 40); if (look) label(c, '멈춰!', w * .42, h * .14, sz * 1.15, '#e2502f'); else label(c, CHANT.slice(0, Math.max(1, word)), w * .42, h * .14, sz);
+    return done.length >= Math.ceil(a.n / 2) || t > 45;
+  });
+  return {fx: byRank(pos.map((p, i) => done.includes(i) ? 10 - done.indexOf(i) : p), [{st: 3}, {st: 2}, {st: 1}, {}])};
+}
+
+// 청소년기: 눈치 게임. 늦게 외칠수록 점수가 크지만, 겹치거나 마지막까지 남으면 0점
+async function playNunchi(a){
+  const sum = Array(a.n).fill(0);
+  for (let round = 1; round <= 3; round++){
+    const at = Array(a.n).fill(0), st = Array(a.n).fill(''), mood = Array(a.n).fill(''), go = rnd(1.3, 3.2), bot = G.players.map(() => rnd(.3, 4)); let u = -1, order = 0, end = 0, hurry = false, called = false;
+    const shout = i => { if (st[i] || end) return; if (u < 0){ st[i] = '성급했다!'; mood[i] = 'bad'; sfx.bad(); a.pad(i, '성급했다!', 'bad'); } else { at[i] = u; st[i] = '?'; sfx.step(); } };
+    a.tap = shout; a.say(`${round}번째 판 / 3판 · 혼자서만 외쳐야 해요. 늦게 외칠수록 점수가 커요`); G.players.forEach((_, i) => a.pad(i, `${sum[i]}점`));
+    await a.frame((t, dt, c, w, h) => {
+      u = t - go; if (u >= 0 && !called){ called = true; sfx.coin(); }
+      const left = st.map((x, i) => x ? -1 : i).filter(i => i >= 0), wait = st.map((x, i) => x === '?' ? i : -1).filter(i => i >= 0);
+      if (u >= 0 && !end){
+        if (left.length === 2 && !hurry){ hurry = true; for (const i of left) bot[i] = Math.min(bot[i], u + rnd(.25, 1.3)); }
+        for (const i of left) if (G.players[i].cpu && u > bot[i]) shout(i);
+        const first = Math.min(...wait.map(i => at[i]));
+        if (wait.length && u - first > .4){ const same = wait.filter(i => at[i] - first <= .4);
+          if (same.length > 1) for (const i of same){ st[i] = '겹쳤다!'; mood[i] = 'bad'; a.pad(i, '겹쳤다!', 'bad'); sfx.bad(); }
+          else { const i = same[0]; order++; sum[i] += order; st[i] = `${order}!`; mood[i] = 'good'; a.pad(i, `+${order}점`, 'good'); sfx.coin(); } }
+        else if (!wait.length && left.length <= 1 || u > 10){ for (const i of left){ st[i] = '눈치 없음'; mood[i] = 'bad'; a.pad(i, '눈치 없음', 'bad'); } end = t; }
+      }
+      field(c, w, h, a.s, .5); const k = Math.min(w / a.n / 66, h / 260, 2.3);
+      st.forEach((s, i) => { const x = w * (i + .5) / a.n; put(c, x, h * .86 - (mood[i] === 'good' ? Math.abs(Math.sin(t * 7)) * 14 : 0), k, () => doll(c, i, a.s, mood[i])); if (s) label(c, s === '?' ? '…' : s, x, h * .86 - 88 * k, Math.min(w / a.n / 6.2, 24), mood[i] === 'bad' ? '#8c2a10' : COLORS[i]); });
+      label(c, u < 0 ? '아직이에요…' : end ? '끝!' : '지금!', w / 2, h * .15, Math.min(w / 11, h * .1, 44), u < 0 ? '#10283a' : '#e2502f'); return end && t - end > 1.5;
+    });
+  }
+  return {fx: byRank(sum, [{ch: 3}, {ch: 2}, {ch: 1}, {}]).map((f, i) => sum[i] ? f : {}), x: sum.map((s, i) => `${G.players[i].name} ${s}점`).join(', ')};
+}
+
+// 청년기: 선에 맞춰 따르기. 김이 서려서 위쪽은 보이지 않는다
+async function playLatte(a){
+  const err = Array(a.n).fill(0);
+  for (let round = 1; round <= 2; round++){
+    const line = rnd(.6, .9), sp = rnd(.24, .46), fog = rnd(.3, .42), lv = Array(a.n).fill(0), st = Array(a.n).fill(0), goal = lv.map(() => line + bell() * .11), wake = lv.map(() => rnd(.2, 1.4)); let open = 0, all = 0;
+    a.tap = i => { if (!st[i]){ st[i] = 1; a.pad(i, '따르는 중'); } }; a.up = i => { if (st[i] === 1){ st[i] = 2; a.pad(i, '다 따랐다'); sfx.step(); } };
+    a.say(`${round}잔째 / 2잔 · 누르면 따르고, 떼면 멈춰요. 빨간 선에 가깝게!`); G.players.forEach((_, i) => a.pad(i));
+    await a.frame((t, dt, c, w, h) => {
+      for (let i = 0; i < a.n; i++){ if (G.players[i].cpu){ if (!st[i] && t > wake[i]) st[i] = 1; if (st[i] === 1 && lv[i] >= goal[i]) st[i] = 2; } if (st[i] === 1){ lv[i] += dt * sp * (1 + lv[i] * .7); if (lv[i] > 1.05){ st[i] = 2; a.pad(i, '넘쳤다!', 'bad'); sfx.bad(); } } }
+      if (!all && (st.every(x => x === 2) || t > 10)){ all = t; st.fill(2); } if (all && !open && t - all > .5){ open = t; sfx.good(); }
+      field(c, w, h, a.s, .74); const cw = Math.min(w / a.n * .52, 104), ch = Math.min(h * .5, cw * 2.6), y1 = h * .78, y = v => y1 - 6 - (ch - 12) * v;
+      const best = open ? Math.min(...lv.map(v => v > 1 ? 9 : Math.abs(line - v))) : -1;
+      lv.forEach((v, i) => { const x = w * (i + .5) / a.n, l = x - cw / 2; paper(c, new Path2D(`M${l - 6} ${y1 - ch - 6}h${cw + 12}l${-cw * .1} ${ch + 12}h${-cw * .8 - 12}Z`), '#fff', 5, 7);
+        c.save(); c.beginPath(); c.rect(l + 4, y1 - ch, cw - 8, ch - 5); c.clip(); c.fillStyle = '#e4eef0'; c.fillRect(l, y1 - ch, cw, ch); c.fillStyle = '#8a5526'; c.fillRect(l, y(Math.min(v, 1)), cw, ch); c.fillStyle = '#f2dcaa'; c.fillRect(l, y(Math.min(v, 1)), cw, 7);
+        const f = open ? clamp(1 - (t - open) / .5, 0, 1) : 1; if (f > 0){ c.globalAlpha = f; c.fillStyle = '#fff'; c.fillRect(l, y1 - ch - 9, cw, y(fog) - y1 + ch); for (let q = 0; q < 5; q++){ c.beginPath(); c.arc(l + cw * (q + .5) / 5, y(fog) - 6 + Math.sin(t * 3 + q) * 4, cw * .15, 0, TAU); c.fill(); } c.globalAlpha = 1; } c.restore();
+        c.fillStyle = '#e2502f'; c.fillRect(l - 14, y(line) - 2, 18, 5); c.fillRect(l + cw - 4, y(line) - 2, 18, 5); if (open){ c.fillRect(l, y(line) - 1, cw, 3); }
+        if (st[i] === 1){ c.fillStyle = '#8a5526'; c.fillRect(x - 3, y1 - ch - h * .12, 6, h * .12); }
+        const d = Math.abs(line - v), win = open && v <= 1 && d === best; put(c, x, h * .985, Math.min(w / a.n / 90, h * .18 / 92), () => doll(c, i, a.s, open ? win ? 'good' : v > 1 ? 'bad' : '' : '')); if (open) label(c, v > 1 ? '넘침!' : v < .02 ? '안 따름' : d < .015 ? '딱 맞음!' : `${v > line ? '+' : '-'}${Math.round(d * 100)}`, x, y1 - ch - h * .07, Math.min(w / a.n / 6, 22), win ? '#1f8a5b' : v > 1 ? '#8c2a10' : '#10283a'); });
+      return open && t - open > 2.2;
+    });
+    lv.forEach((v, i) => { err[i] += v > 1 || v < .02 ? 1 : Math.abs(line - v); }); a.up = () => {};
+  }
+  return {fx: byRank(err.map(x => -x), [{m: 700}, {m: 400}, {m: 200}, {}]).map((f, i) => err[i] < 2 ? f : {}), x: '두 잔의 차이를 더해 순위를 매겼어요.'};
+}
+
+// 장년기: 값이 점점 내려가는 경매. 가장 먼저 누른 사람이 그 값에 산다
+const LOTS = [['lantern', '할머니의 등불'], ['photo', '먼지 쌓인 그림'], ['guitar', '줄 빠진 기타'], ['radio', '멈춘 라디오'], ['map', '귀퉁이가 탄 지도'], ['key', '어디 쓰는지 모를 열쇠'], ['ring', '서랍 속 반지'], ['bike', '녹슨 자전거'], ['mask', '웃고 있는 탈'], ['letter', '부치지 못한 편지']];
+const CLUE = ['감정사가 하품을 한다', '감정사가 고개를 갸웃한다', '감정사가 안경을 고쳐 쓴다'];
+async function playAuction(a){
+  const gain = Array(a.n).fill(0), lots = shuffle(LOTS, k => Math.floor(Math.random() * k)).slice(0, 3), notes = [];
+  for (const [k, [pic, name]] of lots.entries()){
+    const v = Math.round(rnd(200, 1600) / 10) * 10, real = v < 650 ? 0 : v < 1150 ? 1 : 2, clue = Math.random() < .7 ? real : Math.floor(Math.random() * 3), cap = G.players.map(() => [520, 880, 1200][clue] + rnd(-380, 40)); let buyer = -1, price = 1600, tick = 0;
+    a.tap = i => { if (buyer < 0){ buyer = i; sfx.coin(); a.pad(i, '샀다!', 'good'); } }; a.say(`${k + 1}번째 물건 / 3 · 값이 내려가요. 먼저 누른 사람이 사요. 진짜 값어치는 200만~1,600만`); G.players.forEach((_, i) => a.pad(i, gain[i] ? signed(gain[i], '') : ''));
+    const show = (c, w, h, t, mood) => { field(c, w, h, a.s, .68); const q = Math.min(w * .5, h * .36); put(c, w / 2, h * .42, 1, () => { c.rotate(Math.sin(t * 2) * .05); prop(c, pic, q); }); label(c, name, w / 2, h * .1, Math.min(w / 16, 26)); label(c, CLUE[clue], w / 2, h * .2, Math.min(w / 22, 18), '#fff', '#10283a'); const z = Math.min(w / a.n / 80, h * .2 / 92, 1.6); G.players.forEach((_, i) => put(c, w * (i + .5) / a.n, h * .985 - (i === buyer && mood === 'good' ? Math.abs(Math.sin(t * 8)) * 12 : 0), z, () => doll(c, i, a.s, i === buyer ? mood : ''))); };
+    await a.frame((t, dt, c, w, h) => { if (buyer < 0) price = Math.max(50, 1600 - Math.floor(Math.max(0, t - .9) * 4.6) * 50); if (price !== tick){ tick = price; sfx.tick(); } G.players.forEach((p, i) => { if (p.cpu && buyer < 0 && price <= cap[i]) a.tap(i); }); show(c, w, h, t, ''); label(c, fmt(price), w / 2, h * .69, Math.min(w / 9, h * .1, 46), '#ffc531', '#10283a'); return buyer >= 0 || t > 9; });
+    const d = buyer < 0 ? 0 : v - price; let told = false; a.tap = () => {};
+    await a.frame((t, dt, c, w, h) => { const open = t > 1.1; if (open && !told){ told = true; d >= 0 ? sfx.good() : sfx.bad(); if (buyer >= 0) a.pad(buyer, signed(d, ''), d < 0 ? 'bad' : 'good'); } show(c, w, h, t, !open ? '' : d >= 0 ? 'good' : 'bad'); const z = Math.min(w / 14, h * .06, 30); label(c, buyer < 0 ? '아무도 사지 않았다' : `${G.players[buyer].name}, ${fmt(price)}에!`, w / 2, h * .645, z, buyer < 0 ? '#10283a' : COLORS[buyer]); label(c, open ? `진짜 값어치 ${fmt(v)}` : '진짜 값어치는…', w / 2, h * .645 + z * 1.8, z, open ? d >= 0 ? '#1f8a5b' : '#8c2a10' : '#10283a'); return t > 2.9; });
+    if (buyer >= 0){ gain[buyer] += d; notes.push(`${name}: ${G.players[buyer].name} ${signed(d)}`); }
+  }
+  return {fx: gain.map(m => m ? {m} : {}), x: notes.join(', ') || '세 물건 모두 주인을 찾지 못했다.'};
+}
+
+// 노년기: 이번 판에 정말 있었던 일을 묻는다. 맞는 얼굴이 나올 때 누른다
+function askPast(){
+  const ps = G.players, out = [], one = (f, q, kind) => { const w = ps.filter(f); if (w.length === 1) out.push({q, w: w[0].i, kind}); }, most = (f, q, kind) => { const top = Math.max(...ps.map(f)); if (top > 0) one(p => f(p) === top, q, kind); };
+  for (const p of ps){
+    if (p.club) one(x => x.club?.k === p.club.k, `${CLUBS[p.club.k].n}였던 사람은?`, 'club');
+    if (p.job) one(x => x.job === p.job, `평생 ${josa(JOBS[p.job].n, '으로', '로')} 일한 사람은?`, 'job');
+    if (p.wed) one(x => x.wed && x.mate.k === p.mate.k, `${josa(MATES[p.mate.k].n, '과', '와')} 결혼한 사람은?`, 'wed');
+    for (const l of new Set(p.log)) if (!/결혼한 날|산 날/.test(l)) one(x => x.log.includes(l), `"${l}", 누구의 추억일까?`, 'log');
+  }
+  GOODS.forEach(([n], k) => one(p => p.goods.includes(k), `${josa(n, '을', '를')} 산 사람은?`, 'goods')); for (const s of STATS){ one(p => p.school === s, `${SCHOOL[s]}에 간 사람은?`, 'school'); most(p => p[s], `${josa(STAT[s], '이', '가')} 가장 높은 사람은?`, 'stat'); }
+  most(p => p.fails, '도전에 가장 많이 실패한 사람은?', 'fail'); most(p => p.kids, '아이가 가장 많은 사람은?', 'kids'); (G.top || []).forEach((i, s) => { if (s > 1 && i >= 0) out.push({q: `${ERAS[s].n}가 끝났을 때 1위였던 사람은?`, w: i, kind: 'top' + s}); });
+  const mix = shuffle(out, k => Math.floor(Math.random() * k)), seen = new Set(), first = mix.filter(x => !seen.has(x.kind) && seen.add(x.kind)); return [...first, ...mix.filter(x => !first.includes(x))].slice(0, 5);
+}
+async function playMemory(a){
+  const gain = Array(a.n).fill(0), list = askPast(), rand = k => Math.floor(Math.random() * k);
+  for (const [k, {q, w: who}] of list.entries()){
+    const faces = shuffle(G.players.map(p => p.i), rand), ans = Array(a.n).fill(''), bot = G.players.map(() => ({r: Math.random(), d: rnd(.25, .8), i: rand(a.n)})), each = .95; let cur = -1, place = 0, seen = 0, end = 0, lead = 1.5 + q.length * .03;
+    a.tap = i => { if (cur < 0 || ans[i] || end) return; if (faces[cur % a.n] === who){ const m = [300, 200, 100, 100][place++]; gain[i] += m; ans[i] = 'good'; a.pad(i, `정답! +${m}만`, 'good'); sfx.coin(); } else { gain[i] -= 100; ans[i] = 'bad'; a.pad(i, '땡! -100만', 'bad'); sfx.bad(); } };
+    a.say(`${k + 1}번째 문제 / ${list.length} · 맞는 얼굴이 나왔을 때 눌러요. 빠를수록 많이 받아요`); G.players.forEach((_, i) => a.pad(i));
+    await a.frame((t, dt, c, w, h) => {
+      const u = t - lead, slot = Math.floor(u / each); if (!end && slot !== cur && u >= 0){ if (cur >= 0 && faces[cur % a.n] === who) seen++; cur = slot; sfx.tick(); if (seen && (place || seen > 1) || ans.every(Boolean)){ end = t; sfx.good(); } }
+      if (!end && u >= 0) bot.forEach((b, i) => { if (!G.players[i].cpu || ans[i] || u % each < b.d) return; const f = faces[cur % a.n]; if (b.r < .6 ? f === who : b.r < .75 && f === b.i) a.tap(i); });
+      field(c, w, h, a.s, .62); const lines = []; let row = ''; c.font = `900 ${Math.min(w / 17, 26)}px ${FONT}`; for (const x of q.split(' ')){ if (row && c.measureText(row + ' ' + x).width > w * .84){ lines.push(row); row = x; } else row = row ? row + ' ' + x : x; } lines.push(row); lines.forEach((s, i) => label(c, s, w / 2, h * .1 + i * Math.min(w / 11, 40), Math.min(w / 17, 26)));
+      const f = end ? who : cur < 0 ? -1 : faces[cur % a.n], z = Math.min(h / 150, w / 120, 3.4) * .95; if (f >= 0){ put(c, w / 2, h * .82, z * (end ? 1 : 1.08 - .08 * Math.min(1, u % each * 8)), () => doll(c, f, a.s, end ? 'good' : '')); label(c, G.players[f].name + (end ? '!' : ''), w / 2, h * .9, Math.min(w / 14, 26), COLORS[f]); } else label(c, '누구였더라…', w / 2, h * .55, Math.min(w / 14, 28), '#fff', '#10283a');
+      G.players.forEach((p, i) => { if (p.cpu) put(c, i % 2 ? w * .92 : w * .08, h * (i < 2 ? .6 : .98), Math.min(h / 420, 1), () => doll(c, i, a.s, ans[i])); }); return end && t - end > 1.4;
+    });
+  }
+  return {fx: gain.map(m => m ? {m} : {}), x: '기억은 흐려져도 함께한 시간은 남는다.'};
+}
+const PLAYS = [
+  {n: '무궁화 꽃이 피었습니다', i: 'light', how: '버튼을 누르고 있으면 달리고, 떼면 멈춰요. 등대에 불이 켜졌을 때 달리고 있으면 들켜서 뒤로 밀려나요.', win: '1등 체력 +3, 2등 +2, 3등 +1', play: playChant, prize: [{st: 3}, {st: 2}, {st: 1}, {}]},
+  {n: '눈치 게임', i: 'mic', how: '"지금!"이 뜨면 한 번만 눌러 외쳐요. 늦게 외칠수록 점수가 크지만, 둘이 겹치거나 끝까지 못 외치면 0점이에요.', win: '1등 끼 +3, 2등 +2, 3등 +1', play: playNunchi, prize: [{ch: 3}, {ch: 2}, {ch: 1}, {}]},
+  {n: '한 잔의 달인', i: 'potion', how: '누르고 있으면 커피를 따르고, 떼면 끝나요. 김이 서려 위쪽은 안 보여요. 빨간 선에 가장 가깝게 따라요.', win: '1등 700만원, 2등 400만원, 3등 200만원', play: playLatte, prize: [{m: 700}, {m: 400}, {m: 200}, {}]},
+  {n: '골목 경매', i: 'lantern', how: '값이 점점 내려가요. 가장 먼저 누른 사람이 그 값에 사고, 진짜 값어치만큼 돌려받아요. 너무 서두르면 손해, 너무 참으면 남의 것!', win: '세 물건, 벌 수도 잃을 수도 있어요', play: playAuction},
+  {n: '누구였더라?', i: 'photo', how: '이번 판에서 정말 있었던 일을 물어요. 답이라고 생각하는 얼굴이 나왔을 때 눌러요.', win: '빠른 순서로 300·200·100만원, 틀리면 -100만원', play: playMemory},
+];
+// 건너뛰면 결과를 무작위로 정한다. 판의 난수는 쓰지 않아 저장한 흐름이 바뀌지 않는다
+function playAuto(e){
+  const r = seeded(G.seed + G.stage * 77 + 5), n = G.players.length; if (e.prize) return {fx: byRank(G.players.map(() => r()), e.prize)};
+  const m = G.players.map(() => 0); for (let k = 0; k < 3; k++) m[Math.floor(r() * n)] += Math.round((r() * 700 - 150) / 10) * 10; return {fx: m.map(x => x ? {m: x} : {})};
+}
+async function playtime(){
+  const e = PLAYS[G.stage], who = G.players.find(q => !q.cpu) || G.players[0]; stage = {prop: e.i, kind: ''}; sfx.good(); await fitAll(400);
+  setPanel(who, {title: e.n, text: `${ERAS[G.stage].n}의 마지막 놀이! ${e.how}`, chips: [el('span', {className: 'chip', textContent: e.win})], all: 1});
+  const skip = await choose(who, [{l: '다 함께 시작!', main: 1}, {l: '건너뛰기', d: '결과를 무작위로 정해요'}]), res = replay[0]?.g ? replay.shift().g : skip || SPEED < .5 ? playAuto(e) : await arena(e); store.log({g: res});
+  const gain = G.players.map((p, i) => worth(res.fx[i], G.stage)), top = Math.max(...gain), first = gain.filter(v => v === top).length === 1 ? gain.indexOf(top) : -1, chips = [];
+  G.players.map((p, i) => i).sort((a, b) => gain[b] - gain[a]).forEach(i => Object.keys(res.fx[i]).length ? apply(G.players[i], res.fx[i], chips, `${G.players[i].name} `) : chips.push(el('span', {className: 'chip', textContent: `${G.players[i].name} 다음 기회에`})));
+  if (first >= 0) stage.mood = 'good'; setPanel(G.players[first < 0 ? who.i : first], {title: first < 0 ? '막상막하!' : `${G.players[first].name}님이 최고!`, text: res.x || '', chips, all: 1}); await choose(who, [{l: '다음', main: 1}]);
+}
+
 async function loop(){
   if (G.phase === 'end') return ending();
   if (G.phase === 'final'){ await finale(); return ending(); }
   while (true){
     const p = G.players[G.cur]; rush = 1; fresh = true; tags(); eraBar(); $('btns').replaceChildren();
+    if (G.phase === 'fun'){ const top = Math.max(...G.players.map(q => q.m)), lead = G.players.filter(q => q.m === top); (G.top ??= [])[G.stage] = lead.length > 1 ? -1 : lead[0].i; await playtime(); G.phase = 'outro'; G.cur = 0; store.set(); continue; }
     if (G.phase === 'intro'){ if (!G.cur) await opening(); if (G.stage !== 2){ await Promise.all([focus(p, 500), handoff(p)]); await enter(p); } }
     else if (G.phase === 'play'){
       stage = {prop: 'light', kind: ''}; await Promise.all([focus(p, 500), handoff(p)]);
@@ -1564,7 +1826,7 @@ async function loop(){
       if (G.phase === 'intro'){ G.phase = 'play'; G.round = 0; }
       else if (G.phase === 'play' || G.phase === 'feast'){
         const n = G.turns[G.stage], mid = G.phase === 'play' && ++G.round === Math.max(1, n >> 1) && FEAST[G.stage];
-        G.phase = mid ? 'feast' : G.round >= n ? 'outro' : 'play';
+        G.phase = mid ? 'feast' : G.round >= n ? 'fun' : 'play';
       }
       else {
         if (G.stage === 4){ G.phase = 'final'; store.set(); await finale(); return ending(); }
@@ -1576,11 +1838,11 @@ async function loop(){
 }
 function show(id){ for (const s of ['title', 'game', 'end']) $(s).hidden = s !== id; scrollTo(0, 0); }
 function begin(g){
-  shown.length = 0; aim = null; run++; rush = 1; pending = []; armed = false; document.querySelectorAll('.hand,.party,.eratitle,.float,.spark,.conf').forEach(e => e.remove()); replay = g.done || []; delete g.done; gap = 1e9; G = g; G.rng ??= rawInt(2 ** 32) | 0; MAP = buildMap(g); lit = null; winFrom = null; beam = -Math.PI / 2; show('game');
+  shown.length = 0; aim = null; run++; rush = 1; pending = []; armed = false; document.querySelectorAll('.hand,.party,.arena,.eratitle,.float,.spark,.conf').forEach(e => e.remove()); replay = g.done || []; delete g.done; gap = 1e9; G = g; G.rng ??= rawInt(2 ** 32) | 0; MAP = buildMap(g); lit = null; winFrom = null; beam = -Math.PI / 2; show('game');
   const n = MAP.nodes[G.players[G.cur].at]; Object.assign(cam, {x: n.x, y: n.y, z: baseZoom()}); redraw(); store.set(); return loop();
 }
 function newGame({players, min, max, turns}){
-  return {v: 3, seed: rawInt(1e9), rng: rawInt(2 ** 32) | 0, min, max, turns: [...turns], stage: 0, round: 0, phase: 'intro', cur: 0, decks: {}, players: players.map((q, i) => ({i, name: q.name, cpu: q.cpu, at: 0, m: START, goods: [], src: {pay: 0, event: 0, shop: 0, duel: 0, family: 0}, st: 0, wi: 0, ch: 0, club: null, mate: null, wed: 0, kids: 0, house: 0, school: '', job: null, lv: 1, skip: 0, fails: 0, log: []}))};
+  return {v: 3, seed: rawInt(1e9), rng: rawInt(2 ** 32) | 0, min, max, turns: [...turns], stage: 0, round: 0, phase: 'intro', cur: 0, decks: {}, players: players.map((q, i) => ({i, name: q.name, cpu: q.cpu, at: 0, m: START, goods: [], src: {pay: 0, event: 0, shop: 0, duel: 0, family: 0}, st: 0, wi: 0, ch: 0, club: null, mate: null, wed: 0, kids: 0, house: 0, school: '', job: null, lv: 1, skip: 0, fails: 0, log: [], seeds: [], shots: []}))};
 }
 const lifeOf = p => [p.club && `${CLUBS[p.club.k].n} 출신`, p.school && `${SCHOOL[p.school]} 졸업`, p.job && `${LEVEL[p.lv - 1]} ${JOBS[p.job].n}`, p.wed ? `${josa(MATES[p.mate.k].n, '과', '와')} 결혼` : p.mate ? `${josa(MATES[p.mate.k].n, '과', '와')} 오랜 연인` : '', p.kids && `아이 ${p.kids}명`, p.house && HOMES[p.house].n].filter(Boolean).join(', ');
 async function ending(){
@@ -1596,8 +1858,9 @@ async function ending(){
       el('div', {textContent: lifeOf(p)}), ...(names.has(p) ? [el('div', {textContent: `별명: ${names.get(p).join(', ')}`})] : []),
       el('dl', {}, row('시작 자금', fmt(START)), row('월급', signed(p.src.pay)), row('사건과 도전', signed(p.src.event)), row('투자와 집', signed(p.src.shop)), row('가족', signed(p.src.family)), row('주고받은 돈', signed(p.src.duel))),
       ...(log.length ? [el('div', {textContent: `기억에 남은 순간: ${log.join(', ')}`})] : [])); }));
+  const album = el('div', {className: 'album'}, el('h3', {textContent: '사진첩'}), ...rank.map(p => { const e = el('section', {}, el('b', {textContent: `${p.name}님의 한평생`}), el('p', {textContent: lifeOf(p)}), el('div', {className: 'shots'}, ...[0, 1, 2, 3, 4].filter(r => p.shots[r]).map(r => photo(p, r)))); e.style.setProperty('--c', COLORS[p.i]); return e; }));
   const head = el('h2', {textContent: '등대에 모두 모였어요'}), wrap = el('div', {className: 'wrap soon'}, head, podium,
-    el('div', {className: 'two'}, el('button', {className: 'btn main', textContent: '한 판 더', onclick: () => begin(newGame(G))}), el('button', {className: 'btn', textContent: '처음 화면으로', onclick: () => { store.clear(); home(); }})), ledger);
+    el('div', {className: 'two'}, el('button', {className: 'btn main', textContent: '한 판 더', onclick: () => begin(newGame(G))}), el('button', {className: 'btn', textContent: '처음 화면으로', onclick: () => { store.clear(); home(); }})), album, ledger);
   $('end').replaceChildren(wrap); show('end'); rush = 1; podium.onclick = () => { rush = 0; };
   const rise = async p => { const e = step.get(p); if (champs.includes(p)) e.firstChild.replaceWith(cutout(lookOf(p.i), 4, 'good')); e.classList.remove('wait'); sfx.coin(); await tween(750, t => { sums.get(p).textContent = fmt(p.m * (1 - (1 - t) ** 3)); }); sums.get(p).textContent = fmt(p.m); };
   await sleep(900);
