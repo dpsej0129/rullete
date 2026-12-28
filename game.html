@@ -242,6 +242,9 @@ dialog h3{margin-top:14px;font-size:1.05rem}
 .lovebar.stat{background:color-mix(in srgb,var(--k) 18%,#fff)}.lovebar.stat i{background:color-mix(in srgb,var(--k) 50%,#fff)}.lovebar.stat b{color:var(--ink)}
 .tag .stats span{display:inline-flex;align-items:baseline;gap:3px}.tag .stats em{font-style:normal;font-weight:900;font-size:1.12em}.tag .stats .gS{background:var(--lamp);color:var(--ink);border-radius:4px;padding:0 3px}
 #film{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);height:min(calc(100% - 66px),190px);max-width:88%;aspect-ratio:5/3;border:4px solid #fff;border-radius:14px;box-shadow:0 8px 22px rgba(8,30,44,.45);pointer-events:none;z-index:2;animation:pop .3s}#film[hidden]{display:none}
+.wide #era{display:none}
+.tip{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;max-width:min(300px,calc(100% - 12px));background:#fff;color:var(--ink);border-radius:12px;padding:7px 12px 7px 8px;box-shadow:0 4px 0 rgba(4,22,34,.35);pointer-events:none;animation:fadein .12s}
+.tip canvas{width:30px;height:30px;flex:none}.tip b,.tip small{display:block;line-height:1.3}.tip small{font-size:.84rem;color:#40586a}
 </style>
 </head>
 <body>
@@ -308,6 +311,7 @@ const START = 100, HAND = 4, GROWN = 3;           // 시작 돈, 숫자 카드 �
 const LENGTHS = [['짧게', [2, 2, 2, 2, 4, 4], 4], ['보통', [3, 3, 3, 3, 6, 6], 6], ['길게', [4, 4, 4, 4, 9, 9], 8]], TURNMAX = 15;
 
 // 칸의 종류: [색, 이름, 설명]
+const WAYCOL = ['#a87a00', '#e0487a']; // 일에 집중하는 길, 사랑에 집중하는 길
 const KINDS = {
   event: ['#1d82d2', '이벤트', '자산, 능력치, 운세 중 하나가 올라요. 동아리에 들면 동아리 활동도 해요. 직접 고르는 만남은 가끔 어긋나고, 다른 사람과 겨루면 돈을 잃을 수도 있어요.'],
   special: ['#c89200', '특수 이벤트', '능력치나 자산이 크게 오르거나 숫자 카드를 받아요. 어른이 되면 이직 제안도 와요.'],
@@ -1307,7 +1311,7 @@ const board = k => boards[k] ??= buildMap(k);
 function buildMap(key){
   const B = BOARDS[key], e = B.pal, rnd = seeded(G.seed + (B.sub ? 50 : 0) * 7919 + +key[1] * 104729), ri = n => Math.floor(rnd() * n);
   const size = sizeOf(key), L = wayLen(B.way), K = Math.max(size * 106 / L, 150), space = K * L / size;
-  const px = q => flow(q).map(([x, y]) => ({x: x * K, y: y * K})), nodes = [], roads = [], signs = [], every = [];
+  const px = q => flow(q).map(([x, y]) => ({x: x * K, y: y * K})), nodes = [], roads = [], signs = [], lanes = [], every = [];
   const add = (p, type, extra) => { const n = {id: nodes.length, x: p.x, y: p.y, type, next: [], ...extra}; nodes.push(n); return n; };
   const pools = new Map(), bagOf = b => typeof b === 'string' ? BAG[b] : b; let prev = '';
   const kind = b => { if (!pools.get(b)?.length) pools.set(b, shuffle(bagOf(b), ri)); const pool = pools.get(b), j = Math.max(0, pool.findIndex(t => t !== prev || b === 'job' || b === 'love')); return prev = pool.splice(j, 1)[0]; };
@@ -1326,7 +1330,7 @@ function buildMap(key){
   let last = first, back = 0;
   segs.forEach((w, i) => {
     if (w.road){ const a = lay(last, w.road, B.bag), goal = i === segs.length - 1 && !B.sub; roads.push(w.road); every.push(...w.road); if (B.loop && i === segs.length - 1){ a.next.push(first.id); return; } last = add(w.road.at(-1), goal ? 'goal' : kind(B.bag), goal ? {big: 1} : {}); a.next.push(last.id); }
-    else if (w.fork){ const ends = w.fork.map((pts, k) => { roads.push(pts); every.push(...pts); return lay(last, pts, k ? 'love' : 'job', 2); }); last.fork = 1; last = add(w.fork[0].at(-1), kind(B.bag)); ends.forEach(a => a.next.push(last.id)); }
+    else if (w.fork){ const ends = w.fork.map((pts, k) => { roads.push(pts); lanes.push([pts, k]); every.push(...pts); return lay(last, pts, k ? 'love' : 'job', 2); }); last.fork = 1; last = add(w.fork[0].at(-1), kind(B.bag)); ends.forEach(a => a.next.push(last.id)); }
     else if (w.gate) last.gate = w.gate; else if (w.pay) last.type = 'pay'; else back = last.id;
   });
 
@@ -1340,10 +1344,10 @@ function buildMap(key){
   const inside = (p, x, y) => { mc.setTransform(1, 0, 0, 1, 0, 0); return mc.isPointInPath(p, x, y); }, BW = box.x1 - box.x0, BH = box.y1 - box.y0;
   const block = every.filter((_, i) => i % 2 === 0).map(p => [p.x, p.y, 60]), room = (x, y, w = 0) => { let m = 1e9; for (const [a, b, d] of block) for (let o = -w; o <= w; o += w || 1){ const k = Math.hypot(a - x - o, b - y) - d; if (k < m) m = k; } return m; };
   // 팻말은 길에서 가장 한갓진 쪽에 세운다
-  const sign = (p, t, boat, near, away) => { const gap = (pts, x, y) => Math.min(...pts.map(q => Math.hypot(q.x - x, q.y - y))); let best = null; for (let i = 0; i < 24; i++) for (const r of [84, 104]){ const x = p.x + Math.cos(i / 24 * TAU) * r * 1.15, y = p.y + Math.sin(i / 24 * TAU) * r * .8, k = Math.min(room(x, y, 46), 30) - r * .1 - (near ? Math.max(0, gap(near, x, y) + 90 - gap(away, x, y)) + (inside(isle[1], x - 70, y) && inside(isle[1], x + 70, y) ? 0 : 40) : 0); if (!best || k > best.k) best = {k, x, y}; } signs.push({x: best.x, y: best.y, t, boat}); for (const o of [-50, 0, 50]) block.push([best.x + o, best.y, 42]); };
-  segs.forEach((w, i) => { if (w.fork) w.fork.forEach((pts, k) => sign(pts[pts.length >> 1], ['일에 집중하는 길', '사랑에 집중하는 길'][k], 0, pts, w.fork[1 - k])); });
-  for (const n of nodes) if (n.gate) sign(n, BOARDS[n.gate].n, 1);
-  if (!B.loop) sign(last, B.sub ? '돌아가는 배' : '골인!', B.sub);
+  const sign = (p, t, look, near, away) => { const gap = (pts, x, y) => Math.min(...pts.map(q => Math.hypot(q.x - x, q.y - y))); let best = null; for (let i = 0; i < 24; i++) for (const r of [84, 104]){ const x = p.x + Math.cos(i / 24 * TAU) * r * 1.15, y = p.y + Math.sin(i / 24 * TAU) * r * .8, k = Math.min(room(x, y, 46), 30) - r * .1 - (near ? Math.max(0, gap(near, x, y) + 90 - gap(away, x, y)) + (inside(isle[1], x - 70, y) && inside(isle[1], x + 70, y) ? 0 : 40) : 0) - (nodes.some(q => Math.abs(q.x - x) < 84 && q.y > y && q.y - y < 92) ? 16 : 0); if (!best || k > best.k) best = {k, x, y}; } signs.push({x: best.x, y: best.y, t, ...look}); for (const o of [-50, 0, 50]) block.push([best.x + o, best.y, 42]); };
+  segs.forEach((w, i) => { if (w.fork) w.fork.forEach((pts, k) => sign(pts[pts.length >> 1], ['일 집중', '사랑 집중'][k], {k: ['special', 'love'][k], c: WAYCOL[k]}, pts, w.fork[1 - k])); });
+  for (const n of nodes) if (n.gate) sign(n, BOARDS[n.gate].n, {boat: 1});
+  if (!B.loop) sign(last, B.sub ? '돌아가는 배' : '골인!', B.sub ? {boat: 1} : {k: 'goal', c: KINDS.goal[0]});
   const decor = [];
   for (const m of B.marks){ let best = null; for (let i = 0; i < 500; i++){ const x = box.x0 + rnd() * BW, y = box.y0 + rnd() * BH; if (best && room(x, y) < best.k) continue; if (!inside(isle[2], x, y) || !inside(isle[2], x, y - 60) || !inside(isle[2], x - 44, y) || !inside(isle[2], x + 44, y)) continue; const k = Math.min(room(x, y, 34), room(x, y - 40, 20), .../light|clock|ferris|apt|station|univ|office/.test(m) ? [room(x, y - 80, 12), room(x, y - 118, 12)] : []) - Math.hypot(x - mx, y - my) * .05; if (!best || k > best.k) best = {k, x, y}; } if (best && best.k > -26){ decor.push({x: best.x, y: best.y + 22, r: e, k: m, v: .5}); block.push([best.x, best.y - 14, 74]); if (m === 'light') block.push([best.x, best.y - 70, 66], [best.x, best.y - 125, 60]); } }
   // 그 시기의 가게와 놀이 기구를 섬 곳곳에 세운다. 자리가 나는 대로 차례차례 놓아 종류가 고르게 섞인다
@@ -1355,15 +1359,27 @@ function buildMap(key){
   }
   const patches = Array.from({length: Math.round(size * .7)}, () => ({x: box.x0 + 120 + rnd() * (BW - 240), y: box.y0 + 110 + rnd() * (BH - 220), a: 55 + rnd() * 80, b: 22 + rnd() * 26, k: rnd()})).filter(q => [[-q.a, 0], [q.a, 0], [0, -q.b], [0, q.b]].every(([a, b]) => inside(isle[2], q.x + a, q.y + b)));
   for (const q of patches) if ((e === 1 || e === 2 || e === 9) && q.k < .3){ if (block.some(([a, b, d]) => ((a - q.x) / (q.a + d * .6)) ** 2 + ((b - q.y) / (q.b + d * .6)) ** 2 < 1)) q.k = .9; else for (let s = -1; s <= 1; s++) block.push([q.x + s * q.a * .6, q.y + 8, q.a * .5 + 22]); }
-  for (let i = 0, made = 0; i < 3200 && made < size * 2; i++){
-    const x = box.x0 + rnd() * BW, y = box.y0 + rnd() * BH; if (room(x, y - 10) < 0 || !inside(isle[2], x, y + 6)) continue;
+  for (let i = 0, made = 0; i < 3200 && made < size * 1.5; i++){
+    const x = box.x0 + rnd() * BW, y = box.y0 + rnd() * BH; if (room(x, y - 10) < 8 || !inside(isle[2], x, y + 6)) continue;
     decor.push({x, y, r: e, k: rnd() < (e === 0 ? .06 : .14) ? 'house' : rnd() < .8 ? 'tree' : 'small', v: rnd()}); block.push([x, y - 10, 40]); made++;
   }
   const far = () => { for (;;){ const x = box.x0 - 420 + rnd() * (BW + 840), y = box.y0 - 300 + rnd() * (BH + 600); if (x < box.x0 - 70 || x > box.x1 + 70 || y < box.y0 - 60 || y > box.y1 + 60) return [x, y]; } };
   for (let i = 0; i < 10; i++){ const [x, y] = far(); decor.push({x, y, r: e, k: 'boat', v: rnd()}); } for (let i = 0; i < 14; i++){ const [x, y] = far(); decor.push({x, y, r: e, k: 'rock', v: rnd()}); }
   decor.sort((a, b) => a.y - b.y);
   const waves = Array.from({length: Math.round((BW + 1000) * (BH + 760) / 34000)}, () => [box.x0 - 500 + rnd() * (BW + 1000), box.y0 - 380 + rnd() * (BH + 760), 30 + rnd() * 40]);
-  return {key, e, nodes, roads, isle, signs, decor, patches, waves, box, back};
+  // 칸에서 다음 칸까지의 길 모양. 화살표를 그리고, 이번에 갈 수 있는 길을 밝힐 때 쓴다
+  const close = (pts, n) => { let k = 0, m = 1e9; pts.forEach((p, i) => { const d = Math.hypot(p.x - n.x, p.y - n.y); if (d < m){ m = d; k = i; } }); return [k, m]; }, spots = roads.map(pts => nodes.map(n => close(pts, n))), edges = [];
+  for (const n of nodes) for (const id of n.next){
+    let best = null; roads.forEach((pts, r) => { const [i, a] = spots[r][n.id]; let [j, b] = spots[r][id]; if (B.loop && !id && r === roads.length - 1) [j, b] = [pts.length - 1, 0]; if (j >= i && (!best || a + b < best.d)) best = {d: a + b, pts: pts.slice(i + 1, j)}; });
+    const pts = [n, ...best && best.d < 30 ? best.pts : [], nodes[id]].map(({x, y}) => ({x, y})), len = pts.map((p, i) => i ? Math.hypot(p.x - pts[i - 1].x, p.y - pts[i - 1].y) : 0), half = len.reduce((a, b) => a + b) / 2; let i = 1, s = 0; while (s + len[i] < half) s += len[i++];
+    const t = (half - s) / len[i], a = pts[i - 1], b = pts[i]; edges.push({a: n.id, b: id, pts, x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, r: Math.atan2(b.y - a.y, b.x - a.x)});
+  }
+  // 숫자와 칸 표시는 말이 서는 위쪽을 빼고, 길에서 가장 먼 쪽에 붙인다
+  for (const n of nodes){
+    const ways = edges.filter(q => q.a === n.id || q.b === n.id).map(q => Math.atan2(q.y - n.y, q.x - n.x)), off = (a, b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b))), spot = list => list.map(a => [a, Math.min(1.2, ...ways.map(w => off(w, a))) - Math.abs(off(a, Math.PI / 2) - .85) * .1]).sort((a, b) => b[1] - a[1])[0][0], all = Array.from({length: 11}, (_, i) => -.35 + i * (Math.PI + .7) / 10);
+    n.no = spot(all.filter(a => a < 2)); n.at = spot(all.filter(a => off(a, n.no) > 1.05));
+  }
+  return {key, e, nodes, roads, lanes, edges, isle, signs, decor, patches, waves, box, back};
 }
 
 /* ───────────── 길 따라가기 ───────────── */
@@ -1455,8 +1471,9 @@ const TOWN = {
 };
 
 /* ───────────── 지도 그리기 ───────────── */
-const mapCv = $('map'), mc = mapCv.getContext('2d');
+const mapCv = $('map'), mc = mapCv.getContext('2d'), backCv = el('canvas'), bc = backCv.getContext('2d');
 const cam = {x: 0, y: 0, z: 1}; let dirty = false, wide = false, clock = 0, aim = null, ahead = null; // aim 고를 칸, ahead 앞쪽 칸 번호
+const LIT = {3: '#ff9e45', 10: '#ff9e45', 6: '#ff9e45'}; // 노란 땅에서는 갈 수 있는 길을 주황으로 밝힌다
 const LAND = [['#fff0d8', '#ffcbb8', '#f8a998'], ['#fff0d8', '#c3e096', '#98ca6d'], ['#fff0d8', '#b8e6da', '#88d0c1'], ['#fff0d8', '#f6d47c', '#ebb64a'], ['#ebe2f3', '#b3a1d6', '#8a79bd'], ['#fff0d8', '#bfe8b6', '#8fd09a'], ['#fff6df', '#fbe3a4', '#f3cd78'], ['#f3f4fb', '#cfd6f5', '#aab6ea'], ['#f6d6ff', '#8b3fb0', '#5e2489'], ['#fff0d8', '#d5ecff', '#a5d2ee'], ['#fff0d8', '#ffe59a', '#f7cf62'], ['#fff0d8', '#ffc9a3', '#f0a072'], ['#fff0d8', '#f3c5ea', '#dd9bd3']];
 const LEAF = [['#f4798a', '#e9596f'], ['#4e9f4a', '#357f3c'], ['#2f9e8a', '#1f7d70'], ['#d9772b', '#b85a1c'], ['#51479b', '#3d3580'], ['#3f9d6d', '#2a7d54'], ['#3aa36b', '#24804f'], ['#6f7fd0', '#5565b5'], ['#e83fb8', '#b5179e'], ['#3f8fc4', '#2b72a6'], ['#5aa552', '#3f853f'], ['#d9502b', '#b53a1c'], ['#a24fb5', '#82379a']];
 const SEA = [['#3a9db6', '#62bccf'], ['#1f7f9f', '#3c9bb9'], ['#1b6c88', '#2f86a3'], ['#2a628f', '#407ba8'], ['#2b3168', '#444b8c'], ['#2f93b0', '#55b1c8'], ['#1a8fa8', '#46aebf'], ['#3a5fa8', '#5f80c2'], ['#1b0b33', '#3a1d5c'], ['#2a7fb0', '#4c9cc8'], ['#2391a0', '#45adb9'], ['#1f7f9f', '#3c9bb9'], ['#4a5bb0', '#6b7bc8']];
@@ -1540,41 +1557,73 @@ function drawMap(){
   for (const q of MAP.patches) if (see(q.x, q.y, 160)){
     c.save(); c.translate(q.x, q.y); const o = new Path2D(); o.ellipse(0, 0, q.a, q.b, 0, 0, TAU);
     if ((e === 1 || e === 2 || e === 9) && q.k < .3) paper(c, o, '#74c4d6', 0, -3, 'rgba(40,90,40,.3)');
-    else if (e === 3 && q.k < .55){ c.clip(o); c.fillStyle = '#dca136'; c.fillRect(-q.a, -q.b, q.a * 2, q.b * 2); c.strokeStyle = '#f6d47c'; c.lineWidth = 4; for (let x = -q.a - 40; x < q.a; x += 13){ c.beginPath(); c.moveTo(x, q.b); c.lineTo(x + 40, -q.b); c.stroke(); } }
-    else { c.fillStyle = ['#fbb9a8', '#a9d67e', '#a3ddd0', '#f0c25c', '#978acb', '#a6dcae', '#f7d892', '#bcc6f0', '#6f2f9b', '#b8def4', '#fadb84', '#f6b48c', '#e6aede'][e]; c.fill(o); }
+    else if (e === 3 && q.k < .55){ c.clip(o); c.fillStyle = '#e4ad40'; c.fillRect(-q.a, -q.b, q.a * 2, q.b * 2); c.strokeStyle = '#efc05a'; c.lineWidth = 4; for (let x = -q.a - 40; x < q.a; x += 13){ c.beginPath(); c.moveTo(x, q.b); c.lineTo(x + 40, -q.b); c.stroke(); } }
+    else { c.globalAlpha = .55; c.fillStyle = ['#fbb9a8', '#a9d67e', '#a3ddd0', '#f0c25c', '#978acb', '#a6dcae', '#f7d892', '#bcc6f0', '#6f2f9b', '#b8def4', '#fadb84', '#f6b48c', '#e6aede'][e]; c.fill(o); }
     c.restore();
   }
-  for (const [off, col, wd] of [[7, 'rgba(8,40,54,.26)', 42], [0, '#d8c9ab', 44], [-2, '#fffaf0', 40], [-2, '#e3d6bc', 4]]){
-    c.save(); c.translate(off * .6, off); c.strokeStyle = col; c.lineWidth = wd; if (wd === 4) c.setLineDash([2, 12]);
-    for (const pts of MAP.roads){ c.beginPath(); pts.forEach(p => c.lineTo(p.x, p.y)); c.stroke(); } c.restore();
+  // 건물과 나무는 따로 그린 뒤 땅 색을 살짝 덮어, 칸과 말보다 한 걸음 물러나 보이게 한다
+  if (backCv.width !== mapCv.width || backCv.height !== mapCv.height){ backCv.width = mapCv.width; backCv.height = mapCv.height; }
+  bc.setTransform(1, 0, 0, 1, 0, 0); bc.globalCompositeOperation = 'source-over'; bc.clearRect(0, 0, backCv.width, backCv.height); bc.setTransform(c.getTransform());
+  for (const o of MAP.decor) if (see(o.x, o.y, 340)) o.k === 'boat' || o.k === 'rock' ? drawDecor(c, o) : o.k === 'light' ? (bc.save(), bc.translate(o.x, o.y), bc.scale(1.5, 1.5), drawLighthouse(bc, 0, 0, clock), bc.restore()) : drawDecor(bc, o);
+  bc.setTransform(1, 0, 0, 1, 0, 0); bc.globalCompositeOperation = 'source-atop'; bc.globalAlpha = z < .4 ? .42 : .3; bc.fillStyle = LAND[e][2]; bc.fillRect(0, 0, backCv.width, backCv.height); bc.globalAlpha = 1;
+  c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(backCv, 0, 0); c.restore();
+  // 멀리서 볼수록 칸, 팻말, 말을 크게 그린다
+  const far = z < .4, U = clamp(.52 / z, 1, 1.42), P = clamp(.5 / z, 1, 1.9), S = clamp(.6 / z, 1, 2.3), named = z > .36; // 아주 멀리서는 팻말 대신 길 테두리 색과 배 그림만 남긴다
+  const trace = pts => { c.beginPath(); for (const p of pts) c.lineTo(p.x, p.y); c.stroke(); }, roads = (off, col, wd, list = MAP.roads) => { c.save(); c.translate(off * .6, off); c.strokeStyle = col; c.lineWidth = wd; list.forEach(trace); c.restore(); };
+  roads(7, 'rgba(8,40,54,.26)', 46 * U); roads(0, '#a8936a', 49 * U); for (const [pts, k] of MAP.lanes) roads(0, WAYCOL[k], 58 * U, [pts]); roads(-1, '#fffaf0', 42 * U);
+  const lit = ahead && G ? litEdges() : []; if (lit.length){ const on = lit.map(q => q.pts); roads(-1, '#6b4300', 50 * U, on); roads(-1, LIT[e] || '#ffd75e', 41 * U, on); }
+  c.lineWidth = 5.5 * U; for (const q of MAP.edges) if (see(q.x, q.y)){ c.save(); c.translate(q.x, q.y - 1); c.rotate(q.r); c.scale(U, U); c.lineWidth = 5.5; c.strokeStyle = lit.includes(q) ? '#7a4b00' : '#bfa97f'; c.beginPath(); c.moveTo(-4, -8); c.lineTo(4, 0); c.lineTo(-4, 8); c.stroke(); c.restore(); }
+  for (const s of MAP.signs) if (see(s.x, s.y, 130 * S) && (named || s.boat)){
+    c.save(); c.translate(far ? clamp(s.x, L + 40 * S, L + w / z - 40 * S) : s.x, s.y); c.scale(S, S); c.font = `900 22px ${FONT}`; const g = s.k ? 13 : 0, m = c.measureText(s.t).width / 2 + 11 + g, b = new Path2D(); if (s.boat){ c.save(); c.translate(0, named ? -44 : 0); prop(c, 'boat', 58); c.restore(); } if (!named){ c.restore(); continue; }
+    b.roundRect(-m, -18, m * 2, 36, 9); paper(c, b, s.c || '#fff', 3, 5); if (s.c){ c.strokeStyle = '#fff'; c.lineWidth = 3; c.stroke(b); } c.fillStyle = c.strokeStyle = s.c ? '#fff' : '#10283a'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s.t, g, 1.5); if (g){ c.translate(-m + 21, 0); glyph(c, s.k, 21); } c.restore();
   }
-  for (const o of MAP.decor) if (see(o.x, o.y, 340)) o.k === 'light' ? (c.save(), c.translate(o.x, o.y), c.scale(1.5, 1.5), drawLighthouse(c, 0, 0, clock), c.restore()) : drawDecor(c, o);
-  for (const s of MAP.signs) if (see(s.x, s.y, 130)){ c.save(); c.translate(s.x, s.y); c.rotate(.025); c.font = `900 20px ${FONT}`; const m = c.measureText(s.t).width / 2 + 12, b = new Path2D(); if (s.boat){ c.save(); c.translate(0, -44); prop(c, 'boat', 58); c.restore(); } b.rect(-m, -17, m * 2, 34); paper(c, b, '#fff', 4, 6); c.fillStyle = '#10283a'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s.t, 0, 1); c.restore(); }
   for (const n of MAP.nodes) if (see(n.x, n.y)){
-    const R = n.big ? 40 : 30, p = new Path2D(); p.arc(0, 0, R, 0, TAU);
-    c.save(); c.translate(n.x, n.y); paper(c, p, '#b9c8cb', 4, 9); c.translate(0, -4); c.fillStyle = '#fff'; c.fill(p);
-    c.fillStyle = KINDS[n.type][0]; c.beginPath(); c.arc(0, 0, R - 5, 0, TAU); c.fill(); c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = 3; c.beginPath(); c.arc(0, 0, R - 8.5, Math.PI * 1.1, Math.PI * 1.75); c.stroke();
-    c.fillStyle = c.strokeStyle = '#fff'; glyph(c, n.type, R * .98); c.restore();
+    const R = n.big ? 42 : 33, p = new Path2D(); p.arc(0, 0, R, 0, TAU);
+    c.save(); c.translate(n.x, n.y); c.scale(U, U); paper(c, p, '#9fb1b6', 4, 9); c.translate(0, -4); c.fillStyle = '#fff'; c.fill(p);
+    c.fillStyle = KINDS[n.type][0]; c.beginPath(); c.arc(0, 0, R - 4.5, 0, TAU); c.fill();
+    c.fillStyle = c.strokeStyle = '#fff'; glyph(c, n.type, R * 1.16); c.restore();
   }
-  if (ahead) for (const g of ahead) if (g.b === MAP.key){ const n = MAP.nodes[g.id]; if (!see(n.x, n.y)) continue; c.fillStyle = '#fff'; c.beginPath(); c.arc(n.x + 24, n.y - 28, 15, 0, TAU); c.fill(); c.fillStyle = '#10283a'; c.beginPath(); c.arc(n.x + 24, n.y - 28, 12.5, 0, TAU); c.fill(); c.font = `900 15px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#ffc531'; c.fillText(g.t, n.x + 24, n.y - 27); }
-  if (aim) for (const g of aim) if (g.b === MAP.key){ const n = MAP.nodes[g.id], k = 46 + 5 * Math.sin(clock / 160); c.strokeStyle = '#fff'; c.lineWidth = 11; c.beginPath(); c.arc(n.x, n.y - 3, k, 0, TAU); c.stroke(); c.strokeStyle = g.c; c.lineWidth = 6; c.beginPath(); c.arc(n.x, n.y - 3, k, 0, TAU); c.stroke(); if (g.t){ c.fillStyle = '#fff'; c.beginPath(); c.arc(n.x + 40, n.y - 44, 25, 0, TAU); c.fill(); c.fillStyle = g.c; c.beginPath(); c.arc(n.x + 40, n.y - 44, 21, 0, TAU); c.fill(); c.font = `900 25px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.fillText(g.t, n.x + 40, n.y - 42); } }
-  if (G) for (const t of tokens().sort((a, b) => a.y - b.y)) if (see(t.x, t.y)){
-    c.save(); c.translate(t.x, t.y);
-    if (t.cur){ c.strokeStyle = '#ffc531'; c.lineWidth = 6; c.beginPath(); c.ellipse(0, 0, 25, 11, 0, 0, TAU); c.stroke(); }
-    c.translate(0, -t.hop - (t.cur && !t.hop ? Math.abs(Math.sin(clock / 330)) * 5 : 0)); doll(c, t.i, t.age); c.restore();
+  if (aim) for (const g of aim) if (g.b === MAP.key){ const n = MAP.nodes[g.id], k = (47 + 5 * Math.sin(clock / 160)) * U; c.strokeStyle = '#fff'; c.lineWidth = 12 * U; c.beginPath(); c.arc(n.x, n.y - 3, k, 0, TAU); c.stroke(); c.strokeStyle = g.c; c.lineWidth = 7 * U; c.beginPath(); c.arc(n.x, n.y - 3, k, 0, TAU); c.stroke(); }
+  if (!G) return;
+  const all = tokens().sort((a, b) => a.y - b.y || a.cur - b.cur);
+  for (const t of all) if (see(t.x, t.y)){
+    c.save(); c.translate(t.x, t.y); c.scale(P, P); const hop = t.hop + (t.cur && !t.hop ? Math.abs(Math.sin(clock / 330)) * 5 : 0);
+    if (t.cur){ c.strokeStyle = '#10283a'; c.lineWidth = 9; c.beginPath(); c.ellipse(0, 0, 27, 12, 0, 0, TAU); c.stroke(); c.strokeStyle = '#ffc531'; c.lineWidth = 5; c.stroke(); }
+    c.translate(0, -hop); doll(c, t.i, t.age);
+    if (t.cur){ c.fillStyle = '#ffc531'; c.strokeStyle = '#10283a'; c.lineWidth = 6; const v = new Path2D('M-10 -92 H10 L0 -79Z'); c.stroke(v); c.fill(v); }
+    c.restore();
   }
+  if (far) return;
+  // 말이 서 있는 칸의 종류는 왼쪽 아래에, 몇 칸 앞인지는 오른쪽 아래에 따로 보여 준다
+  const disk = (x, y, r, f) => { c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, r + 3, 0, TAU); c.fill(); c.fillStyle = f; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); };
+  for (const id of new Set(all.filter(t => t.id >= 0).map(t => t.id))){ const n = MAP.nodes[id]; if (!see(n.x, n.y)) continue; const x = n.x + Math.cos(n.at) * 38, y = n.y - 3 + Math.sin(n.at) * 36; disk(x, y, 14, KINDS[n.type][0]); c.save(); c.translate(x, y); c.fillStyle = c.strokeStyle = '#fff'; glyph(c, n.type, 17); c.restore(); }
+  if (ahead) for (const g of ahead) if (g.b === MAP.key){ const n = MAP.nodes[g.id]; if (!see(n.x, n.y)) continue; const x = n.x + Math.cos(n.no) * 38, y = n.y - 3 + Math.sin(n.no) * 36; disk(x, y, 15, '#10283a'); c.font = `900 ${g.t > 9 ? 18 : 21}px ${FONT}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#ffd75e'; c.fillText(g.t, x, y + 1.5); }
+}
+// 이번 차례에 지나갈 수 있는 길. 월급 칸에서는 멈춘다
+function litEdges(){
+  const p = G.players[G.cur], out = []; if (p.b !== MAP.key) return out; const top = Math.max(0, ...ahead.map(a => a.t)); let at = [p.id];
+  for (let i = 0; i < top && at.length; i++){ const go = MAP.edges.filter(q => at.includes(q.a) && !out.includes(q)); out.push(...go); at = go.map(q => q.b).filter(id => MAP.nodes[id].type !== 'pay'); } return out;
 }
 const seat = (k, n) => n < 2 ? [0, 8] : [[-19, 0], [19, 4], [-13, 24], [21, 27]][k];
 function tokens(){
   return G.players.filter(p => p.b === MAP.key).map(p => {
-    if (p.pos) return {i: p.i, x: p.pos.x, y: p.pos.y + 8, hop: p.pos.hop, age: ageOf(p.b), cur: 1};
+    if (p.pos) return {i: p.i, x: p.pos.x, y: p.pos.y + 8, hop: p.pos.hop, age: ageOf(p.b), cur: 1, id: -1};
     const here = G.players.filter(q => q.b === p.b && q.id === p.id && !q.pos), n = MAP.nodes[p.id], [dx, dy] = seat(here.indexOf(p), here.length);
-    return {i: p.i, x: n.x + dx, y: n.y + dy, hop: 0, age: ageOf(p.b), cur: p.i === G.cur};
+    return {i: p.i, x: n.x + dx, y: n.y + dy, hop: 0, age: ageOf(p.b), cur: p.i === G.cur, id: p.id};
   });
 }
-function glide(x, y, z, ms = 500){ const a = {...cam}; return tween(ms, p => { const e = p * p * (3 - 2 * p); cam.x = a.x + (x - a.x) * e; cam.y = a.y + (y - a.y) * e; cam.z = a.z + (z - a.z) * e; redraw(); }); }
-function focus(p, ms){ setWide(false); document.querySelectorAll('.float,.spark').forEach(e => e.remove()); const n = nodeAt(p), z = baseZoom(); if (MAP !== board(p.b)){ MAP = board(p.b); Object.assign(cam, {x: n.x, y: n.y - 18, z}); } return glide(n.x, n.y - 18, z, ms); }
-function setWide(on){ wide = on; $('tMap').textContent = on ? '내 자리로' : '전체 지도'; }
+let flight = 0;
+function glide(x, y, z, ms = 500){ const a = {...cam}, me = ++flight; return tween(ms, p => { if (me !== flight) return; const e = p * p * (3 - 2 * p); cam.x = a.x + (x - a.x) * e; cam.y = a.y + (y - a.y) * e; cam.z = a.z + (z - a.z) * e; redraw(); }); }
+function goBoard(p){ setWide(false); document.querySelectorAll('.float,.spark,.tip').forEach(e => e.remove()); const n = nodeAt(p); if (MAP !== board(p.b)){ MAP = board(p.b); Object.assign(cam, {x: n.x, y: n.y - 18, z: baseZoom()}); } return n; }
+function focus(p, ms){ const n = goBoard(p); return glide(n.x, n.y - 18, baseZoom(), ms); }
+// 내 말과 앞으로 갈 칸들이 안내판에 가리지 않고 되도록 많이 보이게 맞춘다. list는 가까운 칸부터
+function look(p, list, ms){
+  const n = goBoard(p), {w, h} = view(), top = $('era').offsetHeight + 16, z0 = baseZoom(), z1 = Math.max(z0 * .76, .47); let b = [n.x - 60, n.y - 100, n.x + 50, n.y + 45], z = z0;
+  for (const a of list) if (a.b === MAP.key){ const q = MAP.nodes[a.id], u = [Math.min(b[0], q.x - 52), Math.min(b[1], q.y - 48), Math.max(b[2], q.x + 58), Math.max(b[3], q.y + 50)], fit = Math.min(w / (u[2] - u[0]), (h - top - 8) / (u[3] - u[1])); if (fit < z1) break; b = u; z = Math.min(z0, fit); }
+  return glide((b[0] + b[2]) / 2, (b[1] + b[3]) / 2 - (top - 8) / 2 / z, z, ms);
+}
+const front = p => { const out = []; for (let v = 1; v <= Math.min(G.max, 14); v++) out.push(...reach(p, v)); return out; };
+function setWide(on){ wide = on; $('mapbox').classList.toggle('wide', on); $('tMap').textContent = on ? '내 자리로' : '전체 지도'; }
 function fitAll(ms = 500){ const {w, h} = view(), b = MAP.box; setWide(true); return glide((b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2 - 10, Math.min(w / (b.x1 - b.x0), h / (b.y1 - b.y0 + 60)), ms); }
 {
   const pts = new Map(); let pinch = 0;
@@ -1582,16 +1631,23 @@ function fitAll(ms = 500){ const {w, h} = view(), b = MAP.box; setWide(true); re
   mapCv.onpointermove = e => {
     const o = pts.get(e.pointerId); if (!o) return;
     if (pts.size === 1){ cam.x -= (e.clientX - o[0]) / cam.z; cam.y -= (e.clientY - o[1]) / cam.z; }
-    pts.set(e.pointerId, [e.clientX, e.clientY]);
+    pts.set(e.pointerId, [e.clientX, e.clientY]); flight++; if (from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 8) document.querySelector('.tip')?.remove();
     if (pts.size === 2){ const [a, b] = [...pts.values()], dist = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) cam.z = clamp(cam.z * dist / pinch, .1, 2); pinch = dist; }
     if (MAP){ cam.x = clamp(cam.x, MAP.box.x0, MAP.box.x1); cam.y = clamp(cam.y, MAP.box.y0, MAP.box.y1); } redraw();
   };
   mapCv.onpointercancel = e => { pts.delete(e.pointerId); pinch = 0; };
   mapCv.onpointerup = e => {
-    pts.delete(e.pointerId); pinch = 0; const bs = $('btns').children; if (!aim || aim.length < 2 || bs.length !== aim.length || !from || Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 8) return;
-    const b = mapCv.getBoundingClientRect(), x = (e.clientX - b.left - b.width / 2) / cam.z + cam.x, y = (e.clientY - b.top - b.height / 2) / cam.z + cam.y, far = aim.map(g => Math.hypot(MAP.nodes[g.id].x - x, MAP.nodes[g.id].y - y)), k = far.indexOf(Math.min(...far)); if (far[k] < Math.max(70, 40 / cam.z)) bs[k].click();
+    pts.delete(e.pointerId); pinch = 0; const bs = $('btns').children; if (!from || Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 8) return;
+    const b = mapCv.getBoundingClientRect(), x = (e.clientX - b.left - b.width / 2) / cam.z + cam.x, y = (e.clientY - b.top - b.height / 2) / cam.z + cam.y; if (!aim || aim.length < 2 || bs.length !== aim.length) return tip(x, y);
+    const far = aim.map(g => Math.hypot(MAP.nodes[g.id].x - x, MAP.nodes[g.id].y - y)), k = far.indexOf(Math.min(...far)); if (far[k] < Math.max(70, 40 / cam.z)) bs[k].click(); else tip(x, y);
   };
   mapCv.addEventListener('wheel', e => { e.preventDefault(); cam.z = clamp(cam.z * Math.exp(-e.deltaY * .0012), .1, 2); redraw(); }, {passive: false});
+}
+// 칸을 누르면 무슨 칸인지 알려 준다
+function tip(x, y){
+  document.querySelectorAll('.tip').forEach(e => e.remove()); if (!MAP) return; const d = q => Math.hypot(q.x - x, q.y - y), n = MAP.nodes.reduce((a, b) => d(b) < d(a) ? b : a); if (d(n) > Math.max(46, 22 / cam.z)) return;
+  const {w, h} = view(), a = ahead?.find(g => g.b === MAP.key && g.id === n.id), t = el('div', {className: 'tip'}, icon(n.type, 13, '#fff', KINDS[n.type][0]), el('span', {}, el('b', {textContent: KINDS[n.type][1] + (a ? `, ${a.t}칸 앞` : '')}), el('small', {textContent: KINDS[n.type][2].replace('고등학교 시절부터 나와요. ', '').split('. ')[0].replace(/\.$/, '')}))); $('mapbox').append(t);
+  const u = w / 2 + (n.x - cam.x) * cam.z, v = h / 2 + (n.y - cam.y) * cam.z, r = 40 * cam.z + 8, low = v - r - t.offsetHeight < 6; t.style.left = clamp(u - t.offsetWidth / 2, 6, Math.max(6, w - t.offsetWidth - 6)) + 'px'; t.style.top = clamp(low ? v + r : v - r - t.offsetHeight, 6, Math.max(6, h - t.offsetHeight - 6)) + 'px'; setTimeout(() => t.remove(), 2600);
 }
 function floatAt(p, text, n){
   if (fast() || p.b !== MAP.key) return;
@@ -1953,7 +2009,7 @@ async function bonus(p){
 }
 
 /* ───────────── 진행 ───────────── */
-const WAYCOL = ['#a87a00', '#e0487a'], TILEV = {event: 2.4, special: 3.4, bad: -2.5, doom: -4, fate: 2.2, love: 2.2, pay: 3, start: 3, goal: 4};
+const TILEV = {event: 2.4, special: 3.4, bad: -2.5, doom: -4, fate: 2.2, love: 2.2, pay: 3, start: 3, goal: 4};
 const tileV = (p, a) => { const t = nodeAt(a).type; return t === 'fate' && !p.mate ? 3.4 : t === 'love' && p.mate ? 3.2 : TILEV[t]; };
 const cardV = (p, a, b) => { let s = 0; for (let v = a; v <= b; v++){ const w = reach(p, v).map(x => tileV(p, x)); s += Math.max(...w); } return s / (b - a + 1); };
 const tileIcons = (list, max = 5) => { const m = new Map(); for (const t of list) m.set(t, (m.get(t) || 0) + 1); return el('span', {className: 'icons'}, ...[...m].slice(0, max).map(([t]) => { const v = icon(t, 10, '#fff', KINDS[t][0]); v.title = KINDS[t][1]; return v; })); };
@@ -1975,7 +2031,7 @@ async function turn(p){
 function laneOf(a, other, from){ const list = [a]; let x = a; const stop = new Set([from.b + from.id]); for (let y = other, i = 0; i < 200 && y && !same(y, from); i++){ stop.add(y.b + y.id); y = nextOf(y)[0]; } for (let i = 0; i < 200; i++){ x = nextOf(x)[0]; if (!x || stop.has(x.b + x.id)) break; list.push(x); } return list; }
 async function askWay(p, steps){
   const ways = nextOf(p), sub = nodeAt(p).gate, S = sub && BOARDS[sub], lanes = ways.map((w, i) => laneOf(w, ways[1 - i], {b: p.b, id: p.id})), to = ways.map(w => reach(w, steps - 1)[0]), col = sub ? ['#1b6c88', '#b5179e'] : WAYCOL;
-  aim = to.map((a, i) => ({...a, c: col[i]})); redraw(); stage = {prop: sub ? 'ship' : 'sign', kind: ''};
+  aim = to.map((a, i) => ({...a, c: col[i]})); look(p, to, 350); redraw(); stage = {prop: sub ? 'ship' : 'sign', kind: ''};
   const body = i => [el('small', {textContent: sub ? i ? S.d : '하던 대로 큰길을 걸어요' : `${i ? '운명과 사랑' : '특수 이벤트'} 칸이 ${lanes[i].filter(a => (i ? ['fate', 'love'] : ['special']).includes(nodeAt(a).type)).length}개 있어요`}), el('span', {className: 'arrive'}, tileIcons(lanes[i].map(a => nodeAt(a).type), 6), el('span', {textContent: `이번에 도착: ${KINDS[nodeAt(to[i]).type][1]}`}))];
   setPanel(p, {title: sub ? `${S.n}으로 가는 배가 있어요` : '일과 사랑, 어디에 집중할까요?', text: `남은 이동 ${steps}칸${G.era < LAST ? `, 이 시절은 ${restOf() > 1 ? `${restOf()}턴 남음` : '마지막 턴'}` : ''}`});
   const ai = sub === 's2' ? +(randomInt(10) < 4 + (p.lu > 3 ? 3 : 0)) : sub === 's3' ? +!!(p.job && p.lv < TOP && lacks(p, p.job, p.lv + 1).length) : sub === 's4' ? +(placeOf(p) > 1 && randomInt(10) < 8) : p.wed ? +(randomInt(10) < 4) : +(randomInt(10) < 6);
@@ -1988,7 +2044,7 @@ async function move(p, steps){
       const was = p.b; Object.assign(p, to); p.pos = null; MAP = board(p.b); const n = nodeAt(p); Object.assign(cam, {x: n.x, y: n.y - 18, z: baseZoom()}); redraw(); eraBar(); tags(); sfx.step();
       if (BOARDS[p.b].sub){ banner(BOARDS[p.b].n); await sleep(650); } else if (BOARDS[was].sub) await sleep(250);
     } else {
-      const b = nodeAt(to); p.pos = {x: a.x, y: a.y, hop: 0};
+      const b = nodeAt(to); p.pos = {x: a.x, y: a.y, hop: 0}; flight++;
       await tween(steps > 6 ? 140 : 190, t => { p.pos.x = a.x + (b.x - a.x) * t; p.pos.y = a.y + (b.y - a.y) * t; p.pos.hop = Math.sin(Math.PI * t) * 26; cam.x += (p.pos.x - cam.x) * .14; cam.y += (p.pos.y - 18 - cam.y) * .14; redraw(); });
       p.id = to.id; p.pos = null; sfx.step();
     }
@@ -2004,7 +2060,7 @@ async function loop(){
   const all = G.players;
   while (true){
     const p = all[G.cur]; rush = 1; fresh = true; ahead = aim = null; tags(); eraBar(); $('btns').replaceChildren(); stage = p.goal ? {prop: 'light', kind: 'goal'} : mine(p);
-    await Promise.all([focus(p, 450), handoff(p)]); eraBar();
+    await Promise.all([p.goal ? focus(p, 450) : look(p, front(p), 450), handoff(p)]); eraBar();
     if (G.phase === 'enter'){                       // 새 시절에 들어서면 한 사람씩 맞이한다
       await birth(p); await enter(p); await birth(p); tags(); G.cur = (G.cur + 1) % all.length; if (!G.cur) G.phase = 'play'; store.set(); continue;
     }
@@ -2060,7 +2116,7 @@ function eraBar(){
 /* ───────────── 결과 ───────────── */
 function show(id){ for (const s of ['title', 'game', 'end']) $(s).hidden = s !== id; scrollTo(0, 0); }
 function begin(g){
-  shown.length = 0; aim = ahead = null; run++; rush = 1; armed = false; heat = 0; document.querySelectorAll('.hand,.party,.jobs,.eratitle,.float,.spark,.conf').forEach(e => e.remove()); replay = g.done || []; delete g.done; gap = 1e9; G = g; G.rng ??= rawInt(2 ** 32) | 0; boards = {}; const p = G.players[G.cur]; MAP = board(p.b); lit = null; wheel = {}; beam = -Math.PI / 2; show('game');
+  shown.length = 0; aim = ahead = null; run++; rush = 1; armed = false; heat = 0; document.querySelectorAll('.hand,.party,.jobs,.eratitle,.float,.spark,.tip,.conf').forEach(e => e.remove()); replay = g.done || []; delete g.done; gap = 1e9; G = g; G.rng ??= rawInt(2 ** 32) | 0; boards = {}; const p = G.players[G.cur]; MAP = board(p.b); lit = null; wheel = {}; beam = -Math.PI / 2; show('game');
   const n = nodeAt(p); Object.assign(cam, {x: n.x, y: n.y, z: baseZoom()}); redraw(); store.set(); return loop();
 }
 function newGame({players, min, max, len = LENGTHS[1][2], turns = LENGTHS[1][1]}){
@@ -2123,11 +2179,11 @@ function help(){
     ...h('연애와 가족', '고등학교 때부터 연애할 수 있어요. 결혼은 성년 시절부터 해요. 운명 칸에서 상대를 만나요. 직업 등급이 높을수록 상대의 등급도 높아요. 사랑 칸에서 데이트로 애정도를 올리고 고백해요. 애정도가 곧 성공 확률이에요. 결혼한 뒤 애정도가 100%가 되면 아이가 태어나고, 배우자와 다 큰 자식의 월급도 내 자산이 돼요.'),
     ...h('갈림길과 배', '일에 집중할지 사랑에 집중할지, 배를 타고 다른 섬에 다녀올지 골라요. 황혼기에는 한방역전섬이 있어요.'),
     ...h('골인', '먼저 골인하면 모두가 도착할 때까지 차례마다 룰렛으로 자산을 늘려요.'),
-    el('h3', {textContent: '칸의 종류'}), g, el('p', {textContent: '지도는 끌어서 움직이고, 위쪽 이름표를 누르면 수첩이 나와요. 고를 때마다 저장돼요. 컴퓨터 차례에는 화면을 누르면 빨라져요.'})]);
+    el('h3', {textContent: '칸의 종류'}), g, el('p', {textContent: '지도는 끌어서 움직이고, 칸을 누르면 무슨 칸인지 알려 줘요. 밝게 칠한 길은 이번에 갈 수 있는 곳이에요. 위쪽 이름표를 누르면 수첩이 나와요. 고를 때마다 저장돼요. 컴퓨터 차례에는 화면을 누르면 빨라져요.'})]);
 }
 const soundName = () => muted ? '소리 켜기' : '소리 끄기';
 $('tMenu').onclick = () => openDlg('메뉴', [], [['계속하기', () => {}], ['도움말', help], [quick < 1 ? '보통 속도로' : '빠르게 하기', () => { quick = quick < 1 ? 1 : .55; }], [soundName(), () => { muted = !muted; }], [autoOn ? '글 자동 넘김 끄기' : '글 자동 넘김 켜기', () => { autoOn = !autoOn; try { localStorage.setItem('rolling-life-auto', autoOn ? '1' : '0'); } catch {} }], ['처음 화면으로 나가기', quit]]);
-$('tMap').onclick = () => { if (wide) focus(G.players[G.cur], 500); else fitAll(); };
+$('tMap').onclick = () => { if (wide) look(G.players[G.cur], G.players[G.cur].goal ? [] : front(G.players[G.cur]), 500); else fitAll(); };
 const quit = () => openDlg('처음 화면으로 나갈까요?', [el('p', {textContent: '지금까지 고른 것이 모두 저장돼서 나중에 이어서 할 수 있어요.'})], [['계속하기', () => {}], ['나가기', home]]);
 new ResizeObserver(drawScene).observe($('scene'));
 addEventListener('keydown', e => { keyed = true; if (e.key === 'Enter' || e.key === ' ') tap(); }, true);
