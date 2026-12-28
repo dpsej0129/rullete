@@ -59,13 +59,14 @@ input[type=text],input[type=number],select{width:100%;padding:9px 10px;border:2p
 #go{position:sticky;bottom:12px;z-index:1;box-shadow:0 4px 0 #cf920b,0 0 0 7px var(--paper),0 9px 0 7px var(--paper)}
 @media(min-width:700px) and (max-height:500px){#title{grid-template-columns:minmax(0,1fr) 350px;gap:16px;padding:12px 16px;align-items:start;align-content:start}.hero{position:sticky;top:12px;justify-self:start;text-align:left;padding:0}.logo{justify-content:flex-start}.logo span{width:44px;font-size:1.7rem}.lead{font-size:.95rem}.sheet{padding:16px}}
 .hint{color:var(--soft);font-size:.9rem;margin-top:6px}
+.hint button{border:0;background:none;color:#1a5fa8;font:inherit;font-weight:800;text-decoration:underline;padding:4px 0;cursor:pointer}
 .err{color:#b3261e;font-weight:700}
 
 /* 게임 화면 */
 #game{height:100vh;height:100dvh;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 390px;grid-template-areas:"tags panel" "map panel"}
 #tags{grid-area:tags;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;padding:9px;background:var(--deep)}
 .tag{position:relative;display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:8px;background:#d3e0e3;border-radius:11px;padding:5px 10px 5px 6px;text-align:left;box-shadow:inset 0 -5px 0 var(--c);line-height:1.3;transition:transform .2s}
-.tag .bag{position:absolute;right:7px;top:-5px;display:flex;gap:3px}.tag .bag u{width:11px;height:15px;border-radius:3px;background:var(--lamp);border:2px solid var(--ink)}
+.tag .bag{position:absolute;right:8px;top:-6px;display:flex;gap:3px}.tag .bag u{width:15px;height:9px;border-radius:3px;background:var(--lamp);border:2px solid var(--ink)}
 .tag.on{background:#fff;outline:3px solid var(--lamp)}
 .tag canvas{width:42px;height:46px;margin-bottom:4px}
 .tag .nm{display:flex;align-items:center;gap:5px;font-weight:700;font-size:.92rem;white-space:nowrap;overflow:hidden}
@@ -130,8 +131,9 @@ input[type=text],input[type=number],select{width:100%;padding:9px 10px;border:2p
 .ahead{grid-area:h;color:#fff;text-align:center;padding:4px 8px;line-height:1.35}.ahead b{display:block;font-size:1.3rem;font-weight:900;color:var(--lamp)}.ahead span{font-size:.92rem;display:block;min-height:2.7em;text-wrap:balance}
 .yard{grid-area:y;width:100%;height:100%;min-height:0;border-radius:12px;display:block}
 .pad{background:var(--c);color:#fff;border-radius:16px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr 1fr;align-items:center;column-gap:10px;padding:6px 14px;text-align:left;box-shadow:inset 0 -8px 0 rgba(4,22,34,.28);touch-action:none;min-width:0;overflow:hidden;position:relative}
-.pad.down{box-shadow:inset 0 5px 0 rgba(4,22,34,.35);filter:brightness(1.15)}.pad canvas{grid-row:1/3;width:58px;height:62px;pointer-events:none}.pad b{font-weight:900;font-size:1.1rem;align-self:end;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pad small{font-weight:800;font-size:.95rem;align-self:start;min-height:1.5em;white-space:nowrap}
+.pad.down{box-shadow:inset 0 5px 0 rgba(4,22,34,.35);filter:brightness(1.15)}.pad canvas{grid-row:1/3;width:58px;height:62px;pointer-events:none;background:rgba(255,255,255,.9);border-radius:14px}.pad b{font-weight:900;font-size:1.1rem;align-self:end;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pad small{font-weight:800;font-size:.95rem;align-self:start;min-height:1.5em;white-space:nowrap}
 .pad[data-k] small{max-width:100%;font-size:.88rem}.pad[data-k=good] small{background:#fff;color:var(--up);border-radius:6px;padding:0 7px;justify-self:start}.pad[data-k=bad] small{background:#fff;color:var(--down);border-radius:6px;padding:0 7px;justify-self:start}
+@media(max-width:430px){.pad{padding:6px 9px;column-gap:8px}.pad canvas{width:46px;height:50px}.pad small{font-size:.86rem}}
 @media(orientation:landscape) and (min-height:501px){.pad canvas{width:104px!important;height:113px!important}.pad b{font-size:1.25rem}.pad small{font-size:1.05rem}}
 .pad kbd{display:none;position:absolute;right:8px;top:8px;background:rgba(255,255,255,.92);color:var(--ink);border-radius:6px;padding:0 9px;font:800 .9rem/1.6 inherit}@media(hover:hover) and (pointer:fine){.pad kbd{display:block}}
 @media(orientation:landscape){.arena{grid-template:"h h h" auto "a y b" minmax(0,1fr)/clamp(104px,15vw,200px) minmax(0,1fr) clamp(104px,15vw,200px)}.arena.p1{grid-template:"h h" auto "y a" minmax(0,1fr)/minmax(0,1fr) clamp(104px,15vw,200px)}.arena.p3{grid-template:"h h h" auto "a y b" minmax(0,1fr) "c y b" minmax(0,1fr)/clamp(104px,15vw,200px) minmax(0,1fr) clamp(104px,15vw,200px)}.arena.p4{grid-template:"h h h" auto "a y b" minmax(0,1fr) "c y d" minmax(0,1fr)/clamp(104px,15vw,200px) minmax(0,1fr) clamp(104px,15vw,200px)}
@@ -237,7 +239,7 @@ dialog h3{margin-top:14px;font-size:1.05rem}
   </div>
     <form class="sheet" id="setup" novalidate>
       <button type="button" class="btn main" id="resume" hidden>이어서 하기</button>
-      <fieldset><legend>몇 명이 하나요?</legend><div class="seg" id="count"></div></fieldset>
+      <fieldset><legend>몇 명이 하나요?</legend><div class="seg" id="count"></div><p class="hint" id="duo">둘이라면 <button type="button" id="addCpu">컴퓨터 한 명 끼우기</button>를 권해요.</p></fieldset>
       <fieldset><legend>누가 하나요?</legend><div id="rows"></div></fieldset>
       <fieldset><legend>한 판 길이</legend><div class="seg" id="len"></div></fieldset>
       <details id="more"><summary>룰렛 숫자와 턴 정하기<span id="now"></span></summary>
@@ -319,18 +321,18 @@ const FEAST = {
 
 // 월급날 특징: vary 0~x 더, tip 세 번에 한 번 x 더, hit 여섯 번에 한 번 x 더
 const JOBS = {
-  fisher: {n: '어부',        s: 'st', pay: 190, perk: 'vary', x: 140},
-  wood:   {n: '목수',        s: 'st', pay: 250},
-  post:   {n: '우체부',      s: 'wi', pay: 190, perk: 'tip', x: 180},
-  books:  {n: '서점 주인',   s: 'wi', pay: 250},
-  baker:  {n: '빵집 주인',   s: 'ch', pay: 250},
-  music:  {n: '떠돌이 악사', s: 'ch', pay: 170, perk: 'hit', x: 580},
-  rescue: {n: '구조대장',    s: 'st', pay: 340, pro: 1},
-  soccer: {n: '축구 선수',   s: 'st', pay: 240, pro: 1, perk: 'hit', x: 720},
-  doctor: {n: '의사',        s: 'wi', pay: 340, pro: 1},
-  invent: {n: '발명가',      s: 'wi', pay: 220, pro: 1, perk: 'vary', x: 280},
-  design: {n: '디자이너',    s: 'ch', pay: 340, pro: 1},
-  stage:  {n: '연극 연출가', s: 'ch', pay: 240, pro: 1, perk: 'hit', x: 720},
+  fisher: {n: '어부', i: 'wave',        s: 'st', pay: 190, perk: 'vary', x: 140},
+  wood:   {n: '목수', i: 'house',        s: 'st', pay: 250},
+  post:   {n: '우체부', i: 'letter',      s: 'wi', pay: 190, perk: 'tip', x: 180},
+  books:  {n: '서점 주인', i: 'book',   s: 'wi', pay: 250},
+  baker:  {n: '빵집 주인', i: 'bento',   s: 'ch', pay: 250},
+  music:  {n: '떠돌이 악사', i: 'guitar', s: 'ch', pay: 170, perk: 'hit', x: 580},
+  rescue: {n: '구조대장', i: 'medal',    s: 'st', pay: 340, pro: 1},
+  soccer: {n: '축구 선수', i: 'ball',   s: 'st', pay: 240, pro: 1, perk: 'hit', x: 720},
+  doctor: {n: '의사', i: 'potion',        s: 'wi', pay: 340, pro: 1},
+  invent: {n: '발명가', i: 'flask',      s: 'wi', pay: 220, pro: 1, perk: 'vary', x: 280},
+  design: {n: '디자이너', i: 'palette',    s: 'ch', pay: 340, pro: 1},
+  stage:  {n: '연극 연출가', i: 'mask', s: 'ch', pay: 240, pro: 1, perk: 'hit', x: 720},
 };
 const PERK = {vary: j => `월급날 최대 ${fmt(j.x)} 더`, tip: j => `월급날 셋 중 한 번 ${fmt(j.x)} 더`, hit: j => `월급날 여섯 중 한 번 대박 ${fmt(j.x)}`};
 const SCHOOL = {st: '체육 대학', wi: '이공 대학', ch: '예술 대학'};
@@ -343,12 +345,12 @@ const CLUBS = {
   act:   {n: '연극부', s: 'ch', i: 'mask',   x: '무대 뒤에서 다 함께 발성 연습을 한다.'},
 };
 const MATES = [
-  {n: '나래', d: '책을 읽으며 걷는 사람', col: '#d9822b', skin: '#ffdcbd', hair: '#4a2f27', hat: 'glasses'},
-  {n: '바우', d: '무거운 것을 대신 들어 주는 사람', col: '#4b7f52', skin: '#e0a878', hair: '#2b211d', hat: 'cap'},
-  {n: '소리', d: '늘 노래를 흥얼거리는 사람', col: '#7a4fb5', skin: '#ffe3c9', hair: '#5b3a78', hat: 'phones'},
-  {n: '단비', d: '길고양이 이름을 다 아는 사람', col: '#3a8fb7', skin: '#f5c79c', hair: '#33261f', hat: 'flower'},
-  {n: '한결', d: '약속 시간보다 먼저 오는 사람', col: '#5c6b78', skin: '#ffd9b8', hair: '#1f2933', hat: 'scarf'},
-  {n: '새벽', d: '해 뜨는 자리를 아는 사람', col: '#d4637c', skin: '#d99a6c', hair: '#3a2430', hat: 'band'},
+  {n: '나래', d: '책을 읽으며 걷는 사람', s: 'wi', p: '지혜 도전 성공률 +10%', col: '#d9822b', skin: '#ffdcbd', hair: '#4a2f27', hat: 'glasses'},
+  {n: '바우', d: '무거운 것을 대신 들어 주는 사람', s: 'st', p: '체력 도전 성공률 +10%', col: '#4b7f52', skin: '#e0a878', hair: '#2b211d', hat: 'cap'},
+  {n: '소리', d: '늘 노래를 흥얼거리는 사람', s: 'ch', p: '끼 도전 성공률 +10%', col: '#7a4fb5', skin: '#ffe3c9', hair: '#5b3a78', hat: 'phones'},
+  {n: '단비', d: '길고양이 이름을 다 아는 사람', half: 1, p: '돈을 잃을 때 절반만 잃어요', col: '#3a8fb7', skin: '#f5c79c', hair: '#33261f', hat: 'flower'},
+  {n: '한결', d: '약속 시간보다 먼저 오는 사람', card: 1, p: '시기가 바뀔 때 주머니 카드 한 장 더', col: '#5c6b78', skin: '#ffd9b8', hair: '#1f2933', hat: 'scarf'},
+  {n: '새벽', d: '해 뜨는 자리를 아는 사람', pay: 30, p: '월급날마다 +30만원', col: '#d4637c', skin: '#d99a6c', hair: '#3a2430', hat: 'band'},
 ];
 
 /* 효과: m 돈, st·wi·ch 능력치, cl 동아리, lo 호감, mv 앞으로 이동, skip 쉬기, all 모두에게 */
@@ -606,7 +608,7 @@ const DECK = {
   dch1: [['mask', '성대모사 연습', '교장 선생님 목소리가 제일 어렵다.'], ['note', '복도 콘서트', '울림이 좋아서 자꾸 부르게 된다.'], ['photo', '거울 앞 춤 연습', '거울 속 사람이 반 박자 늦다.']],
 };
 const GOODS = [['귤밭', 300, 60], ['민박집', 700, 140], ['유람선', 1500, 300]];
-const HOMES = [{n: '셋집', c: 0, rent: 30, d: '아낀 돈으로 월급날마다 +30만원'}, {n: '작은 집', c: 600, v: [900, 0], d: '마지막에 900만원에 팔려요'}, {n: '언덕 위 큰 집', c: 1500, v: [1000, 20], d: '마지막에 1,000만~3,000만원에 팔려요'}];
+const HOMES = [{n: '셋집', c: 0, rent: 30, d: '아낀 돈으로 월급날마다 +30만원. 짐이 가벼워 주머니 카드도 한 장 더'}, {n: '작은 집', c: 600, v: [900, 0], d: '마지막에 900만원에 팔려요'}, {n: '언덕 위 큰 집', c: 1500, v: [1000, 20], d: '마지막에 1,000만~3,000만원에 팔려요. 손님이 많아 시기마다 말 걸기 한 번 더'}];
 // 한 번 더 하다가 실패(F), +2에서 멈춤(N), 끝까지 성공(W)
 Object.assign(DECK, {
   Fst: [['꼬르륵', '배가 고파져서 하던 것을 다 잊고 집에 왔다.'], ['신발이 먼저 지쳤다', '밑창이 입을 벌려서 맨발로 걸어왔다.'], ['만세 하고 넘어졌다', '무릎보다 자존심이 더 까졌다.'], ['다리에 쥐가 났다', '한 발로 콩콩 뛰어 집까지 왔다. 그것도 운동이긴 했다.']],
@@ -874,7 +876,7 @@ function hill(c, w, h, y, amp, len, ph, fill){
 let stage = {prop: 'light', kind: ''}, sceneArgs = null;
 function drawScene(){
   if (!sceneArgs) return; const {c, w, h} = fit($('sceneCv')); if (!w || !h) return;
-  const {r, i, key, mate, rival, mood, t0} = sceneArgs, [s0, s1, h0, h1, h2] = SKY[r], u = Math.min(h / 200, 1.05);
+  const {r, i, key, mate, rival, both, mood, t0} = sceneArgs, [s0, s1, h0, h1, h2] = SKY[r], u = Math.min(h / 200, 1.05);
   const g = c.createLinearGradient(0, 0, 0, h * .75); g.addColorStop(0, s0); g.addColorStop(1, s1); c.fillStyle = g; c.fillRect(0, 0, w, h);
   c.fillStyle = r === 4 ? '#fff3c4' : r === 3 ? '#fff1c9' : '#fffdf0'; c.beginPath(); c.arc(w * .6, h * (r === 3 ? .52 : .3), 24 * u + 6, 0, TAU); c.fill();
   if (r === 4){ c.fillStyle = '#fff'; for (let k = 0; k < 26; k++){ c.globalAlpha = .4 + (k % 5) * .13; c.beginPath(); c.arc((k * 97 % 101) / 101 * w, (k * 53 % 47) / 47 * h * .5, 1 + k % 3 * .5, 0, TAU); c.fill(); } c.globalAlpha = 1; }
@@ -886,7 +888,7 @@ function drawScene(){
   const age = calm.matches || !mood ? 1 : clamp((performance.now() - t0) / 1100, 0, 1), dy = mood === 'good' ? -Math.abs(Math.sin(age * TAU)) * h * .13 * (1 - age * .5) : 0, dx = mood === 'bad' ? Math.sin(age * 34) * 5 * (1 - age) : 0;
   const put = (x, y, s, fn) => { c.save(); c.translate(x, y); c.scale(s, s); fn(); c.restore(); };
   if (!low) put(x + dx, h * .95 + dy, k, () => doll(c, i, r, mood));
-  if (two) put(tall ? x + k * 44 - dx : up ? w - 14 - k * 16 : x + k * 42 - dx, h * .95 + (rival != null ? -dy * .1 : dy), k, () => figure(c, pal, r, rival != null ? {good: 'bad', bad: 'good'}[mood] : mood));
+  if (two) put(tall ? x + k * 44 - dx : up ? w - 14 - k * 16 : x + k * 42 - dx, h * .95 + (rival != null && !both ? -dy * .1 : dy), k, () => figure(c, pal, r, rival != null && !both ? {good: 'bad', bad: 'good'}[mood] : mood));
   if (!low) put(tall ? w - sz * .62 : two && up ? w - 34 - k * 36 - sz * .4 : w - Math.max(sz * .62, w * .25), h * (tall ? .6 : .62), 1, () => { c.rotate(-.05); prop(c, key, sz); });
 }
 function drawTitle(t = 0){
@@ -918,19 +920,29 @@ function drawTitle(t = 0){
 
 /* ───────────── 지도 만들기 ───────────── */
 // 시기마다 모양이 다른 고리 모양 보드. 안쪽으로 가로지르는 길이 하나 있다.
-const FORM = [
-  {r: a => 1 + .1 * Math.cos(3 * a + .5), ax: 1.4}, {r: a => 1 / (Math.abs(Math.cos(a)) ** 3.4 + Math.abs(Math.sin(a)) ** 3.4) ** (1 / 3.4), ax: 1.5},
-  {r: a => 1 + .13 * Math.cos(2 * a) - .06 * Math.cos(4 * a), ax: 1.3}, {r: a => 1 + .085 * Math.cos(5 * a + .3), ax: 1.38}, {r: a => 1 + .12 * Math.sin(a) + .06 * Math.cos(4 * a), ax: 1.42},
+// 시기마다 길의 생김새가 다르다. pre 집에서 갈림길까지, lanes 두 갈래, post 만나는 곳에서 집까지. 집은 pre의 첫 점이다
+const sweep = (x, y, rx, ry, a, b) => Array.from({length: 61}, (_, i) => { const k = a + (b - a) * i / 60; return [x + rx * Math.cos(k * Math.PI), y + ry * Math.sin(k * Math.PI)]; });
+const flow = q => q.slice(1).flatMap((_, i) => { const p = [q[Math.max(0, i - 1)], q[i], q[i + 1], q[Math.min(q.length - 1, i + 2)]]; return Array.from({length: 16}, (_, j) => { const t = j / 16; return [0, 1].map(k => .5 * (2 * p[1][k] + (p[2][k] - p[0][k]) * t + (2 * p[0][k] - 5 * p[1][k] + 4 * p[2][k] - p[3][k]) * t * t + (3 * p[1][k] - p[0][k] - 3 * p[2][k] + p[3][k]) * t ** 3)); }); }).concat([q.at(-1)]);
+const flip = q => q.map(([x, y]) => [-x, y]);
+const ROUTE = [
+  // 유년기: 놀이터 고리와 학교 고리
+  () => { const loop = flow([[0, -.55], [-.42, -.93], [-1.08, -.98], [-1.62, -.5], [-1.66, .2], [-1.2, .8], [-.55, .98], [0, .88]]); return {pre: flow([[0, .3], [.03, .02], [-.03, -.27], [0, -.55]]), lanes: [loop, flip(loop)], post: [[0, .88], [0, .59], [0, .3]], signs: [[-1.02, -1.27], [1.02, -1.27]], marks: [[-.88, -.05], [.88, -.05]], k: .86}; },
+  // 청소년기: 운동장 한 바퀴와 가로지르는 지름길
+  () => { const at = k => { const a = k * Math.PI, r = 1 / (Math.abs(Math.cos(a)) ** 3.4 + Math.abs(Math.sin(a)) ** 3.4) ** (1 / 3.4); return [r * 1.5 * Math.cos(a), r * Math.sin(a)]; }, arc = (a, b) => Array.from({length: 81}, (_, i) => at(a + (b - a) * i / 80)); return {pre: arc(.8, 1.14), lanes: [arc(1.14, 2.12), flow([at(1.14), [-.7, -.18], [0, .02], [.7, .02], at(2.12)])], post: arc(2.12, 2.8), signs: [[.15, -1.24], [-.45, .16]], marks: [[.15, -.48], [.1, .6]]}; },
+  // 청년기: 다리 건너 작은 섬까지 다녀오는 길
+  () => { const f = [1.2 * Math.cos(1.74 * Math.PI), Math.sin(1.74 * Math.PI)], m = [f[0], -f[1]]; return {pre: sweep(0, 0, 1.2, 1, .8, 1.74), lanes: [flow([f, [.7, -.42], [.28, -.24], [.2, .12], [.55, .4], m]), flow([f, [1.45, -1.08], [2.1, -1.12], [2.62, -.62], [2.7, .08], [2.42, .68], [1.95, 1.04], [1.4, 1.02], m])], post: sweep(0, 0, 1.2, 1, .26, .8), signs: [[.3, -.5], [2.32, -1.36]], marks: [[-.45, .02], [2.18, .02]], islet: [2.2, 0, 1.92]}; },
+  // 장년기: 마을 한가운데를 굽이굽이 지나는 길
+  () => ({pre: sweep(0, 0, 1.34, 1, .8, 1.46), lanes: [sweep(0, 0, 1.34, 1, 1.46, 2.46), flow([[1.34 * Math.cos(1.46 * Math.PI), Math.sin(1.46 * Math.PI)], [-.02, -.68], [.42, -.44], [.36, -.12], [-.36, .12], [-.42, .44], [.02, .68], [1.34 * Math.cos(2.46 * Math.PI), Math.sin(2.46 * Math.PI)]])], post: sweep(0, 0, 1.34, 1, .46, .8), signs: [[1.12, -.98], [.2, .26]], marks: [[-.66, -.22], [.8, .3]]}),
+  // 노년기: 등대를 두 겹으로 감싼 길
+  () => { const f = [-1.16, .5], m = [1.16, .5]; return {pre: [[-.86, .98], [-1.04, .8], f], lanes: [flow([f, [-1.52, .1], [-1.4, -.55], [-.8, -1.06], [0, -1.22], [.8, -1.06], [1.4, -.55], [1.52, .1], m]), flow([f, [-.8, .22], [-.62, -.22], [0, -.5], [.62, -.22], [.8, .22], m])], post: flow([m, [1.0, .86], [.5, 1.06], [-.3, 1.08], [-.86, .98]]), signs: [[0, -1.47], [0, -.28]], marks: [[0, .5], [-.98, -.32]]}; },
 ];
 const MARK = [['slide', 'school'], ['school', 'clock'], ['cafe', 'office'], ['mill', 'office'], ['light', 'temple']];
 function buildMap(g){
-  const e = Math.min(g.stage, 4), era = ERAS[e], form = FORM[e], rnd = seeded(g.seed + e * 7919), ri = n => Math.floor(rnd() * n);
+  const e = Math.min(g.stage, 4), era = ERAS[e], rnd = seeded(g.seed + e * 7919), ri = n => Math.floor(rnd() * n);
   const avg = (g.min + g.max) / 2, size = clamp(Math.round(avg * 3.2), 20, 44), gap = 106, payEvery = Math.max(2, Math.round(avg));
-  const N = 360, raw = Array.from({length: N}, (_, i) => { const a = Math.PI * .8 + i / N * TAU, r = form.r(a); return [r * form.ax * Math.cos(a), r * Math.sin(a)]; });
-  let len = 0; raw.forEach((p, i) => { const q = raw[(i + 1) % N]; len += Math.hypot(p[0] - q[0], p[1] - q[1]); });
-  const K = size * gap / len, ring = raw.map(([x, y]) => ({x: x * K, y: y * K})), P = u => ring[Math.round(u * N) % N];
-  const part = (a, b) => ring.slice(Math.round(a * N), Math.round(b * N) + 1), F = .17, M = .66;
-  const f = P(F), m = P(M), inner = Array.from({length: 61}, (_, i) => { const t = i / 60, s = 1 - t, c1 = {x: f.x * .35, y: f.y * .1 + K * .12}, c2 = {x: m.x * .3, y: m.y * .1 - K * .1}; return {x: s ** 3 * f.x + 3 * s * s * t * c1.x + 3 * s * t * t * c2.x + t ** 3 * m.x, y: s ** 3 * f.y + 3 * s * s * t * c1.y + 3 * s * t * t * c2.y + t ** 3 * m.y}; });
+  const way = ROUTE[e](), far2 = q => q.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - q[i][0], p[1] - q[i][1]), 0);
+  const K = size * gap / (far2(way.pre) + (far2(way.lanes[0]) + far2(way.lanes[1])) / 2 * .8 + far2(way.post)) * (way.k || 1), at = ([x, y]) => ({x: x * K, y: y * K});
+  const pre = way.pre.map(at), lanes = way.lanes.map(q => q.map(at)), post = way.post.map(at), every = [...pre, ...lanes[0], ...lanes[1], ...post];
   const nodes = [], add = (p, type, extra) => { const n = {id: nodes.length, x: p.x, y: p.y, r: e, type, next: [], ...extra}; nodes.push(n); return n; };
   let prev = '';
   const kindOf = (pool, bag) => { if (!pool.length) pool.push(...shuffle(bag, ri)); let j = pool.findIndex(t => t !== prev); if (j < 0) j = 0; return prev = pool.splice(j, 1)[0]; };
@@ -946,20 +958,21 @@ function buildMap(g){
     }
     return last;
   }
-  const home = add(P(0), 'home', {big: 1}), a = lay(home, part(0, F), era.bag, {pay: era.pay});
-  const fork = add(f, 'event', {deck: 'e' + e, fork: 1}); a.next.push(fork.id);
-  const ends = [part(F, M), inner].map((pts, i) => lay(fork, pts, era.lanes[i].bag, era.lanes[i]));
-  const merge = add(m, 'choice', {deck: 'c' + e}); ends.forEach(x => x.next.push(merge.id));
-  lay(merge, [...part(M, 1).slice(0, -1), ring[N - 1], ring[0]], era.bag, {pay: era.pay}).next.push(home.id);
+  const home = add(pre[0], 'home', {big: 1}), a = lay(home, pre, era.bag, {pay: era.pay});
+  const fork = add(pre.at(-1), 'event', {deck: 'e' + e, fork: 1}); a.next.push(fork.id);
+  const ends = lanes.map((pts, i) => lay(fork, pts, era.lanes[i].bag, era.lanes[i]));
+  const merge = add(post[0], 'choice', {deck: 'c' + e}); ends.forEach(x => x.next.push(merge.id));
+  lay(merge, post, era.bag, {pay: era.pay}).next.push(home.id);
 
-  // 섬: 고리를 바깥으로 넓힌 모양
-  const out = k => { const p = new Path2D(), q = []; for (let i = 0; i < N; i += 6){ const a = ring[(i + N - 5) % N], b = ring[(i + 5) % N], l = Math.hypot(b.x - a.x, b.y - a.y), w = k + 9 * Math.sin(i * .11 + e) + 6 * Math.sin(i * .27 + e * 2); q.push([ring[i].x + (b.y - a.y) / l * w, ring[i].y - (b.x - a.x) / l * w]); }
-    const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; p.moveTo(...mid(q.at(-1), q[0])); q.forEach((a, i) => p.quadraticCurveTo(...a, ...mid(a, q[(i + 1) % q.length]))); p.closePath(); return p; };
-  const isle = [148, 124, 100].map(out), xs = ring.map(p => p.x), ys = ring.map(p => p.y), box = {x0: Math.min(...xs) - 175, x1: Math.max(...xs) + 175, y0: Math.min(...ys) - 185, y1: Math.max(...ys) + 175};
-  const im = inner[30], top = P((F + M) / 2), low = P((M + 1) / 2 + .02), spots = [{x: (im.x + top.x) / 2, y: (im.y + top.y) / 2}, {x: (im.x + low.x) / 2, y: (im.y + low.y) / 2}];
-  const mt = P((F + M) / 2 + .015), l = Math.hypot(mt.x, mt.y), signs = [{x: mt.x * (1 + 78 / l), y: mt.y * (1 + 78 / l), t: era.lanes[0].n}, {x: inner[17].x - 22, y: inner[17].y + 66, t: era.lanes[1].n}];
+  // 섬: 가운데에서 사방으로 내다보며 길에서 k만큼 떨어진 바닷가를 찾는다
+  const coast = (p, pts, [x, y], k) => {
+    const q = Array.from({length: 120}, (_, i) => { const a = i / 120 * TAU, u = Math.cos(a), v = Math.sin(a), w = k + 9 * Math.sin(i * .33 + e) + 6 * Math.sin(i * .81 + e * 2); let r = k * .9; for (const n of pts){ const s = (n.x - x) * u + (n.y - y) * v, o = (n.y - y) * u - (n.x - x) * v; if (Math.abs(o) < w) r = Math.max(r, s + Math.sqrt(w * w - o * o)); } return r; }), s = q.map((r, i) => (q[(i + 119) % 120] + r * 2 + q[(i + 1) % 120]) / 4).map((r, i) => [x + r * Math.cos(i / 120 * TAU), y + r * Math.sin(i / 120 * TAU)]);
+    const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; p.moveTo(...mid(s.at(-1), s[0])); s.forEach((a, i) => p.quadraticCurveTo(...a, ...mid(a, s[(i + 1) % 120]))); p.closePath(); };
+  const isle = [148, 124, 100].map(k => { const p = new Path2D(); if (way.islet){ const [x, y, edge] = way.islet; coast(p, [...pre, ...lanes[0], ...post], [0, 0], k); coast(p, lanes[1].filter(n => n.x > edge * K), [x * K, y * K], k - 14); } else coast(p, every, [0, 0], k); return p; });
+  const xs = every.map(p => p.x), ys = every.map(p => p.y), box = {x0: Math.min(...xs) - 175, x1: Math.max(...xs) + 175, y0: Math.min(...ys) - 185, y1: Math.max(...ys) + 175};
+  const spots = way.marks.map(at), signs = way.signs.map((s, i) => { const o = at(s), q = lanes[i].reduce((a, b) => Math.hypot(b.x - o.x, b.y - o.y) < Math.hypot(a.x - o.x, a.y - o.y) ? b : a), d = Math.hypot(o.x - q.x, o.y - q.y), k = Math.min(1, 84 / d); return {x: q.x + (o.x - q.x) * k, y: q.y + (o.y - q.y) * k, t: era.lanes[i].n}; });
   const inside = (p, x, y) => { mc.setTransform(1, 0, 0, 1, 0, 0); return mc.isPointInPath(p, x, y); };
-  const block = [...ring.filter((_, i) => i % 3 === 0), ...inner.filter((_, i) => i % 3 === 0)].map(p => [p.x, p.y, 60]); signs.forEach(s => block.push([s.x - 30, s.y, 55], [s.x + 30, s.y, 55])); spots.forEach(s => block.push([s.x, s.y, 72]));
+  const block = every.filter((_, i) => i % 2 === 0).map(p => [p.x, p.y, 60]); signs.forEach(s => block.push([s.x - 30, s.y, 55], [s.x + 30, s.y, 55])); spots.forEach(s => block.push([s.x, s.y, 72]));
   const BW = box.x1 - box.x0, BH = box.y1 - box.y0, patches = Array.from({length: Math.round(size * .6)}, () => ({x: box.x0 + 120 + rnd() * (BW - 240), y: box.y0 + 110 + rnd() * (BH - 220), a: 55 + rnd() * 80, b: 22 + rnd() * 26, k: rnd()})).filter(q => [[-q.a, 0], [q.a, 0], [0, -q.b], [0, q.b]].every(([a, b]) => inside(isle[2], q.x + a, q.y + b)));
   for (const q of patches) if ((e === 1 || e === 2) && q.k < .3){ if (block.some(([a, b, d]) => ((a - q.x) / (q.a + d * .6)) ** 2 + ((b - q.y) / (q.b + d * .6)) ** 2 < 1)) q.k = .9; else for (let s = -1; s <= 1; s++) block.push([q.x + s * q.a * .6, q.y + 8, q.a * .5 + 22]); }
   const decor = spots.map((s, i) => ({x: s.x, y: s.y + 34, r: e, k: MARK[e][i], v: .5}));
@@ -972,7 +985,9 @@ function buildMap(g){
   for (let i = 0; i < 6; i++){ const [x, y] = far(); decor.push({x, y, r: e, k: 'boat', v: rnd()}); } for (let i = 0; i < 9; i++){ const [x, y] = far(); decor.push({x, y, r: e, k: 'rock', v: rnd()}); }
   decor.sort((a, b) => a.y - b.y);
   const waves = Array.from({length: 90}, () => [box.x0 - 500 + rnd() * (BW + 1000), box.y0 - 380 + rnd() * (BH + 760), 30 + rnd() * 40]);
-  return {e, nodes, roads: [[...ring, ring[0], ring[1]], inner], isle, signs, decor, patches, waves, box};
+  // 바다 위를 지나는 길은 나무다리로 놓는다
+  const bridges = []; if (way.islet){ let run = null; for (const q of lanes[1]) if (!inside(isle[1], q.x, q.y)) (run ||= bridges[bridges.push([]) - 1]).push(q); else run = null; }
+  return {e, nodes, roads: [[...pre, ...lanes[0], ...post], lanes[1]], bridges, isle, signs, decor, patches, waves, box};
 }
 
 /* ───────────── 지도 그리기 ───────────── */
@@ -1058,7 +1073,11 @@ function drawMap(){
     c.save(); c.translate(off * .6, off); c.strokeStyle = col; c.lineWidth = wd; if (wd === 4) c.setLineDash([2, 12]);
     for (const pts of MAP.roads){ c.beginPath(); pts.forEach(p => c.lineTo(p.x, p.y)); c.stroke(); } c.restore();
   }
-  for (const o of MAP.decor) if (see(o.x, o.y, 340)) o.k === 'light' ? drawLighthouse(c, o.x, o.y, clock) : drawDecor(c, o);
+  for (const q of MAP.bridges){ // 널빤지와 난간
+    const line = (dy, col, wd, dash = []) => { c.save(); c.translate(0, dy); c.lineCap = 'butt'; c.strokeStyle = col; c.lineWidth = wd; c.setLineDash(dash); c.beginPath(); q.forEach(p => c.lineTo(p.x, p.y)); c.stroke(); c.restore(); };
+    line(12, 'rgba(4,30,42,.28)', 52); line(0, '#8a5526', 58); line(-2, '#cf9252', 48); line(-2, 'rgba(138,85,38,.55)', 48, [3, 15]);
+  }
+  for (const o of MAP.decor) if (see(o.x, o.y, 340)) o.k === 'light' ? (c.save(), c.translate(o.x, o.y), c.scale(1.5, 1.5), drawLighthouse(c, 0, 0, clock), c.restore()) : drawDecor(c, o);
   for (const s of MAP.signs) if (see(s.x, s.y, 130)){ c.save(); c.translate(s.x, s.y); c.rotate(.025); c.font = `900 20px ${FONT}`; const m = c.measureText(s.t).width / 2 + 12, b = new Path2D(); b.rect(-m, -17, m * 2, 34); paper(c, b, '#fff', 4, 6); c.fillStyle = '#10283a'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(s.t, 0, 1); c.restore(); }
   for (const n of MAP.nodes) if (see(n.x, n.y)){
     const R = n.big ? 40 : 30, p = new Path2D(); p.arc(0, 0, R, 0, TAU);
@@ -1162,7 +1181,7 @@ function setPanel(p, {title, text = '', chips = [], dialOn = false, all = 0, bar
   const r = G.stage, now = [r === 0 ? '섬마을 아이' : r === 1 ? (p.club ? `${CLUBS[p.club.k].n} ${p.club.lv}단계` : '신입생') : p.job ? `${LEVEL[p.lv - 1]} ${JOBS[p.job].n}` : '일을 찾는 중', p.cpu ? '누르면 빨라져요' : ''].filter(Boolean), kind = KINDS[stage.kind];
   $('pName').textContent = plate || (all ? '모두 함께' : `${p.name}님 차례`); $('pState').textContent = all ? `${ERAS[r].n} · ${G.turns[r]}턴` : now.join(' · '); if (!all && p.mate && r && stage.mate == null) $('pState').append(' · ', el('u', {textContent: MATES[p.mate.k].n + ' '}), `♥${p.mate.love}`); if (!all && r > 1) $('pState').append(el('i', {textContent: STATS.map(s => `${STAT[s]} ${p[s]}`).join(' · ')}));
   $('pKind').hidden = !kind; if (kind){ $('pKind').textContent = kind[1] + (stage.kind === 'love' && p.mate ? ' ' + heartsOf(p) : ''); $('pKind').style.background = kind[0]; }
-  acting = p; if (!p.cpu) rush = 1; sceneArgs = {r, i: p.i, key: stage.prop, mate: stage.mate, rival: stage.rival, mood: stage.mood, t0: performance.now()}; drawScene();
+  acting = p; if (!p.cpu) rush = 1; sceneArgs = {r, i: p.i, key: stage.prop, mate: stage.mate, rival: stage.rival, both: stage.both, mood: stage.mood, t0: performance.now()}; drawScene();
   $('panel').className = bare ? 'bare' : dialOn && all ? 'bare dialed' : ''; $('pTitle').textContent = title; $('pText').textContent = text; $('pText').hidden = !text;
   $('peek').hidden = true; $('pChips').replaceChildren(...chips); $('pChips').hidden = !chips.length; $('ring').hidden = !dialOn; $('ring').classList.remove('has'); $('betYes').replaceChildren(); $('betNo').replaceChildren();
   if (dialOn) drawDial(); $('panel').scrollTop = 0;
@@ -1198,12 +1217,12 @@ function choose(p, buttons, ai = 0, hush = false){
   }));
 }
 async function say(p, title, text, chips = [], label = '다음'){ snapPhoto(p, title); chips = [...chips, ...pending]; pending = []; setPanel(p, {title, text, chips}); await choose(p, [{l: label, main: 1, auto: 1000 + 52 * (title + text).length + 250 * chips.length}]); }
-const EASE = [.2, .26, .34, .4, .44], MID = [2, 6, 8, 8, 8], chanceOf = (r, base, v) => clamp(base - EASE[r] + .06 * v, .05, .95);
-function winLine(p, s, base){ const n = G.max - G.min + 1, k = clamp(Math.round(chanceOf(G.stage, base, p[s]) * n), 1, n - 1); return {from: G.max - k + 1, pct: Math.round(k / n * 100)}; }
+const EASE = [.2, .26, .34, .4, .44], MID = [2, 6.5, 8.7, 8.8, 8.8], chanceOf = (r, base, v) => clamp(base - EASE[r] + .06 * v, .05, .95);
+function winLine(p, s, base){ const n = G.max - G.min + 1, k = clamp(Math.round((chanceOf(G.stage, base, p[s]) + (p.mate && MATES[p.mate.k].s === s ? .1 : 0)) * n), 1, n - 1); return {from: G.max - k + 1, pct: Math.round(k / n * 100)}; }
 const YES = ['성공!', '해냈다!', '됐다!', '이게 되네!'], NO = ['아깝다!', '이런!', '아이고…', '오늘은 아닌가 봐요'];
 // 도전하기 전에 구경하는 사람들이 고른다. 응원은 성공하면 돌리는 사람과 함께 벌고, 설마는 실패하면 크게 벌지만 틀리면 잃는다
 function openBets(p, from, out = [], calm = 0){
-  const B = BET[G.stage], up = B, big = B, cut = B * .4, lift = B * .3, pct = (G.max - from + 1) / (G.max - G.min + 1), pick = new Map(), others = G.players.filter(q => q !== p && !out.includes(q)), people = others.filter(q => !q.cpu), cutN = Math.max(1, Math.round((G.max - G.min + 1) * .2)), able = !calm && from + cutN <= G.max; let open = true, done = null, blew = null;
+  const B = G.stage < 2 ? 0 : BET[G.stage], up = B, big = B, cut = B * .4, lift = B * .3, pct = (G.max - from + 1) / (G.max - G.min + 1), pick = new Map(), others = G.players.filter(q => q !== p && !out.includes(q)), people = others.filter(q => !q.cpu), cutN = Math.max(1, Math.round((G.max - G.min + 1) * .2)), able = !calm && from + cutN <= G.max; let open = true, done = null, blew = null;
   const money = (t, k) => el('small', {className: k, textContent: t});
   const show = () => [['betYes', '응원', B ? [money('+' + fmt(up, ''), 'up'), money('-' + fmt(cut, ''), 'down')] : [money('별 하나', 'up')]], ['betNo', '설마', B ? [money('+' + fmt(big, ''), 'up'), money('-' + fmt(cut, ''), 'down')] : [money('별 하나', 'up')]]].forEach(([id, name, lines], k) => $(id).replaceChildren(el('b', {textContent: name}), ...lines, el('div', {}, ...others.map(q => {
     const e = el('button', {className: 'bet' + (pick.get(q) === k ? ' on' : ''), disabled: !open || q.cpu, ariaLabel: `${q.name}님, ${name}`, onclick: () => { pick.set(q, k); tone(600 + k * 120, .06); show(); if (people.every(x => pick.has(x))) done?.(); }}, portrait(q.i, Math.min(G.stage, 4))); e.style.setProperty('--c', COLORS[q.i]); return e; }))));
@@ -1260,7 +1279,7 @@ async function celebrate(p, title, sub = '', mate = null){
 const tell = (p, t) => t.replace(/\{n(이|과)?\}/g, (_, k) => { const n = p.mate ? MATES[p.mate.k].n : ''; return k === '이' ? josa(n, '이', '가') : k === '과' ? josa(n, '과', '와') : n; });
 function apply(p, fx, chips = [], who = '', src = 'event'){
   const r = Math.min(G.stage, 4), chip = (t, bad) => chips.push(el('span', {className: 'chip' + (bad ? ' bad' : '')}, who + t));
-  let m = fx.m || 0; const grown = [];
+  let m = fx.m || 0; const grown = []; if (m < 0 && src === 'event' && mateOf(p).half){ m = Math.ceil(m / 20) * 10; if (m) chip(`${josa(mateOf(p).n, '이', '가')} 절반을 막았다`); }
   for (const s of STATS) if (fx[s]){ const up = Math.min(MAXSTAT - p[s], fx[s]); p[s] += up; if (up) grown.push(`${STAT[s]} +${up}`); if (up < fx[s]) m += SPARE[r]; }
   if (fx.cl && p.club){ const up = Math.min(5 - p.club.lv, fx.cl); p.club.lv += up; if (up) grown.push(`${CLUBS[p.club.k].n} +${up}단계`); if (up < fx.cl) m += SPARE[r]; }
   if (fx.lo && p.mate){ const up = Math.min(5 - p.mate.love, fx.lo); p.mate.love += up; if (up) grown.push(`${MATES[p.mate.k].n} 호감 +${up}`); if (up < fx.lo) m += SPARE[r]; }
@@ -1285,10 +1304,10 @@ const worth = (fx, r = 0) => !fx ? 0 : (fx.m || 0) + (fx.inc || 0) * (G ? paysAh
 function remember(p, t){ p.log.push(t); heat = Math.max(heat, 4); }
 // 시기마다 가장 뜨거웠던 순간 하나를 사진으로 남겨 결과 화면의 사진첩에 붙인다
 let heat = 0;
-function snapPhoto(p, t){ const r = G.stage, w = heat || 1; heat = 0; if (r > 4 || w < (p.shots[r]?.w || 0)) return; p.shots[r] = {w, t, k: stage.prop, f: w >= 5 ? 'good' : stage.mood || '', ...(stage.rival != null ? {q: stage.rival} : stage.mate != null ? {h: stage.mate} : {})}; }
+function snapPhoto(p, t){ const r = G.stage, w = heat || 1; heat = 0; if (r > 4 || w < (p.shots[r]?.w || 0)) return; p.shots[r] = {w, t, k: stage.prop, f: w >= 5 ? 'good' : stage.mood || '', ...(stage.rival != null ? {q: stage.rival, ...(stage.both ? {z: 1} : {})} : stage.mate != null ? {h: stage.mate} : {})}; }
 function photo(p, r){
   const v = el('canvas', {width: 300, height: 240}), c = v.getContext('2d'), s = p.shots[r]; field(c, 300, 240, r, .62); const pal = s.q != null ? lookOf(s.q) : s.h != null ? MATES[s.h] : null;
-  put(c, 226, 122, 1, () => { c.rotate(.06); prop(c, s.k, 118); }); put(c, pal ? 62 : 82, 226, pal ? 2 : 2.4, () => doll(c, p.i, r, s.f)); if (pal) put(c, 142, 228, 2, () => figure(c, pal, r, s.q != null ? {good: 'bad', bad: 'good'}[s.f] : s.f));
+  put(c, 226, 122, 1, () => { c.rotate(.06); prop(c, s.k, 118); }); put(c, pal ? 62 : 82, 226, pal ? 2 : 2.4, () => doll(c, p.i, r, s.f)); if (pal) put(c, 142, 228, 2, () => figure(c, pal, r, s.q != null && !s.z ? {good: 'bad', bad: 'good'}[s.f] : s.f));
   return el('figure', {}, v, el('figcaption', {}, el('small', {textContent: ERAS[r].n}), s.t));
 }
 // 예전 판에서 덜 본 장면부터 나오게 한다. 본 횟수는 판을 시작할 때 G.seen에 담아 두어, 이어 해도 순서가 같다
@@ -1322,7 +1341,7 @@ function eraBar(){
 
 /* ───────────── 칸마다 일어나는 일 ───────────── */
 const payOf = p => !p.job ? 20 : Math.round(JOBS[p.job].pay * LEVEL_PAY[p.lv - 1] * (1 + .04 * p[JOBS[p.job].s]) * (G.stage > 3 ? .6 : 1) / 10) * 10;
-const incomeOf = p => p.inc + p.goods.reduce((s, k) => s + GOODS[k][2], 0) + (G.stage > 2 && HOMES[p.house].rent || 0), mateIncome = p => p.wed ? 50 + 25 * p.mate.love : 0;
+const mateOf = p => p.mate ? MATES[p.mate.k] : {}, incomeOf = p => p.inc + (mateOf(p).pay || 0) + p.goods.reduce((s, k) => s + GOODS[k][2], 0) + (G.stage > 2 && HOMES[p.house].rent || 0), mateIncome = p => p.wed ? 50 + 25 * p.mate.love : 0;
 function payday(p){
   const j = JOBS[p.job]; let m = payOf(p);
   if (j?.perk === 'vary') m += randomInt(j.x / 10 + 1) * 10;
@@ -1563,6 +1582,27 @@ const ECHO = {
     x: [4, 'letter', '그 학교에서 온 편지', '합격자 명단에 이름이 없던 그 학교에서 편지가 왔다. 명예 졸업장을 준단다.', [
       sure('웃으며 받는다', '액자값은 학교가 냈다. 사례금도 함께 왔다.', {m: 800}), dare('졸업식에서 연설한다', 'ch', .5, '"떨어져도 괜찮습니다." 모두 일어나 손뼉을 쳤다.', {m: 1500}, '원고를 거꾸로 들었다. 새로 맞춘 양복값이 아까웠다.', {m: -400})]]},
 };
+// 돌아온 일에서 한 번 더 고른다. [제목, 글, 고를 것]
+for (const [t, x, ...o] of [
+  ['그날의 주인공', '학예회를 기억하는 감독이 찾아왔다. "그때 그 아이 맞죠?"', sure('과자 광고를 찍는다', '"컷"을 한 번도 듣지 않았다. 과자는 다 먹었다.', {m: 420}), dare('주인공을 시켜 달라고 한다', 'ch', .5, '작은 영화가 뭍에서 상을 받았다.', {m: 900}, '예고편에만 나왔다. 뒷모습으로.', {m: -60})],
+  ['같이 뛰던 아이', '함께 결승선을 넘은 그 아이가 대표 선수가 되어 찾아왔다.', sure('나란히 인터뷰한다', '화면에 내 이름이 세 번 나왔다. 한 번은 틀리게.', {m: 420}), dare('다시 한번 겨룬다', 'st', .5, '이번에도 나란히 들어왔다. 신발 회사가 계약서를 들고 뛰어왔다.', {m: 880}, '상대는 대표 선수였다. 새 신발값만 들었다.', {m: -60})],
+  ['아무도 잡지 않은 자전거', '섬 일주 자전거 대회가 열린다. 그날처럼 뒤는 돌아보지 않기로 했다.', sure('경치를 보며 완주한다', '꼴찌에게 주는 "가장 오래 달린 상"을 받았다.', {m: 400}), dare('맨 앞에서 달린다', 'st', .5, '결승선 줄을 목에 걸고 한참을 더 달렸다.', {m: 880}, '내리막에서 덤불로 들어갔다. 이번에도 아무도 잡지 않았다.', {m: -80})],
+  ['그날 강당에 있던 사람', '즉흥 공연을 본 사람 하나가 음반사 사장이 되어 있었다.', sure('노래 한 곡을 판다', '라디오에서 가끔 나온다. 그때마다 소리를 키운다.', {m: 430}), sure('가사를 쓰기로 한다', '달마다 봉투가 온다. 마감도 달마다 온다.', {inc: 60})],
+  ['전설의 빙수', '그 여름의 빙수를 기억하는 손님이 문을 두드렸다.', sure('하루만 다시 연다', '그날 섬의 얼음이 동났다.', {m: 420}), dare('여름 내내 연다', 'wi', .5, '여름이 유난히 길었다.', {m: 900}, '문을 연 날부터 비가 왔다. 익숙한 풍경이다.', {m: -100})],
+  ['정전의 밤 이야기', '정전된 교실에서 한 이야기를 책으로 내자는 편지가 왔다.', sure('원고를 통째로 넘긴다', '표지는 까만색이다. 제목도 까만색이다.', {m: 420}), sure('팔릴 때마다 나눠 받는다', '밤마다 몇 권씩 팔린다.', {inc: 60})],
+  ['세 걸음짜리 선장', '세 걸음 만에 가라앉은 뗏목 영상이 뒤늦게 유행했다.', sure('광고를 받는다', '구명조끼 광고였다.', {m: 430}), dare('뗏목에 다시 오른다', 'st', .5, '네 걸음! 온 섬이 환호했다.', {m: 900}, '두 걸음이었다. 촬영한 배의 기름값은 내가 냈다.', {m: -80})],
+  ['할아버지의 유산', '"내일을 맞힌 아이에게." 할아버지가 봉투와 마지막 수수께끼를 남겼다.', sure('봉투만 받는다', '봉투 안쪽에 작은 글씨가 있었다. "그럴 줄 알았다."', {m: 700}), dare('마지막 수수께끼를 푼다', 'wi', .5, '답은 "오늘"이었다. 마룻바닥 밑에서 상자가 나왔다.', {m: 1500}, '마룻바닥만 다 뜯었다. 고치는 값이 들었다.', {m: -250})],
+  ['달걀말이의 답장', '도시락을 나눠 먹은 그 아이가 선장이 되어 돌아왔다. "한 번도 잊은 적 없어."', sure('배를 타고 한 바퀴 돈다', '선장 옆자리는 늘 비워 둔단다. 내릴 때 봉투를 쥐여 주었다.', {m: 750}), sure('배의 도시락을 맡는다', '메뉴는 달걀말이 하나. 그래도 줄을 선다.', {inc: 200})],
+  ['전설의 이어달리기', '반 바퀴를 뒤집은 그날의 영상이 다시 퍼졌다.', sure('운동화 광고를 찍는다', '신발이 나보다 빨라 보인다.', {m: 700}), dare('그 반 바퀴를 다시 뛴다', 'st', .5, '이번에는 한 바퀴를 뒤집었다.', {m: 1500}, '바통은 이어졌는데 숨이 안 이어졌다.', {m: -250})],
+  ['게시판 맨 위의 이름', '전교 일등의 공책을 책으로 내자는 연락이 왔다.', sure('그대로 낸다', '첫 장의 낙서까지 실렸다. 낙서가 제일 인기다.', {m: 620}), dare('문제집으로 고쳐 낸다', 'wi', .5, '섬의 모든 학생이 나를 원망한다.', {m: 1350}, '답안지가 한 칸씩 밀려 있었다. 모두 돌려주었다.', {m: -250})],
+  ['꺼진 마이크', '마이크가 꺼진 그 공연이 "전설의 침묵극"으로 재평가되었다.', sure('인터뷰만 한다', '기자가 침묵의 뜻을 물었다. 침묵했다.', {m: 720}), dare('두 번째 침묵극을 올린다', 'ch', .5, '관객이 울었다. 아무 말도 안 했는데.', {m: 1500}, '객석도 침묵했다. 세 명이었다.', {m: -250})],
+  ['거꾸로 든 지도', '그때처럼 지도를 거꾸로 들었더니 아무도 모르던 해변이 나왔다.', sure('해변 지도를 판다', '지도는 거꾸로 인쇄했다.', {m: 600}), sure('작은 매점을 연다', '길을 잃은 사람만 오는 매점이다. 꽤 많다.', {inc: 200})],
+  ['가라앉지 않는 배', '뗏목 선장을 기억하는 조선소가 새 배를 맡기고 싶단다.', sure('이름만 지어 준다', '배 이름은 "안 가라앉아 호"다.', {m: 650}), dare('직접 설계한다', 'wi', .5, '폭풍에도 커피가 쏟아지지 않았다.', {m: 1400}, '물에 뜨기는 했다. 뒤집혀서.', {m: -250})],
+  ['매점 빵 두 배', '회장 때 지킨 공약을 기억하는 매점 주인이 찾아왔다.', sure('빵에 이름을 빌려준다', '빵이 두 배로 팔린다. 크기도 두 배다.', {m: 650}), dare('이장 선거에 나간다', 'ch', .5, '이번 공약은 빵 세 배였다.', {m: 1400}, '떨어졌다. 약속한 빵은 내 돈으로 샀다.', {m: -300})],
+  ['한 칸씩 밀린 답', '한 칸씩 밀려 쓴 그 답안지가 서랍에서 나왔다. 복권 번호로 써 볼까?', sure('한 장만 산다', '이번에는 밀린 게 맞았다.', {m: 900}), dare('한 상자를 산다', 'wi', .5, '한 칸씩 밀려서 전부 맞았다.', {m: 1900}, '한 칸씩 밀려서 전부 빗나갔다.', {m: -500})],
+  ['사흘 동안 먹은 빙수', '팔리지 않던 그 빙수의 맛이 문득 그립다.', sure('작은 가게를 낸다', '이번엔 비가 와도 줄이 길다.', {m: 900}), dare('뭍에 열 곳을 낸다', 'ch', .5, '온 나라가 사흘 동안 빙수만 먹었다.', {m: 1900}, '열 곳의 빙수를 혼자 사흘 동안 먹었다.', {m: -500})],
+  ['고래의 꼬리 인사', '밤새 물을 끼얹어 준 그 고래가 새끼를 데리고 돌아왔다.', sure('고래 구경 배를 띄운다', '고래는 매일 같은 시간에 나온다. 사람보다 성실하다.', {m: 950}), dare('헤엄쳐서 인사하러 간다', 'st', .5, '고래 등에서 찍은 사진이 온 세상에 실렸다.', {m: 1900}, '물만 실컷 먹었다. 구조선 값을 냈다.', {m: -500})],
+]){ let hit = 0; for (const x2 of Object.values(ECHO)) for (const e of Object.values(x2)) if (e[2] === t){ e[3] = x; e[4] = o; hit = 1; } if (!hit) console.warn('메아리 없음', t); }
 // 어떤 선택이 메아리로 남는지 적어 두고, 그 시기의 사건 칸에서 꺼낸다
 function plant(p, t, k){ if (!ECHO[t]?.[k]) return; p.seeds.push([t, k]); pending.push(el('span', {className: 'chip seed', textContent: `기억: ${ERAS[ECHO[t][k][0]].n}에 돌아와요`})); }
 function echoOf(p){ const here = p.seeds.filter(([t, k]) => ECHO[t][k][0] === G.stage); if (!here.length) return null; const pick = here[randomInt(here.length)], [t, k] = pick; p.seeds.splice(p.seeds.indexOf(pick), 1); p.heard = G.stage; const [, prop, title, x, fx] = ECHO[t][k]; return {i: prop, t: title, x, fx, from: t}; }
@@ -1570,7 +1610,7 @@ async function echo(p){
   const old = echoOf(p); if (!old) return false; stage.prop = old.i; stage.kind = 'echo'; stage.mood = ''; sfx.good(); remember(p, old.t); heat = 4.5;
   await (Array.isArray(old.fx) ? decide(p, {i: old.i, t: old.t, x: old.x, o: old.fx}) : finish(p, old.t, old.x, old.fx)); return true;
 }
-async function recallAny(p){ const m = memOf(p); if (!m) return false; await recall(p, m); return true; }
+async function recallAny(p){ const m = p.paid !== G.stage && memOf(p); if (!m) return false; p.paid = G.stage; await recall(p, m); return true; }
 Object.assign(DECK, {
   v_first: [['첫 번째 재능', '상 위에서 고른 물건을 하루 종일 놓지 않았다.'], ['꼭 쥔 손', '낮잠을 잘 때도 놓지 않았다.'], ['온 섬이 손뼉을 쳤다', '정작 본인은 손뼉 소리에 놀라 울었다.'], ['할머니의 예언', '"이 아이는 크게 될 거야." 모든 아이에게 하는 말이다.'], ['입에 먼저 넣어 보았다', '맛은 없었지만 마음에 들었다.'], ['사진 속 표정', '아빠가 더 신난 얼굴로 찍혔다.'], ['두 손으로 덥석', '삼촌이 내기에서 이겼다며 만세를 불렀다.'], ['한참을 고민하다가', '떡부터 집었다가 다시 골랐다.']],
   v_bye: [['문기둥의 마지막 금', '키를 재던 문기둥에 마지막 금을 그었다.'], ['작아진 신발', '동생에게 물려주려다 한 번 더 신어 보았다.'], ['보물 상자를 묻었다', '구슬 여섯 개와 비밀 하나를 넣었다.'], ['골목 졸업식', '졸업장은 과자 상자 뒷면에 적었다.'], ['마지막 술래', '다 찾고 나서도 아무도 집에 가지 않았다.'], ['커다란 가방', '메어 보니 가방이 나를 멘 것 같았다.'], ['젖니를 지붕에 던졌다', '까치가 정말로 물고 갔다.'], ['여름 방학의 끝', '일기 서른 장을 하루에 썼다. 날씨는 전부 맑음.']],
@@ -1737,35 +1777,35 @@ const TALES = {
 for (const k in TALES) DECK['t_' + k] = TALES[k]; const tale = k => draw('t_' + k);
 async function favor(p, q){
   const r = G.stage, young = r < 2, B = BET[r]; q ||= await pickFriend(p, '누구에게 말을 걸까?', '상대가 직접 대답해요.');
-  const S = share(2), lose = share(.5), up = q.m > p.m ? 1.5 : 1, pot = share(3), n = G.max - G.min + 1, hit = clamp(Math.round(n * .65), 1, n - 1), from = G.max - hit + 1, pct = Math.round(hit / n * 100), names = `${josa(p.name, '과', '와')} ${q.name}님`;
+  const S = share(2), lose = share(.5), duo = !young && G.players.length < 3 && p.m !== q.m, more = x => duo && x === (p.m < q.m ? p : q) ? B : 0, up = q.m > p.m ? 1.5 : 1, pot = share(3), n = G.max - G.min + 1, hit = clamp(Math.round(n * .65), 1, n - 1), from = G.max - hit + 1, pct = Math.round(hit / n * 100), names = `${josa(p.name, '과', '와')} ${q.name}님`;
   stage = {prop: young ? 'ball' : 'letter', kind: young ? 'pal' : 'friend', rival: q.i}; setPanel(p, {title: `${q.name}님에게 뭐라고 할까?`, text: traitor(q) ? `${josa(q.name, '은', '는')} 몰래 혼자 가진 적이 있는 사람이다.` : young ? '골목 끝에서 눈이 마주쳤다.' : '마침 걸어오는 얼굴이 반갑다.'});
-  const k = await choose(p, young ? [{l: '같이 하자', d: `${pct}% 확률로 둘 다 능력치 +2`}, {l: '팔씨름 하자', d: '이긴 사람만 체력 +3'}, {l: '과자를 나눠 먹자', d: '몰래 고르기: 나눌까, 혼자 먹을까'}]
+  const k = await choose(p, young ? [{l: '같이 하자', d: `${pct}% 확률로 둘 다 능력치 +2`}, {l: '팔씨름 하자', d: '이긴 사람만 체력 +2'}, {l: '과자를 나눠 먹자', d: '몰래 고르기: 나눌까, 혼자 먹을까'}]
     : [{l: '같이 벌자', d: `둘 다 ${fmt(B)}을 내고, ${pct}% 확률로 두 배`}, {l: '내기하자', d: `큰 수가 나온 사람이 ${fmt(S)}${up > 1 ? `, 내가 이기면 ${fmt(S * up)}` : ''}`}, {l: '몰래 나누자', d: `${fmt(pot)}을 두고 둘 다 몰래 골라요`}], randomInt(3));
   if (k === 0){
     const s = STATS[randomInt(3)], what = {st: '섬 한 바퀴 이어달리기', wi: '별자리 지도 그리기', ch: '골목 음악회'}[s];
-    await answer(q, p, {title: young ? `"${what}, 같이 할래?"` : '"같이 벌어 볼래?"', text: young ? `${pct}% 확률로 둘 다 ${STAT[s]} +2. 싫다고 하면 각자 ${STAT[s]} +1.` : `둘 다 ${fmt(B)}을 내고 ${p.name}님이 돌려요. ${pct}% 확률로 각자 ${fmt(B * 2)}을 받아요.`});
+    await answer(q, p, {title: young ? `"${what}, 같이 할래?"` : '"같이 벌어 볼래?"', text: young ? `${pct}% 확률로 둘 다 ${STAT[s]} +2. 싫다고 하면 각자 ${STAT[s]} +1.` : `둘 다 ${fmt(B)}을 내고 ${p.name}님이 돌려요. ${pct}% 확률로 각자 ${fmt(B * 2)}을 받아요.${duo ? ` 성공하면 뒤진 ${more(p) ? p.name : q.name}님은 ${fmt(B)} 더!` : ''}`});
     const no = q.m < p.m && r > 2 ? 2 : 0, a = await choose(q, young ? [{l: '좋아!', main: 1}, {l: '싫어, 혼자 할래', d: `둘 다 ${STAT[s]} +1`}] : [{l: '좋아!', d: `성공하면 둘 다 ${signed(B)}`}, {l: '내 몫을 더 줘', d: `성공하면 나 ${signed(share(1.4))}, ${p.name} ${signed(share(.6))}`}, {l: '싫어', d: `${josa(p.name, '은', '는')} 혼자 일해서 ${signed(share(.3))}`}], young ? randomInt(4) ? 0 : 1 : randomInt(5) < no ? 2 : randomInt(2));
     if (young && a) return say(p, '각자의 하루', `${q.name}님은 고개를 저었다. 둘은 따로 놀고 저녁에 자랑했다.`, apply(q, {[s]: 1}, apply(p, {[s]: 1}), `${q.name} `));
     if (a === 2){ give(p, share(.3)); tags(); return say(p, '"싫어."', `${q.name}님${tale('no')} ${josa(p.name, '은', '는')} 혼자 일했다.`, [tell2(p, share(.3))]); }
     if (a === 1){ await answer(p, q, {title: '"내 몫을 더 줘."', text: `성공하면 ${q.name} ${signed(share(1.4))}, 나 ${signed(share(.6))}. 실패하면 둘 다 ${signed(-B)}.`}); if (await choose(p, [{l: '그래, 그렇게 하자'}, {l: '됐어, 없던 일로', d: '둘 다 아무것도 받지 않아요'}], randomInt(4) ? 0 : 1)) return say(p, '흥정이 깨졌다', `둘은 서로 "네가 욕심냈잖아"라고 했다.`); }
-    stage.rival = q.i; stage.kind = young ? 'pal' : 'friend'; const ok = await spin(p, '함께 돌린다!', `${aimText(from)} ${names}의 불빛이에요.`, from, {bets: 1, out: [q], yes: '손발이 척척!', no: '삐걱삐걱…'}) >= goal; stage.mood = ok ? 'good' : 'bad';
+    stage.rival = q.i; stage.both = 1; stage.kind = young ? 'pal' : 'friend'; const ok = await spin(p, '함께 돌린다!', `${aimText(from)} ${names}의 불빛이에요.`, from, {bets: 1, out: [q], yes: '손발이 척척!', no: '삐걱삐걱…'}) >= goal; stage.mood = ok ? 'good' : 'bad';
     const got = tale(`team${young ? '' : 2}${ok ? '' : 'x'}`); if (young) return say(p, got[0], `${what}, ${ok ? '대성공' : '대실패'}! ${got[1]}`, ok ? apply(q, {[s]: 2}, apply(p, {[s]: 2}), `${q.name} `) : []);
-    const [x, y] = ok ? a ? [share(.6), share(1.4)] : [B, B] : [-B, -B]; give(p, x); give(q, y); tags(); floatAt(p, signed(x), x); floatAt(q, signed(y), y); return say(p, ...got, [tell2(p, x), tell2(q, y)]);
+    const [x, y] = ok ? a ? [share(.6) + more(p), share(1.4) + more(q)] : [B + more(p), B + more(q)] : [-B, -B]; give(p, x); give(q, y); tags(); floatAt(p, signed(x), x); floatAt(q, signed(y), y); return say(p, ...got, [tell2(p, x), tell2(q, y)]);
   }
   if (k === 1){
-    await answer(q, p, {title: young ? '"팔씨름 한판 어때?"' : `"${fmt(S)} 내기 어때?"`, text: young ? '한 번씩 돌려 큰 수가 나온 사람이 체력 +3.' : up > 1 ? `내가 더 부자라서, 지면 ${fmt(S * up)}을 내요.` : '한 번씩 돌려 큰 수가 나온 사람이 가져가요.'});
+    await answer(q, p, {title: young ? '"팔씨름 한판 어때?"' : `"${fmt(S)} 내기 어때?"`, text: young ? '한 번씩 돌려 큰 수가 나온 사람이 체력 +2.' : up > 1 ? `내가 더 부자라서, 지면 ${fmt(S * up)}을 내요.` : '한 번씩 돌려 큰 수가 나온 사람이 가져가요.'});
     let x = 1; const a = await choose(q, young ? [{l: '덤벼!', main: 1}, {l: '도망간다', d: '나는 지혜 +1, 상대는 체력 +1'}] : [{l: '받는다'}, {l: '두 배로 하자!', d: `판돈 ${fmt(S * 2)}`}, {l: '피한다', d: `체면값 ${fmt(lose)}을 내요`}], young ? randomInt(5) ? 0 : 1 : placeOf(q) === 1 && !randomInt(3) ? 2 : randomInt(3) ? 0 : 1);
     if (young && a) return say(p, '싱거운 승리', `${josa(q.name, '이', '가')} 책방으로 달아났다.`, apply(q, {wi: 1}, apply(p, {st: 1}), `${q.name} `));
     if (a === 2){ payTo(q, p, lose); return say(p, '상대가 피했다', `${josa(q.name, '이', '가')} 갑자기 바쁜 척했다.`, [tell2(p, lose), tell2(q, -lose)]); }
     if (a === 1){ await answer(p, q, {title: '"두 배로 하자!"', text: `이제 판돈은 ${fmt(S * 2)}이에요.`}); if (await choose(p, [{l: '좋아, 받는다'}, {l: '물러선다', d: `체면값 ${fmt(lose)}을 내요`}], randomInt(3) ? 0 : 1)){ payTo(p, q, lose); return say(p, '꼬리를 내렸다', `${josa(q.name, '이', '가')} 온 동네에 소문을 냈다.`, [tell2(p, -lose), tell2(q, lose)]); } x = 2; }
     stage.rival = q.i; const [v, w] = await duel(p, q); if (v === w) return say(p, '비겼다', '둘 다 팔이 저려서 한참 웃었다.', young ? apply(q, {st: 1}, apply(p, {st: 1}), `${q.name} `) : []);
-    const win = v > w, [head, tail] = tale(young ? 'win0' : 'win'); stage.mood = win ? 'good' : 'bad'; if (young) return say(p, `${(win ? p : q).name}님${head}`, `${v} 대 ${w}. ${tail}`, win ? apply(p, {st: 3}) : apply(q, {st: 3}, [], `${q.name} `));
+    const win = v > w, [head, tail] = tale(young ? 'win0' : 'win'); stage.mood = win ? 'good' : 'bad'; if (young) return say(p, `${(win ? p : q).name}님${head}`, `${v} 대 ${w}. ${tail}`, win ? apply(p, {st: 2}) : apply(q, {st: 2}, [], `${q.name} `));
     const m = S * x * (win ? up : 1); payTo(win ? q : p, win ? p : q, m); if (m >= STAKE[r] * 2) heat = 3; return say(p, `${(win ? p : q).name}님${head}`, `${v} 대 ${w}. ${tail}`, [tell2(p, win ? m : -m), tell2(q, win ? -m : m)]);
   }
   const rule = young ? '둘 다 나누면 각자 끼 +2. 한 사람만 혼자 먹으면 그 사람만 끼 +3. 둘 다 욕심내면 봉지가 터져요.' : `둘 다 나누면 각자 ${fmt(share(2))}. 한 사람만 욕심내면 그 사람이 ${fmt(pot)}을 다 가져요. 둘 다 욕심내면 ${fmt(share(.5))}씩.`, opts = [{l: young ? '나눠 먹는다' : '나눈다'}, {l: young ? '혼자 먹는다' : '혼자 갖는다'}], greed = (a, b) => randomInt(100) < (traitor(b) ? 75 : 32) + (placeOf(a) === G.players.length ? 12 : 0) ? 1 : 0;
   stage.prop = young ? 'bag' : 'bills'; const a = await secret(p, q, {title: '나눌까, 혼자 가질까?', text: rule}, opts, greed(p, q)), b = await secret(q, p, {title: '나눌까, 혼자 가질까?', text: rule}, opts, greed(q, p));
   stage.rival = q.i; stage.mood = ''; fresh = true; setPanel(p, {plate: '둘 다 골랐다', title: '하나, 둘, 셋!', text: `${names}의 선택은…`}); $('btns').replaceChildren(); sfx.tick(); const eyes = crowd(G.players.filter(x => x !== p && x !== q), [{t: '나눔', c: '#1f8a5b'}, {t: '욕심', c: '#e2502f'}], '욕심낸 사람이 있을까?', () => randomInt(2)); await eyes.wait(3500); eyes.settle(a || b ? 1 : 0); await sleep(1000);
-  const sly = a !== b ? a ? p : q : null, poor = sly === p ? q : p; if (sly || !a) G.mem.push(sly ? {k: 'steal', a: sly.i, b: poor.i, r} : {k: 'share', a: p.i, b: q.i, r}); stage.mood = sly ? sly === p ? 'good' : 'bad' : a ? 'bad' : 'good'; if (sly){ sfx.bad(); heat = 3.5; } else a ? sfx.bad() : sfx.good();
+  const sly = a !== b ? a ? p : q : null, poor = sly === p ? q : p; stage.both = !sly; if (sly || !a) G.mem.push(sly ? {k: 'steal', a: sly.i, b: poor.i, r} : {k: 'share', a: p.i, b: q.i, r}); stage.mood = sly ? sly === p ? 'good' : 'bad' : a ? 'bad' : 'good'; if (sly){ sfx.bad(); heat = 3.5; } else a ? sfx.bad() : sfx.good();
   const [title, text] = sly ? (([x, y]) => [`${sly.name}님${x}`, `${poor.name}님${y}`])(tale('sly')) : tale(a ? young ? 'greedy0' : 'greedy' : 'fair');
   if (young){ const fx = (me, you) => me ? you ? {} : {ch: 3} : you ? {} : {ch: 2}; return say(p, title, text, apply(q, fx(b, a), apply(p, fx(a, b), [], `${p.name} `), `${q.name} `)); }
   const pay = (me, you) => me ? you ? share(.5) : pot : you ? 0 : share(2); give(p, pay(a, b)); give(q, pay(b, a)); tags(); floatAt(p, signed(pay(a, b)), 1); return say(p, title, text, [tell2(p, pay(a, b)), tell2(q, pay(b, a))]);
@@ -1774,15 +1814,15 @@ async function favor(p, q){
 const memOf = p => { const i = G.mem.findIndex(m => m.r < G.stage && (m.b === p.i || m.k === 'share' && m.a === p.i)); return i < 0 ? null : G.mem.splice(i, 1)[0]; };
 async function recall(p, m){
   const q = G.players[m.a === p.i ? m.b : m.a], B = share(1), snack = m.r < 2; stage = {prop: snack ? 'bag' : 'bills', kind: 'echo', rival: q.i}; heat = 4.5; sfx.good();
-  if (m.k === 'share'){ remember(p, `${josa(q.name, '과', '와')} 나눈 날`); for (const x of [p, q]) give(x, B); tags(); stage.mood = 'good'; return say(p, ...(([x, y]) => [x, `${ERAS[m.r].n}에 ${josa(q.name, '과', '와')} ${snack ? '과자를' : '봉투를'} 공평하게 나눴다. ${y}`])(draw('v_both')), [tell2(p, B), tell2(q, B)]); }
+  if (m.k === 'share'){ remember(p, `${josa(q.name, '과', '와')} 나눈 날`); for (const x of [p, q]) give(x, B); tags(); stage.mood = 'good'; stage.both = 1; return say(p, ...(([x, y]) => [x, `${ERAS[m.r].n}에 ${josa(q.name, '과', '와')} ${snack ? '과자를' : '봉투를'} 공평하게 나눴다. ${y}`])(draw('v_both')), [tell2(p, B), tell2(q, B)]); }
   setPanel(p, {title: snack ? '과자 한 봉지의 빚' : '그날의 봉투', text: `${ERAS[m.r].n}에 ${q.name}님이 몰래 혼자 가졌다. 아직도 그 표정이 떠오른다.`});
-  if (await choose(p, [{l: '이제 갚으라고 한다', d: `${q.name}님에게 ${fmt(B)}을 받아요`}, {l: '웃으며 용서한다', d: `둘 다 ${signed(share(.8))}, 나는 끼 +1`}], q.m > p.m || randomInt(2) ? 0 : 1)){ give(p, share(.8)); give(q, share(.8)); stage.mood = 'good'; return say(p, '없던 일로 하자', `${josa(q.name, '은', '는')} 한참 말이 없다가 밥을 샀다.`, [tell2(p, share(.8)), tell2(q, share(.8)), ...apply(p, {ch: 1})]); }
+  if (await choose(p, [{l: '이제 갚으라고 한다', d: `${q.name}님에게 ${fmt(B)}을 받아요`}, {l: '웃으며 용서한다', d: `둘 다 ${signed(share(.8))}, 나는 끼 +1`}], q.m > p.m || randomInt(2) ? 0 : 1)){ give(p, share(.8)); give(q, share(.8)); stage.mood = 'good'; stage.both = 1; return say(p, '없던 일로 하자', `${josa(q.name, '은', '는')} 한참 말이 없다가 밥을 샀다.`, [tell2(p, share(.8)), tell2(q, share(.8)), ...apply(p, {ch: 1})]); }
   payTo(q, p, B); stage.mood = 'good'; return say(p, ...(([x, y]) => [x, `${q.name}님${y}`])(draw('v_back')), [tell2(p, B), tell2(q, -B)]);
 }
 async function finish(p, title, text, fx, src){
   if (p.dbl){ p.dbl = 0; fx = {...fx}; for (const k of ['m', 'st', 'wi', 'ch', 'cl', 'lo', 'inc']) if (fx[k]) fx[k] *= 2; pending.push(el('span', {className: 'chip card', textContent: '두 배!'})); }
   if (src !== 'family' && -(fx.m || 0) >= STAKE[G.stage] * .6 && G.stage > 1 && p.bag.includes('cover')){ setPanel(p, {title, text: tell(p, text)}); if (!await choose(p, [{l: '우산 펴기', main: 1, d: `${signed(fx.m)}을 막아요`}, {l: '그냥 맞기', d: '우산을 아껴 둬요'}], G.stage === 4 || -fx.m >= STAKE[G.stage] ? 0 : 1)){ take(p, 'cover'); fx = {...fx, m: 0}; pending.push(el('span', {className: 'chip', textContent: '우산으로 막았다!'})); } }
-  const v = worth(fx, G.stage); heat = Math.max(heat, Math.min(3.9, 1 + Math.abs(v) / [260, 220, 260, 420, 480][G.stage])); stage.mood = v > 0 ? 'good' : v < 0 || !v ? 'bad' : ''; if ((fx.m || 0) >= 1000) await celebrate(p, '대박!', signed(fx.m));
+  const v = worth(fx, G.stage) + worth(fx.all, G.stage); heat = Math.max(heat, Math.min(3.9, 1 + Math.abs(v) / [260, 220, 260, 420, 480][G.stage])); stage.mood = v > 0 ? 'good' : v < 0 || !v ? 'bad' : ''; if ((fx.m || 0) >= 1000){ setPanel(p, {title, text: tell(p, text)}); $('btns').replaceChildren(); await sleep(700 + 34 * text.length); await celebrate(p, '대박!', signed(fx.m)); }
   const chips = apply(p, fx, [], '', src); if ((fx.m || 0) >= [99, 90, 450, 700, 900][G.stage] || fx.lo > 1) remember(p, title);
   await say(p, title, tell(p, text), chips); if (fx.mv) await land(p, await move(p, fx.mv));
 }
@@ -1839,7 +1879,7 @@ const heartsOf = p => '♥'.repeat(p.mate.love) + '♡'.repeat(5 - p.mate.love);
 async function meet(p){
   const taken = G.players.map(q => q.mate?.k), two = shuffle(MATES.map((_, i) => i).filter(i => !taken.includes(i))).slice(0, 2);
   stage.prop = 'heart'; setPanel(p, {title: G.stage === 1 ? '자꾸 눈이 간다' : '새로운 만남', text: G.stage === 1 ? '복도 끝에서 두 사람이 걸어온다. 누구에게 인사할까?' : '친구가 자리를 만들어 주었다. 누구와 이야기할까?'});
-  const i = await choose(p, [...two.map(k => ({l: MATES[k].n, d: MATES[k].d})), {l: '지금은 나에게 집중', d: '가장 낮은 능력치 +1'}], randomInt(5) ? randomInt(two.length) : two.length);
+  const i = await choose(p, [...two.map(k => ({l: MATES[k].n, d: MATES[k].d, kids: [el('small', {}, '함께면 ', el('b', {className: 'up', textContent: MATES[k].p}))]})), {l: '지금은 나에게 집중', d: '가장 낮은 능력치 +1'}], randomInt(5) ? randomInt(two.length) : two.length);
   if (i === two.length) return finish(p, '혼자 걷는 길', '좋아하는 노래를 들으며 천천히 돌아왔다.', {[STATS.reduce((a, s) => p[s] < p[a] ? s : a)]: 1});
   p.mate = {k: two[i], love: 0}; stage.mate = two[i]; remember(p, `${josa(MATES[two[i]].n, '을', '를')} 처음 만난 날`);
   return finish(p, `${MATES[two[i]].n}`, G.stage === 1 ? '이름을 묻는 데 일주일이 걸렸다. 대답은 웃음이었다.' : '커피가 식는 줄도 모르고 이야기했다.', {lo: 1});
@@ -1858,7 +1898,7 @@ async function land(p, note, feast){
   if (!feast) await bump(p);
   const n = MAP.nodes[p.at], t = feast || n.type, r = G.stage; stage = {prop: PROP_OF[t] || 'coin', kind: t};
   if (t === 'home' || t === 'pay'){ stage.mood = 'good'; setPanel(p, {title: t === 'home' ? '한 바퀴를 돌았다!' : r > 3 ? '연금날' : '월급날', text: '', chips: [...(note || []), ...pending]}); pending = []; $('btns').replaceChildren(); return sleep(1100); }
-  if (!feast && ['event', 'choice'].includes(t) && (await echo(p) || await recallAny(p))) return;
+  if (!feast && t === 'event' && (p.heard !== r && await echo(p) || await recallAny(p))) return;
   if (t === 'event'){ const e = draw(n.deck); stage.prop = e.i; if (worth(e.fx, r) + worth(e.fx.all, r) < 0) sfx.bad(); else sfx.good(); return finish(p, e.t, e.x, e.fx); }
   if (t === 'choice') return decide(p, draw(feast ? 'c' + r : n.deck));
   if (t === 'hobby') return decide(p, draw('h4'));
@@ -1911,8 +1951,8 @@ async function enter(p){
   if (r === 3){
     stage = {prop: 'house', kind: ''}; setPanel(p, {title: '어디에 살까?', text: '집은 마지막 정산 때 팔려요.'});
     const can = HOMES.map((h, i) => i).filter(i => !i || HOMES[i].c <= p.m), i = await choose(p, HOMES.map(h => ({l: h.n, d: `${h.c ? `${fmt(h.c)} · ` : ''}${h.d}`, off: h.c > 0 && h.c > p.m})), can.at(-1));
-    p.house = i; if (i){ stage.prop = 'key'; remember(p, `${josa(HOMES[i].n, '을', '를')} 산 날`); return say(p, ...draw('v_key'), apply(p, {m: -HOMES[i].c}, [], '', 'shop')); }
-    return say(p, '가볍게 산다', '창밖 풍경은 언제든 바꿀 수 있다.');
+    p.house = i; if (i > 1) p.ask++; if (i){ stage.prop = 'key'; remember(p, `${josa(HOMES[i].n, '을', '를')} 산 날`); return say(p, ...draw('v_key'), apply(p, {m: -HOMES[i].c}, [], '', 'shop')); }
+    const card = deal(p); return say(p, '가볍게 산다', '창밖 풍경은 언제든 바꿀 수 있다.', card ? [el('span', {className: 'chip card', textContent: `주머니 카드: ${card}`})] : []);
   }
 }
 async function leave(p){
@@ -1955,7 +1995,7 @@ const settle = () => together('등대에 올라', '가진 것을 정리하고, �
 async function opening(){
   const e = ERAS[G.stage], who = G.players.find(q => !q.cpu) || G.players[0];
   stage = {prop: ['blocks', 'cap', 'bag', 'house', 'light'][G.stage], kind: ''}; await fitAll(0);
-  for (const p of G.players) p.ask = 1; const got = G.stage ? G.players.map(p => [p, deal(p)]).filter(([, k]) => k) : []; setPanel(who, {title: `${josa(e.n, '이', '가')} 시작돼요`, text: e.goal, chips: got.map(([p, k]) => el('span', {className: 'chip card', textContent: `${p.name}: ${k}`})), all: 1}); if (got.length) $('pChips').prepend(el('b', {textContent: '주머니 카드'})); tags();
+  for (const p of G.players) p.ask = G.stage > 3 && p.house > 1 ? 2 : 1; const got = G.stage ? G.players.map(p => [p, [deal(p), mateOf(p).card || G.stage > 3 && !p.house ? deal(p) : ''].filter(Boolean).join(', ')]).filter(([, k]) => k) : []; setPanel(who, {title: `${josa(e.n, '이', '가')} 시작돼요`, text: e.goal, chips: got.map(([p, k]) => el('span', {className: 'chip card', textContent: `${p.name}: ${k}`})), all: 1}); if (got.length) $('pChips').prepend(el('b', {textContent: '주머니 카드'})); tags();
   if (!fast()){ const b = el('div', {className: 'eratitle'}, el('b', {textContent: e.n}), el('span', {textContent: `${G.turns[G.stage]}턴`})); $('mapbox').append(b); sfx.good(); await sleep(1300); b.remove(); }
   await choose(who, [{l: '시작하기', main: 1}]);
 }
@@ -1965,9 +2005,9 @@ async function opening(){
 // 고를 수 있는 숫자 묶음. 작은 쪽과 큰 쪽이 대칭이고, 좁을수록 많이 받는다
 function zones(){
   const n = G.max - G.min + 1, half = n >> 1, end = Math.max(1, Math.round(n * .2)), pay = (k, e) => Math.max(1, Math.round((e - k / n) / (k / n) * 2) / 2), z = (a, k, e) => ({a, b: a + k - 1, x: pay(k, e)});
-  return [z(G.min, half, 1.5), z(G.max - half + 1, half, 1.5), ...(end < half ? [z(G.min, end, 1.4), z(G.max - end + 1, end, 1.4)] : [])];
+  return [z(G.min, half, 1.5), ...(n === 3 ? [z(G.min + 1, 1, 1.5)] : []), z(G.max - half + 1, half, 1.5), ...(end < half ? [z(G.min, end, 1.4), z(G.max - end + 1, end, 1.4)] : [])];
 }
-const zoneName = z => z.a === z.b ? `${z.a}` : `${z.a}~${z.b}`, few = () => G.max - G.min < 4, prizeOf = (z, i) => Math.round(G.fin.stake * z.x * (few() ? 1 + .3 * G.fin.order.indexOf(i) : 1) / 10) * 10;
+const zoneName = z => z.a === z.b ? `${z.a}` : `${z.a}~${z.b}`, few = () => G.max - G.min < 4, prizeOf = (z, i) => Math.round(G.fin.stake * z.x * (few() ? 1 + (G.max - G.min < 2 ? .25 : .15) * G.fin.order.indexOf(i) : 1) / 10) * 10;
 // 지금까지 고른 대로 v가 나왔을 때 p의 재산이 얼마나 바뀌는지, 숫자마다 누가 1위인지(-1은 공동)
 const swing = (Z, p, v) => { const z = Z[G.fin.pick[p.i]]; return !z ? 0 : v >= z.a && v <= z.b ? prizeOf(z, p.i) : -G.fin.stake; };
 function leaders(Z){ return Array.from({length: G.max - G.min + 1}, (_, i) => { const m = G.players.map(p => p.m + swing(Z, p, G.min + i)), top = Math.max(...m), k = m.indexOf(top); return m.lastIndexOf(top) === k ? k : -1; }); }
@@ -1984,7 +2024,7 @@ async function finale(){
   const who = G.players.find(q => !q.cpu) || G.players[0], all = {all: 1};
   if (!G.fin?.order){
     const rank = [...G.players].sort((a, b) => b.m - a.m), avg = rank.reduce((s, p) => s + Math.max(0, p.m), 0) / rank.length;
-    G.fin = {stake: Math.max(100, Math.round(avg * (G.max - G.min < 5 ? .18 : .09) / 100) * 100), order: rank.map(p => p.i), pick: {}};
+    G.fin = {stake: Math.max(100, Math.round(avg * ([0, .13, .09, .09, .09][G.max - G.min] || .06) / 100) * 100), order: rank.map(p => p.i), pick: {}};
     stage = {prop: 'light', kind: ''}; sfx.good(); await fitAll(500);
     setPanel(who, {title: '등대의 마지막 불빛', text: `모두 ${fmt(G.fin.stake)}씩 숫자에 걸 수 있어요. 1위부터 고르고, 꼴찌는 남들이 고른 것을 다 보고 마지막에 골라요. ${few() ? '뒤에 고를수록 맞혔을 때 더 받아요. ' : ''}불빛은 모두 함께 딱 한 번!`, ...all}); await choose(who, [{l: '마지막 승부!', main: 1}]); store.set();
   }
@@ -1993,7 +2033,8 @@ async function finale(){
   const picks = () => order.filter(i => i in pick).map(i => { const e = el('span', {className: 'chip own', textContent: `${G.players[i].name} ${Z[pick[i]] ? zoneName(Z[pick[i]]) : '안 걺'}`}); e.style.setProperty('--c', COLORS[i]); return e; });
   for (const i of order) if (!(i in pick)){
     const p = G.players[i], rest = order.filter(k => !(k in pick)); G.cur = i; rush = 1; fresh = true; tags(); eraBar(); await Promise.all([focus(p, 400), handoff(p)]); stage = {prop: 'coin', kind: ''};
-    const body = k => { pick[i] = k; const w = leaders(Z); delete pick[i]; const mine = w.map((x, v) => x === i ? G.min + v : null).filter(v => v !== null); return rest.length > 1 ? [el('small', {textContent: `빗나가면 ${signed(-stake, '')}`})] : [bar(w), el('small', {}, '내가 1위: ', el('b', {textContent: mine.length ? runs(mine) : '없음'}))]; };
+    const body = k => { pick[i] = k; const w = leaders(Z); delete pick[i]; const mine = w.map((x, v) => x === i ? G.min + v : null).filter(v => v !== null); return rest.length > 1 ? [el('small', {textContent: `빗나가면 ${signed(-stake, '')}`})] : [bar(w), el('small', {}, ...best(k, mine))]; };
+    const best = (k, mine) => { if (mine.length) return ['내가 1위: ', el('b', {textContent: runs(mine)})]; pick[i] = k; const pos = w0.map((_, v) => 1 + G.players.filter(q => q.m + swing(Z, q, G.min + v) > p.m + swing(Z, p, G.min + v)).length); delete pick[i]; const top = Math.min(...pos); return [`내가 ${top}위: `, el('b', {textContent: runs(pos.map((x, v) => x === top ? G.min + v : null).filter(v => v !== null))})]; }, w0 = Array(G.max - G.min + 1).fill(0);
     setPanel(p, {title: '어떤 숫자에 걸까?', text: rest.length > 1 ? `뒤에 ${rest.length - 1}명이 이걸 보고 골라요. 따라 할 수도, 피할 수도 있어요.` : `빗나가면 ${signed(-stake)}. 막대는 숫자별 1위예요.`, chips: picks(), bare: 1});
     const k = await choose(p, [...Z.map((z, k) => ({l: `${zoneName(z)}에 `, kids: [el('b', {className: 'up', textContent: '+' + fmt(prizeOf(z, i), '')}), ...body(k)]})), {l: '걸지 않는다', kids: rest.length > 1 ? [el('small', {textContent: '지금 돈을 지켜요'})] : body(Z.length).slice(0, 1)}], p.cpu ? think(Z, rest) : 0);
     pick[i] = k; store.set();
@@ -2019,6 +2060,7 @@ function put(c, x, y, k, fn){ c.save(); c.translate(x, y); c.scale(k, k); fn(); 
 function field(c, w, h, s, hz = .4){ const g = c.createLinearGradient(0, 0, 0, h * hz); g.addColorStop(0, SKY[s][0]); g.addColorStop(1, SKY[s][1]); c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = LAND[s][2]; c.fillRect(0, h * hz, w, h); c.fillStyle = LAND[s][1]; c.fillRect(0, h * hz, w, 6); }
 
 async function arena(e){
+  if (e.duo && G.players.length < 3) e = {...e, how: e.duo};
   const n = G.players.length, s = G.stage, people = G.players.filter(p => !p.cpu), hold = Array(n).fill(false), ready = G.players.map(p => !!p.cpu), pads = {}, cv = el('canvas', {className: 'yard'}), line = el('span', {textContent: e.how});
   const box = el('div', {className: `arena p${people.length}`}, el('div', {className: 'ahead'}, el('b', {textContent: e.n}), line), cv);
   const a = {n, s, hold, tap(){}, up(){}, say: t => { if (line.textContent !== t) line.textContent = t; },
@@ -2068,7 +2110,25 @@ async function playChant(a){
 }
 
 // 청소년기: 눈치 게임. 늦게 외칠수록 점수가 크지만, 겹치거나 마지막까지 남으면 0점
+// 둘이서는 겹칠 사람이 없으니, 커지는 숫자를 언제 낚아챌지 겨룬다
+async function playDuo(a){
+  const sum = [0, 0], big = ['', ''];
+  for (let round = 1; round <= 3; round++){
+    const go = rnd(.8, 1.8), pop = rnd(1.4, 5.2), bot = [0, 1].map(() => rnd(.7, 3.6)), mood = ['', '']; let u = -1, end = 0, won = -1, now = 0; big.fill('');
+    a.tap = i => { if (end || big[i]) return; if (u < 0){ big[i] = '성급했다!'; mood[i] = 'bad'; a.pad(i, '성급했다!', 'bad'); return sfx.bad(); } won = i; sum[i] += now; big[i] = `+${now}점`; mood[i] = 'good'; mood[1 - i] = 'bad'; a.pad(i, `+${now}점`, 'good'); sfx.coin(); end = -1; };
+    a.say(`${round}번째 판 / 3판 · 숫자가 터지기 전에 먼저 외친 사람이 가져가요`); G.players.forEach((_, i) => a.pad(i, `${sum[i]}점`));
+    await a.frame((t, dt, c, w, h) => {
+      if (!end){ u = t - go; const n = u < 0 ? 0 : 1 + Math.floor(u / .4); if (n !== now){ now = n; if (n) sfx.tick(); } G.players.forEach((p, i) => { if (p.cpu && u > bot[i]) a.tap(i); }); if (!end && u > pop){ end = -1; now = 0; mood.fill('bad'); sfx.bad(); } }
+      if (end < 0) end = t; field(c, w, h, a.s, .5); const k = Math.min(w / 2 / 66, h / 260, 2.3);
+      [0, 1].forEach(i => { const x = w * (i + .5) / 2; put(c, x, h * .86 - (mood[i] === 'good' ? Math.abs(Math.sin(t * 7)) * 14 : 0), k, () => doll(c, i, a.s, mood[i])); if (big[i]) label(c, big[i], x, h * .86 - 88 * k, Math.min(w / 14, 24), mood[i] === 'bad' ? '#8c2a10' : COLORS[i]); });
+      if (u < 0) label(c, '아직이에요…', w / 2, h * .15, Math.min(w / 11, h * .1, 44)); else if (end && won < 0) label(c, '펑! 둘 다 0점', w / 2, h * .18, Math.min(w / 11, h * .1, 44), '#8c2a10'); else put(c, w / 2, h * .24, 1 + .14 * Math.max(0, 1 - (u % .4) / .16) + now * .05, () => { txt(c, now, 3, 5, h * .2, 'rgba(8,30,44,.35)'); txt(c, now, 0, 0, h * .2, won < 0 ? '#fff' : COLORS[won]); });
+      return end && t - end > 1.5;
+    });
+  }
+  return {fx: byRank(sum, [{ch: 3}, {ch: 1}]).map((f, i) => sum[i] ? f : {}), x: sum.map((s, i) => `${G.players[i].name} ${s}점`).join(', ')};
+}
 async function playNunchi(a){
+  if (a.n < 3) return playDuo(a);
   const sum = Array(a.n).fill(0);
   for (let round = 1; round <= 3; round++){
     const at = Array(a.n).fill(0), st = Array(a.n).fill(''), mood = Array(a.n).fill(''), go = rnd(1.3, 3.2), bot = G.players.map(() => rnd(.3, 4)); let u = -1, order = 0, end = 0, hurry = false, called = false;
@@ -2167,7 +2227,7 @@ async function playMemory(a){
 }
 const PLAYS = [
   {n: '무궁화 꽃이 피었습니다', i: 'light', how: '버튼을 누르고 있으면 달리고, 떼면 멈춰요. 등대에 불이 켜졌을 때 달리고 있으면 들켜서 뒤로 밀려나요.', win: '1등 체력 +3, 2등 +2, 3등 +1', play: playChant, prize: [{st: 3}, {st: 2}, {st: 1}, {}]},
-  {n: '눈치 게임', i: 'mic', how: '"지금!"이 뜨면 한 번만 눌러 외쳐요. 늦게 외칠수록 점수가 크지만, 둘이 겹치거나 끝까지 못 외치면 0점이에요.', win: '1등 끼 +3, 2등 +2, 3등 +1', play: playNunchi, prize: [{ch: 3}, {ch: 2}, {ch: 1}, {}]},
+  {n: '눈치 게임', i: 'mic', how: '"지금!"이 뜨면 한 번만 눌러 외쳐요. 늦게 외칠수록 점수가 크지만, 둘이 겹치거나 끝까지 못 외치면 0점이에요.', duo: '숫자가 점점 커지다가 갑자기 터져요. 먼저 외친 사람이 그 숫자만큼 점수를 가져가고, 터지면 둘 다 0점이에요.', win: '1등 끼 +3, 2등 +2, 3등 +1', play: playNunchi, prize: [{ch: 3}, {ch: 2}, {ch: 1}, {}]},
   {n: '한 잔의 달인', i: 'potion', how: '누르고 있으면 커피를 따르고, 떼면 끝나요. 김이 서려 위쪽은 안 보여요. 빨간 선에 가장 가깝게 따라요.', win: '1등 700만원, 2등 400만원, 3등 200만원', play: playLatte, prize: [{m: 700}, {m: 400}, {m: 200}, {}]},
   {n: '골목 경매', i: 'lantern', how: '값이 점점 내려가요. 가장 먼저 누른 사람이 그 값에 사고, 진짜 값어치만큼 돌려받아요. 너무 서두르면 손해, 너무 참으면 남의 것!', win: '세 물건, 벌 수도 잃을 수도 있어요', play: playAuction},
   {n: '누구였더라?', i: 'photo', how: '이번 판에서 정말 있었던 일을 물어요. 답이라고 생각하는 얼굴이 나왔을 때 눌러요.', win: '빠른 순서로 300·200·100만원, 틀리면 -100만원', play: playMemory},
@@ -2179,7 +2239,7 @@ function playAuto(e){
 }
 async function playtime(){
   const e = PLAYS[G.stage], who = G.players.find(q => !q.cpu) || G.players[0]; stage = {prop: e.i, kind: ''}; sfx.good(); await fitAll(400);
-  setPanel(who, {title: e.n, text: `${ERAS[G.stage].n}의 마지막 놀이! ${e.how}`, chips: [el('span', {className: 'chip', textContent: e.win})], all: 1});
+  setPanel(who, {title: e.n, text: `${ERAS[G.stage].n}의 마지막 놀이! ${G.players.length < 3 && e.duo || e.how}`, chips: [el('span', {className: 'chip', textContent: e.win.split(', ').slice(0, /등/.test(e.win) ? G.players.length : 9).join(', ')})], all: 1});
   const skip = await choose(who, [{l: '다 함께 시작!', main: 1}, {l: '건너뛰기', d: '결과를 무작위로 정해요'}]), res = replay[0]?.g ? replay.shift().g : skip || SPEED < .5 ? playAuto(e) : await arena(e); store.log({g: res});
   const gain = G.players.map((p, i) => worth(res.fx[i], G.stage)), top = Math.max(...gain), first = gain.filter(v => v === top).length === 1 ? gain.indexOf(top) : -1, chips = [];
   G.players.map((p, i) => i).sort((a, b) => gain[b] - gain[a]).forEach(i => Object.keys(res.fx[i]).length ? apply(G.players[i], res.fx[i], chips, `${G.players[i].name} `) : chips.push(el('span', {className: 'chip', textContent: `${G.players[i].name} 다음 기회에`})));
@@ -2212,17 +2272,17 @@ const WAYCOL = ['#e2502f', '#2374c6', '#1f8a5b', '#8e44ad', '#d99400', '#b8337c'
 const TILEV = {pay: 4, promo: 5, shop: 3, love: 3.5, club: 3.5, family: 3, home: 3, friend: 2.5, pal: 2.5, choice: 4, grow: 2.5, hobby: 3, st: 2, wi: 2, ch: 2, event: 2.5};
 const tileValue = (p, t) => t === 'shop' ? GOODS.some(([, c], k) => c <= p.m && !p.goods.includes(k)) ? 5 : 1.5 : t === 'promo' && p.lv > 2 ? 2.5 : t === 'love' && p.wed ? 2.5 : TILEV[t];
 const waysOf = (p, list) => list.flatMap(d => { const one = walk(p, d); return one ? [{d, ...one}] : [0, 1].map(lane => ({d, lane, ...walk(p, d, lane)})); });
-// 유년기에는 돈 대신 별을 모은다. 셋이면 지혜 +1
+// 청소년기까지는 돈 대신 별을 모은다. 셋이면 능력치 +1
 function starry(won, word){
   if (won.length) pending.push(el('span', {className: 'chip', textContent: `${word}! ${won.map(q => `${q.name} ★${q.star = (q.star || 0) + 1}`).join(', ')}`}));
-  for (const q of won) if (q.star > 2){ q.star = 0; apply(q, {wi: 1}, pending, `${q.name} `); } tags();
+  for (const q of won) if (q.star > 2){ q.star = 0; apply(q, {[STATS[randomInt(3)]]: 1}, pending, `${q.name} `); } tags();
 }
-// 남이 고르는 동안 구경꾼은 제 얼굴을 눌러 답을 짐작한다. 맞히면 벌고, 틀리면 고른 사람이 번다. 유년기에는 돈 대신 별을 모은다
-const HIT = [0, 10, 30, 60, 100];
+// 남이 고르는 동안 구경꾼은 제 얼굴을 눌러 답을 짐작한다. 맞히면 벌고, 틀리면 고른 사람이 번다. 청소년기까지는 돈 대신 별을 모은다
+const HIT = [0, 0, 50, 100, 150];
 function crowd(ws, opts, label, bot){
   const people = ws.filter(q => !q.cpu), at = new Map(), box = $('peek'), n = HIT[G.stage]; let open = true, done = null;
   for (const q of ws) if (q.cpu) at.set(q, bot());
-  const show = () => { box.replaceChildren(el('span', {}, el('b', {textContent: label}), n ? `얼굴을 눌러 맞히면 ${signed(n, '')}` : '얼굴을 눌러 맞히면 별 하나, 셋이면 지혜 +1'), ...ws.map(q => { const k = at.get(q), b = el('button', {className: 'guess', disabled: !open || q.cpu, ariaLabel: `${q.name}님의 짐작${k == null ? '' : `: ${opts[k].t}`}`, onclick: () => { at.set(q, k == null ? 0 : (k + 1) % opts.length); tone(560 + at.get(q) * 90, .06); show(); if (people.every(x => at.has(x))) done?.(); }}, portrait(q.i, clamp(G.stage, 1, 4)), el('i', {textContent: k == null ? '?' : opts[k].t})); b.style.setProperty('--c', k == null ? '#9db2ba' : opts[k].c); return b; })); };
+  const show = () => { box.replaceChildren(el('span', {}, el('b', {textContent: label}), n ? `얼굴을 눌러 맞히면 ${signed(n, '')}` : '얼굴을 눌러 맞히면 별 하나, 셋이면 능력치 +1'), ...ws.map(q => { const k = at.get(q), b = el('button', {className: 'guess', disabled: !open || q.cpu, ariaLabel: `${q.name}님의 짐작${k == null ? '' : `: ${opts[k].t}`}`, onclick: () => { at.set(q, k == null ? 0 : (k + 1) % opts.length); tone(560 + at.get(q) * 90, .06); show(); if (people.every(x => at.has(x))) done?.(); }}, portrait(q.i, clamp(G.stage, 1, 4)), el('i', {textContent: k == null ? '?' : opts[k].t})); b.style.setProperty('--c', k == null ? '#9db2ba' : opts[k].c); return b; })); };
   show(); box.hidden = !ws.length;
   return {
     wait: ms => people.length && !replay.length ? live(new Promise(ok => { done = ok; setTimeout(ok, ms * SPEED); })) : null,
@@ -2241,21 +2301,25 @@ function peek(p, ways){
 }
 async function pickWay(p, list, title, text){
   const ways = waysOf(p, [...new Set(list)]), pts = [p.at, ...ways.map(w => w.id)].map(i => MAP.nodes[i]), xs = pts.map(n => n.x), ys = pts.map(n => n.y); if (ways.length < 2) return ways[0];
-  aim = ways.map((x, i) => ({id: x.id, c: WAYCOL[i % 8], t: x.d})); stage = {prop: 'light', kind: ''}; setPanel(p, {title, text}); $('panel').classList.add(ways.length > 4 ? 'windy' : 'wayed');
+  aim = ways.map((x, i) => ({id: x.id, c: WAYCOL[i % 8], t: x.d})); stage = mine(p); setPanel(p, {title, text}); $('panel').classList.add(ways.length > 4 ? 'windy' : 'wayed');
   const {w, h} = view(), dx = Math.max(...xs) - Math.min(...xs), dy = Math.max(...ys) - Math.min(...ys), z = Math.min(baseZoom(), w / (dx + 200), Math.max(90, h - 62) / (dy + 170)); await glide((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2 - 14 - 28 / z, z, 320);
   const val = ways.map(x => { const own = G.shops[x.id]; return tileValue(p, MAP.nodes[x.id].type) + x.pays * 4 - (own != null && own !== p.i ? 2 : 0) + randomInt(200) / 100; });
   const guess = peek(p, ways), i = await choose(p, ways.map((x, i) => { const n = MAP.nodes[x.id], own = G.shops[x.id], who = G.players.find(q => q !== p && q.at === x.id && x.id && p.met !== G.stage), more = [x.lane != null && ERAS[G.stage].lanes[x.lane].n, x.pays && `월급 ${x.pays}번 지나감`, own != null && (own === p.i ? '내 가게' : `${G.players[own].name}님 가게`), who && `${josa(who.name, '과', '와')} 마주침`].filter(Boolean).join(', '); return {l: `${x.d}칸 · ${KINDS[n.type][1]}`, dot: WAYCOL[i % 8], d: more || (ways.length > 4 ? '' : KINDS[n.type][2]), slow: G.players.some(q => q !== p && !q.cpu) ? 1700 : 0}; }), val.indexOf(Math.max(...val)));
   guess.settle(i, p);
   aim = [aim[i]]; $('btns').replaceChildren(); return ways[i];
 }
+const mine = p => {
+  const all = [...(G.stage ? [] : [['toys'], ['kite'], ['ball'], ['bento']]), ...(p.club ? [[CLUBS[p.club.k].i]] : []), ...(p.mate ? [[p.wed ? 'ring' : 'heart', 1]] : []), ...(p.job ? [[JOBS[p.job].i]] : []), ...(p.house ? [['house', p.wed]] : []), ...(p.kids ? [['stroller', 1]] : []), ...(p.goods.length ? [['sign']] : []), ['light']], [prop, two] = all[(G.round + p.i) % all.length];
+  return {prop, kind: '', ...(two && p.mate ? {mate: p.mate.k} : {})};
+};
 async function turn(p){
-  const left = G.turns[G.stage] - G.round; if (left < 2 && p.heard !== G.stage && G.stage > 1 && await echo(p)) fresh = false;
+  const left = G.turns[G.stage] - G.round; if (G.stage > 1 && (left < 2 ? p.heard !== G.stage && await echo(p) : left < 3 && await recallAny(p))) fresh = false;
   for (let first = 1; ; first = 0){
-    stage = {prop: 'light', kind: ''}; const top = Math.max(...G.players.map(q => q.m)), extra = [...(p.ask && (G.stage || G.round || left < 2) ? ['ask'] : []), ...p.bag.filter(k => CARDS[k][2] === 'turn' && (k !== 'toll' || p.m < top) && (k !== 'twice' || !p.dbl))];
+    stage = mine(p); const top = Math.max(...G.players.map(q => q.m)), extra = [...(p.ask && (G.stage || G.round || left < 2) ? ['ask'] : []), ...p.bag.filter(k => CARDS[k][2] === 'turn' && (k !== 'toll' || p.m < top) && (k !== 'twice' || !p.dbl))];
     const want = p.cpu && first ? extra.findIndex(k => k === 'ask' ? !randomInt(left) : randomInt(2)) : -1;
     let way = await spin(p, '불빛을 돌려요', left < 2 ? `${ERAS[G.stage].n}의 마지막 차례예요!` : '불빛이 비춘 두 칸 중 골라서 가요.', null, {twin: 1, extra: extra.map(k => k === 'ask' ? {l: '말 걸기', d: '내기, 부탁'} : {l: CARDS[k][0], d: CARDS[k][3]}), ai: want + 1});
     if (typeof way === 'number') way = await pickWay(p, [way, across(way)], way === across(way) ? `${way}칸 앞으로!` : `${way}칸? ${across(way)}칸?`, '지도의 고리가 멈출 자리예요.');
-    else { const k = extra[way.k]; if (k === 'ask'){ p.ask = 0; await favor(p); await focus(p, 350); way = null; } else way = await useCard(p, k); }
+    else { const k = extra[way.k]; if (k === 'ask'){ p.ask--; await favor(p); await focus(p, 350); way = null; } else way = await useCard(p, k); }
     if (way){ await land(p, await move(p, way.d, way.lane)); p.dbl = 0; return; }
   }
 }
@@ -2267,7 +2331,7 @@ async function loop(){
     if (G.phase === 'fun'){ const top = Math.max(...G.players.map(q => q.m)), lead = G.players.filter(q => q.m === top); (G.top ??= [])[G.stage] = lead.length > 1 ? -1 : lead[0].i; await playtime(); G.phase = 'outro'; G.cur = 0; store.set(); continue; }
     if (G.phase === 'intro'){ if (!G.cur) await opening(); if (G.stage === 4){ await retire(); G.cur = G.players.length - 1; } else if (G.stage !== 2){ await Promise.all([focus(p, 500), handoff(p)]); await enter(p); } }
     else if (G.phase === 'play'){
-      stage = {prop: 'light', kind: ''}; await Promise.all([focus(p, 500), handoff(p)]);
+      stage = mine(p); await Promise.all([focus(p, 500), handoff(p)]);
       if (p.skip){ p.skip--; await say(p, '이번 차례는 쉬어요', '파도 소리를 들으며 숨을 고른다.', [], '차례 넘기기'); }
       else await turn(p);
     }
@@ -2332,7 +2396,7 @@ function notes(p){
   const j = JOBS[p.job];
   const bars = el('div', {className: 'bars'}, ...STATS.flatMap(s => { const b = el('i'); b.style.setProperty('--p', p[s] / MAXSTAT * 100 + '%'); b.style.setProperty('--k', KINDS[s][0]); return [el('b', {textContent: STAT[s]}), b, el('span', {textContent: `${p[s]} / ${MAXSTAT}`})]; }));
   const more = [p.club && `동아리: ${CLUBS[p.club.k].n} ${p.club.lv}단계${p.club.lv > 4 ? ' (최고)' : ''}`, p.school && `학교: ${SCHOOL[p.school]}`, j && `직업: ${LEVEL[p.lv - 1]} ${j.n}, 월급 ${fmt(payOf(p))}${j.perk ? ` · ${PERK[j.perk](j)}` : ''}`,
-    p.mate && `${p.wed ? '배우자' : '인연'}: ${MATES[p.mate.k].n} ${heartsOf(p)}${p.wed ? ` (월급날마다 +${fmt(mateIncome(p))})` : ''}`, p.kids && `아이: ${p.kids}명`, p.house && `집: ${HOMES[p.house].n}`, p.goods.length && `투자: ${p.goods.map(k => GOODS[k][0]).join(', ')} (월급날마다 +${fmt(incomeOf(p))})`].filter(Boolean);
+    p.mate && `${p.wed ? '배우자' : '인연'}: ${MATES[p.mate.k].n} ${heartsOf(p)}. ${mateOf(p).p}${p.wed ? `, 월급날마다 +${fmt(mateIncome(p))}` : ''}`, p.kids && `아이: ${p.kids}명`, p.house && `집: ${HOMES[p.house].n}`, p.goods.length && `투자: ${p.goods.map(k => GOODS[k][0]).join(', ')} (월급날마다 +${fmt(incomeOf(p))})`].filter(Boolean);
   more.unshift(...p.bag.map(k => `주머니: ${CARDS[k][0]}. ${CARDS[k][1]}`)); return [bars, ...more.map(textContent => el('p', {textContent}))];
 }
 // 넓은 화면에서 자리가 남으면 안내판 아래에 수첩을 펼쳐 둔다
@@ -2350,7 +2414,7 @@ function help(){
   const h = (t, ...x) => [el('h3', {textContent: t}), ...x.map(textContent => el('p', {textContent}))];
   openDlg('어떻게 하나요?', [el('p', {textContent: '유년기, 청소년기, 청년기, 장년기, 노년기 보드를 차례로 돌아요. 시기마다 정한 턴이 끝나면 다 함께 놀이를 하고 다음 보드로 넘어가요. 마지막에 돈이 가장 많은 사람이 이겨요.'}),
     ...h('내 차례', '불빛은 양쪽을 비춰요. 두 숫자 중 하나를 골라 그만큼 걸어요. 지도의 고리를 눌러도 돼요.', '시기마다 한 번 말을 걸 수 있어요. 같이 벌기, 내기, 몰래 나누기 중에 고르면 상대가 직접 대답해요.', '어릴 때 고른 일은 훗날 다시 돌아와요.'),
-    ...h('남의 차례', '남이 길을 고르는 동안 아래쪽 내 얼굴을 눌러 몇 칸을 갈지 맞혀요. 누를 때마다 숫자가 바뀌어요. 맞히면 내가 벌고, 틀리면 고른 사람이 벌어요. 유년기에는 돈 대신 별을 모아요.', '아슬아슬한 도전이 나오면 룰렛 옆의 내 얼굴을 눌러요. 응원은 성공할 때, 설마는 실패할 때 벌어요. 틀리면 조금 잃어요.'),
+    ...h('남의 차례', '남이 길을 고르는 동안 아래쪽 내 얼굴을 눌러 몇 칸을 갈지 맞혀요. 누를 때마다 숫자가 바뀌어요. 맞히면 내가 벌고, 틀리면 고른 사람이 벌어요. 청소년기까지는 돈 대신 별을 모으고, 셋이면 능력치 하나가 올라요.', '아슬아슬한 도전이 나오면 룰렛 옆의 내 얼굴을 눌러요. 응원은 성공할 때, 설마는 실패할 때 벌어요. 틀리면 조금 잃어요.'),
     ...h('주머니 카드', `시기가 바뀔 때 한 장씩 받고 두 장까지 가져요. 놀이에서 꼴찌를 하면 한 장 더 받아요. ${Object.values(CARDS).map(([n, d]) => `${n}: ${d}`).join('. ')}.`),
     ...h('돈과 능력치', '능력치는 도전 성공률, 월급, 승진에 모두 쓰여요. 돈이 모자라면 빚(-)이 되고, 빚도 그대로 계산해요. 투자를 사면 그 칸에 내 가게가 서고, 남이 지나갈 때마다 돈을 받아요.'),
     el('h3', {textContent: `${ERAS[Math.min(G.stage, 4)].n} 보드의 칸`}), g, el('p', {textContent: '지도는 끌어서 움직이고, 위쪽 이름표를 누르면 수첩이 나와요. 고를 때마다 저장돼요. 컴퓨터 차례에는 화면을 누르면 빨라져요.'})]);
@@ -2366,7 +2430,7 @@ addEventListener('pointerdown', e => { keyed = false; tap(); if (G && acting?.cp
 /* ───────────── 첫 화면 ───────────── */
 [...'굴러라 한평생'].forEach((ch, i) => { if (ch === ' ') return $('logo').append(el('i')); const s = el('span', {textContent: ch}); s.style.background = ['#e2502f', '#2374c6', '#1f8a5b', 0, '#d08e00', '#b8337c', '#7a4fb5'][i] || '#e2502f'; s.style.transform = `rotate(${[-5, 3, -2, 0, 4, -3, 5][i]}deg)`; $('logo').append(s); });
 const seg = (box, name, items, on) => $(box).replaceChildren(...items.map(([l, v, d]) => el('label', {}, el('input', {type: 'radio', name, value: v, checked: v === on}), el('span', {}, l, ...(d ? [el('small', {textContent: d})] : [])))));
-seg('count', 'count', [2, 3, 4].map(n => [`${n}명`, n]), 2); seg('len', 'len', LENGTHS.map(([l, t], i) => [l, i, `모두 ${t.reduce((a, b) => a + b)}턴`]), 1);
+seg('count', 'count', [2, 3, 4].map(n => [`${n}명`, n]), 2); const lenSeg = (n, on) => seg('len', 'len', LENGTHS.map(([l, t], i) => [l, i, `${n}명 약 ${Math.round(n * (3 + .41 * t.reduce((a, b) => a + b)) / 5) * 5}분`]), on); lenSeg(2, 1);
 $('turns').replaceChildren(...ERAS.map(e => el('label', {}, e.n, el('input', {type: 'number', min: 1, max: MAXTURN, ariaLabel: `${e.n} 턴 수`}))));
 const turnIn = [...$('turns').querySelectorAll('input')], fillTurns = () => LENGTHS[picked('len')][1].forEach((v, i) => { turnIn[i].value = v; });
 const sumUp = () => { $('now').textContent = `룰렛 ${$('min').value || '?'}~${$('max').value || '?'}, ${turnIn.map(e => e.value || '?').join('·')}턴`; };
@@ -2374,7 +2438,8 @@ $('len').onchange = () => { fillTurns(); sumUp(); }; $('more').oninput = sumUp; 
 $('rows').replaceChildren(...NAMES.map((n, i) => el('div', {className: 'prow'}, portrait(i, 1), el('input', {type: 'text', value: n, maxLength: 8, ariaLabel: `${i + 1}번 이름`}), el('select', {ariaLabel: `${i + 1}번 조작`}, el('option', {value: '', textContent: '사람'}), el('option', {value: '1', textContent: '컴퓨터'})))));
 const picked = name => +document.querySelector(`input[name=${name}]:checked`).value;
 const syncRows = () => [...$('rows').children].forEach((r, i) => r.hidden = i >= picked('count'));
-$('count').onchange = syncRows; syncRows(); fillTurns(); sumUp();
+$('count').onchange = () => { const on = +document.querySelector('input[name=len]:checked')?.value; syncRows(); lenSeg(picked('count'), on); $('duo').hidden = picked('count') > 2; };
+$('addCpu').onclick = () => { document.querySelector('input[name=count][value="3"]').click(); $('rows').children[2].querySelector('select').value = '1'; }; syncRows(); fillTurns(); sumUp();
 function home(){ run++; G = null; MAP = null; $('resume').hidden = !store.get(); show('title'); drawTitle(clock); }
 addEventListener('resize', () => { if (!$('title').hidden) drawTitle(clock); });
 $('resume').onclick = () => { const g = store.get(); g ? begin(g) : home(); };
