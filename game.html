@@ -266,6 +266,8 @@ dialog h3{margin-top:14px;font-size:1.05rem}
 .btn.home{border-left:6px solid #0d8791}.btn.home:disabled{border-left-color:#a8b7bd}
 .tip canvas{flex:none}.tip canvas[width="112"]{width:38px;height:38px}
 @media(min-width:521px){.jobgrid.mall{grid-template-columns:repeat(12,minmax(0,1fr));max-width:1000px}.mall .home{grid-column:span 4}.mall .thing{grid-column:span 3}}
+
+.jobrow{gap:3px}.jobrow canvas{width:30px;height:30px}.btn.job b .deg{display:inline-block;margin-left:5px;padding:1px 5px;border-radius:5px;background:#4a5bd0;color:#fff;font-style:normal;font-size:.68em;font-weight:800;vertical-align:.14em;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -327,7 +329,7 @@ const STAT = {wi: '지력', st: '체력', ch: '센스'}, STATS = ['wi', 'st', 'c
 const STEP = 16, GRADES = 'FEDCBAS', TOPSTAT = STEP * 6, rankOf = v => Math.min(6, Math.floor(v / STEP)), gradeOf = v => GRADES[rankOf(v)];
 const GIFT = {wi: ['book', '붓'], st: ['ball', '활'], ch: ['mic', '방울']};
 const LUCK = ['', '흉', '소흉', '보통', '길', '대길'];
-const START = 100, HAND = 4, GROWN = 3;           // 시작 돈, 숫자 카드 최대 장수, 아이가 어른이 될 때까지의 차례 수
+const START = 100, HAND = 4;                      // 시작 돈, 숫자 카드 최대 장수
 // 한 판 길이: [이름, 유아·초등·중등·고등·성년·중년 시절의 턴 수, 황혼기에 골인까지 걸리는 대략의 턴 수]
 const LENGTHS = [['짧게', [2, 2, 2, 2, 4, 4], 4], ['보통', [3, 3, 3, 3, 6, 6], 6], ['길게', [4, 4, 4, 4, 9, 9], 8]], TURNMAX = 15;
 
@@ -340,7 +342,7 @@ const KINDS = {
   doom: ['#33203f', '대불행', '크게 잃을 일이 닥쳐요. 룰렛에 성공하면 피해요. 운세가 좋을수록 피하기 쉬워요.'],
   fate: ['#8743b8', '운명', '고등학교 시절부터 나와요. 운명의 상대를 만나요. 결혼했다면 배우자와의 애정도가 크게 올라요.'],
   love: ['#e0487a', '사랑', '고등학교 시절부터 나와요. 데이트로 애정도를 올리고 고백해요. 결혼한 뒤에도 애정도가 올라요.'],
-  pay: ['#1f8a5b', '월급', '남은 이동이 있어도 꼭 멈춰요. 월급을 받고, 능력치가 충분하면 승진해요.'],
+  pay: ['#1f8a5b', '월급', '남은 이동이 있어도 꼭 멈춰요. 월급을 받고, 능력치가 충분하면 승진해요. 대학생은 아르바이트비를 받아요.'],
   shop: ['#0d8791', '상점', '남은 이동이 있어도 꼭 멈춰요. 건물과 아이템을 사요. 건물은 월급날마다 임대료를 줘요.'],
   start: ['#10283a', '출발점', '한 바퀴 돌아 여기에 서면 특수 이벤트가 일어나요.'],
   goal: ['#d99400', '골인', '인생의 골인 지점이에요.'],
@@ -400,13 +402,26 @@ const JOBS = {
   books: {n: '서점 직원', i: 'book', need: {wi: 16}, pay: 390},
   baker: {n: '제빵사', i: 'cake', need: {ch: 16}, pay: 390},
   fire: {n: '소방관', i: 'flame', need: {st: 32}, pay: 510},
-  teacher: {n: '교사', i: 'cap', need: {wi: 32}, pay: 510},
+  mechanic: {n: '정비사', i: 'wrench', need: {wi: 32}, pay: 510},
   design: {n: '디자이너', i: 'palette', need: {ch: 32}, pay: 510},
-  explorer: {n: '탐험가', i: 'map', need: {wi: 32, st: 32, ch: 16}, pay: 600},
+  police: {n: '경찰관', i: 'police', need: {st: 32, wi: 16}, pay: 580},
+  gamer: {n: '프로게이머', i: 'gamepad', need: {wi: 32, ch: 16}, pay: 580},
+  chef: {n: '요리사', i: 'chefhat', need: {ch: 32, st: 16}, pay: 580},
+  explorer: {n: '탐험가', i: 'map', need: {wi: 32, st: 32, ch: 16}, pay: 640},
   athlete: {n: '운동선수', i: 'medal', need: {st: 48}, pay: 690},
-  doctor: {n: '의사', i: 'potion', need: {wi: 48}, pay: 690},
+  detective: {n: '탐정', i: 'magnifier', need: {wi: 48}, pay: 690},
   singer: {n: '가수', i: 'mic', need: {ch: 48}, pay: 690},
-  space: {n: '우주 비행사', i: 'moon', need: {wi: 48, st: 32}, pay: 840},
+  // 대학을 졸업해야 고를 수 있는 직업
+  nurse: {n: '간호사', i: 'aidbox', need: {st: 32}, pay: 570, uni: 1},
+  teacher: {n: '교사', i: 'cap', need: {wi: 32}, pay: 570, uni: 1},
+  curator: {n: '큐레이터', i: 'vase', need: {ch: 32}, pay: 570, uni: 1},
+  coach: {n: '국가대표 감독', i: 'whistle', need: {st: 48}, pay: 760, uni: 1},
+  doctor: {n: '의사', i: 'potion', need: {wi: 48}, pay: 760, uni: 1},
+  conductor: {n: '지휘자', i: 'note', need: {ch: 48}, pay: 760, uni: 1},
+  pilot: {n: '비행기 조종사', i: 'plane', need: {st: 48, wi: 16}, pay: 820, uni: 1},
+  lawyer: {n: '변호사', i: 'scale', need: {wi: 48, ch: 16}, pay: 820, uni: 1},
+  anchor: {n: '아나운서', i: 'tv', need: {ch: 48, wi: 16}, pay: 820, uni: 1},
+  space: {n: '우주 비행사', i: 'moon', need: {wi: 48, st: 32}, pay: 940, uni: 1},
 };
 // 만나는 사람. 직업 등급이 높을수록 등급이 높은 사람을 만난다
 const FOLK_PAY = [0, 220, 340, 480, 640, 840];
@@ -965,6 +980,18 @@ const PROP = {
   cake: [['#fff3d9', B(-36, 0, 72, 34)], ['#f48aa3', 'M-38 -8H38V8Q30 16 22 8Q14 18 6 8Q-2 16 -10 8Q-18 18 -26 8Q-32 14 -38 8Z'], ['#e2502f', C(-20, -14, 6)], ['#e2502f', C(20, -14, 6)], ['#2374c6', B(-3, -30, 6, 22)], ['#ffc531', 'M0 -46Q8 -36 0 -31Q-8 -36 0 -46Z'], ['#dbe6e9', B(-44, 32, 88, 6)]],
   stroller: [['#2374c6', 'M-32 -6H34Q32 22 4 22H-4Q-30 22 -32 -6Z'], ['#7cc6de', 'M2 -6V-40Q34 -38 34 -6Z'], ['#ffd9b8', C(-12, -13, 10)], ['#10283a', 'M-32 -6L-44 -26', 5], ['#10283a', C(-18, 32, 8), 5], ['#10283a', C(20, 32, 8), 5]],
   palette: [['#cf9252', 'M0 -36Q44 -36 44 -2Q44 20 22 14Q8 10 10 24Q10 36 -4 36Q-44 34 -44 0Q-42 -36 0 -36Z'], ['#e2502f', C(-22, -10, 8)], ['#ffc531', C(-2, -21, 8)], ['#2374c6', C(20, -14, 8)], ['#4c9a2a', C(-20, 14, 8)]],
+  // 직업
+  wrench: [['#5d6d77', 'M-34 34L16 -16', 15], ['#86969f', 'M-34 34L16 -16', 8], ['#5d6d77', 'M40 -30Q46 -10 30 0Q14 8 2 -4Q-8 -18 2 -32Q12 -44 30 -40L14 -24L20 -12L32 -14Z'], ['#fff', C(-32, 32, 4)]],
+  chefhat: [['#fff', 'M-28 12Q-46 6 -42 -14Q-36 -30 -20 -26Q-14 -44 4 -42Q20 -42 24 -28Q42 -28 43 -10Q43 6 28 12Z'], ['#c9d6da', 'M-12 8V-12M4 10V-14M18 8V-10', 3.5], ['#e2502f', B(-30, 12, 60, 20)], ['#fff', C(-16, 22, 3.5) + C(0, 22, 3.5) + C(16, 22, 3.5)]],
+  gamepad: [['#41387a', 'M-26 -20H26Q40 -20 44 6Q48 32 34 32Q24 32 16 16H-16Q-24 32 -34 32Q-48 32 -44 6Q-40 -20 -26 -20Z'], ['#fff', 'M-24 -10V10M-34 0H-14', 7], ['#ffc531', C(18, -8, 5)], ['#e2502f', C(28, 0, 5)], ['#6cb043', C(8, 0, 5)], ['#7cc6de', C(18, 8, 5)], ['#22303a', 'M0 -20Q0 -36 14 -40', 4]],
+  magnifier: [['#8a5526', 'M14 14L38 38', 13], ['#d99400', C(-8, -8, 31)], ['#d6edf3', C(-8, -8, 23)], ['#fff', 'M-24 -10Q-22 -24 -8 -25', 5], ['#10283a', C(-12, 0, 5, 6) + C(-2, -9, 5, 6)]],
+  aidbox: [['#8fa6ae', 'M-14 -18V-32H14V-18', 6], ['#fff', B(-42, -20, 84, 54)], ['#dbe6e9', B(-42, 20, 84, 14)], ['#e2502f', 'M-7 -12H7V-1H18V13H7V24H-7V13H-18V-1H-7Z']],
+  vase: [['#6cb043', 'M0 -22Q-14 -34 -26 -34M0 -22Q12 -36 26 -36M0 -20V-40', 3.5], ['#e0487a', C(-27, -36, 7) + C(0, -42, 7) + C(27, -38, 7)], ['#2f6f9e', 'M-14 -22H14L10 -12Q34 0 28 22Q24 40 0 40Q-24 40 -28 22Q-34 0 -10 -12Z'], ['#fff', 'M-28 12Q-14 2 0 12T28 12', 4], ['#ffd257', 'M-24 27H24', 4]],
+  plane: [['#c9d6da', 'M-6 4L-34 34H-20L22 8Z'], ['#fff', 'M-42 -4Q-44 -12 -34 -12H16Q44 -12 46 2Q44 12 20 12H-24Q-40 10 -42 -4Z'], ['#2374c6', 'M-42 -8L-46 -36H-32L-18 -12Z'], ['#7cc6de', C(-12, -2, 4) + C(0, -2, 4) + C(12, -2, 4)], ['#10283a', 'M26 -8Q38 -6 41 0H26Z'], ['#e2502f', 'M-36 8Q0 14 40 8', 3.5], ['#dbe6e9', 'M-4 -12L-14 -34H-4L16 -12Z']],
+  tv: [['#10283a', 'M-10 -26L-24 -44M10 -26L24 -44', 4], ['#7a4d2b', B(-44, -28, 88, 60)], ['#a9dcf0', B(-36, -20, 54, 44)], ['#ffd9b8', C(-9, -4, 9)], ['#2a628f', 'M-28 24Q-26 8 -9 8Q8 8 10 24Z'], ['#ffc531', C(31, -10, 5)], ['#fff', C(31, 6, 5)], ['#7a4d2b', 'M-26 32V42M26 32V42', 6]],
+  whistle: [['#e2502f', 'M-20 -8Q-34 -30 -8 -42', 5], ['#ffc531', 'M-6 -18H44V2H22Q24 34 -10 34Q-40 32 -40 6Q-38 -18 -6 -18Z'], ['#d99400', C(-10, 8, 14)], ['#10283a', C(-10, 8, 8)], ['#d99400', B(24, -18, 7, 20)]],
+  scale: [['#8a5526', B(-4, -36, 8, 66)], ['#8a5526', 'M-22 38Q-20 28 0 28Q20 28 22 38Z'], ['#d99400', 'M-36 -26L36 -32', 5], ['#d99400', 'M-36 -24L-48 6M-36 -24L-22 6M36 -30L24 0M36 -30L48 0', 2.5], ['#ffc531', 'M-50 6H-20Q-22 20 -35 20Q-48 20 -50 6ZM22 0H50Q48 14 36 14Q24 14 22 0Z'], ['#ffc531', C(0, -38, 6)]],
+  globe: [['#8a5526', 'M-20 40H20M0 40V32', 6], ['#d99400', 'M-24 -34A40 40 0 1 0 30 24', 4], ['#2374c6', C(0, -4, 30)], ['#6cb043', 'M-24 -16Q-14 -32 2 -30Q4 -18 -6 -12Q-14 -4 -24 -8ZM4 2Q18 -8 26 2Q24 18 10 22Q0 14 4 2Z'], ['#a9dcf0', 'M-20 -22Q-14 -30 -4 -31', 3]],
   // 살 수 있는 건물
   berry: [['#6b4326', 'M-46 40L-36 2H36L46 40Z'], ['#7ac04f', 'M-33 11H33M-37 22H37M-41 33H41', 6], ['#e2502f', C(-27, 12, 3.4) + C(-29, 23, 3.4) + C(-13, 23, 3.4) + C(-33, 34, 3.4) + C(-16, 34, 3.4) + C(2, 34, 3.4) + C(19, 34, 3.4) + C(4, 23, 3.4) + C(22, 23, 3.4)], ['#fff3d9', B(-34, -20, 34, 30)], ['#e2502f', 'M-42 -18L-17 -42L8 -18Z'], ['#8a5526', B(-23, -8, 12, 18)], ['#8a5526', 'M27 -12V12', 4], ['#e0487a', 'M27 -40Q44 -44 43 -30Q39 -16 27 -8Q15 -16 11 -30Q10 -44 27 -40Z'], ['#4c9a2a', 'M14 -40L27 -48L40 -40L27 -34Z'], ['#fff', C(21, -27, 1.8) + C(33, -27, 1.8) + C(27, -19, 1.8)]],
   laundry: [['#e6f6fb', B(-38, -18, 76, 58)], ['#2374c6', B(-43, -36, 86, 20)], ['#fff', C(-26, -26, 5) + C(-12, -26, 5) + C(2, -26, 5) + C(16, -26, 5) + C(29, -26, 5)], ['#7cc6de', 'M-43 -17H43V-10Q32 0 21.5 -10Q11 0 0 -10Q-11 0 -21.5 -10Q-32 0 -43 -10Z'], ['#b9cad3', B(-31, 6, 24, 30) + B(-3, 6, 24, 30)], ['#2374c6', C(-19, 23, 9.5) + C(9, 23, 9.5)], ['#a9dcf0', C(-19, 23, 6) + C(9, 23, 6)], ['#1b4f8a', B(25, 6, 11, 34)], ['#a9dcf0', C(-6, -44, 6) + C(8, -49, 4) + C(17, -42, 3)]],
@@ -1232,8 +1259,8 @@ function drawTitle(t = 0){
 /* ───────────── 이야기 애니메이션 ───────────── */
 // 이야기마다 그림이 나타나는 법, 인물의 동작, 날씨, 결과를 모아 짧은 장면을 만든다
 const MOVES = {
-  drive: 'bus truck train bike ship boat stroller', fly: 'clover ufo bee balloon gull kite moon', walk: 'cat dog duck turtle crab robot frog', float: 'ghost mask charm fatecard', swim: 'fish whale squid wave ripple',
-  ring: 'phone radio mic guitar note', flash: 'camera photo', steam: 'ramen potion flask cake pizza bento flame lantern', grow: 'berry laundry bakery rooms hotel skytower stall sprout apple mushroom pumpkin tent house light', roll: 'dice ball medal ice blocks toys', shake: 'storm umbrella snow riddle door bridge sign',
+  drive: 'bus truck train bike ship boat stroller', fly: 'plane clover ufo bee balloon gull kite moon', walk: 'cat dog duck turtle crab robot frog', float: 'ghost mask charm fatecard', swim: 'fish whale squid wave ripple',
+  ring: 'whistle gamepad tv phone radio mic guitar note', flash: 'camera photo', steam: 'chefhat ramen potion flask cake pizza bento flame lantern', grow: 'berry laundry bakery rooms hotel skytower stall sprout apple mushroom pumpkin tent house light', roll: 'globe dice ball medal ice blocks toys', shake: 'scale wrench storm umbrella snow riddle door bridge sign',
 };
 const MOVE = Object.fromEntries(Object.entries(MOVES).flatMap(([m, l]) => l.split(' ').map(k => [k, m])));
 const ACTS = [
@@ -1243,7 +1270,7 @@ const ACTS = [
 ];
 const WET = /비가 |비를 |비 오|빗속|태풍|폭우|우산/, WHITE = /눈이 내|첫눈|폭설|눈싸움|눈사람|눈길|눈보라|눈 온|눈 덮|빙판|눈을 치|쌓인 눈/, DARK = /밤|새벽|별|자정|정전|야근|달빛|등불/, SEA_AT = /바다|파도|바닷|항구|낚시|낚싯|갑판|해적|뱃|섬으로/;
 function filmOf(p, title, text){
-  if (!['event', 'special', 'bad', 'doom', 'fate', 'love', 'shop', 'item'].includes(stage.kind)) return null;
+  if (!['event', 'special', 'bad', 'doom', 'fate', 'love', 'shop', 'item', 'uni'].includes(stage.kind)) return null;
   const all = `${title} ${text}`, own = stage.own ? `${stage.own} ${all}` : all; stage.own ??= title;
   return {move: MOVE[stage.prop] || 'drop', act: ACTS.find(([, r]) => r.test(all))?.[0] || (stage.mood === 'good' ? 'jump' : stage.mood === 'bad' ? 'slump' : 'look'), wet: stage.prop === 'storm' || WET.test(own), white: stage.prop === 'snow' || WHITE.test(own), dark: DARK.test(own), sea: SEA_AT.test(own) || MOVE[stage.prop] === 'swim' && stage.prop !== 'squid', cop: stage.prop === 'police', fx: stage.fx, other: stage.other, first: !stage.mood};
 }
@@ -1788,7 +1815,7 @@ dial.onpointerup = () => { if (!armed) return; shake++; $('btns').querySelector(
 /* ───────────── 안내판 ───────────── */
 let acting = null, fresh = false, gap = 1e9, lastTap = -1e9;
 const tap = () => { const now = performance.now(); gap = now - lastTap; lastTap = now; };
-const jobName = p => p.job ? `${JOBS[p.job].n} ${p.lv}등급` : ['섬마을 아이', BOARDS[MAIN[G.era]].job][eraOf(p.b)] || '일을 찾는 중', stars = n => '★'.repeat(n);
+const jobName = p => p.uni ? `${MAJORS[p.uni.s].n} 학생` : p.job ? `${JOBS[p.job].n} ${p.lv}등급` : ['섬마을 아이', BOARDS[MAIN[G.era]].job][eraOf(p.b)] || '일을 찾는 중', stars = n => '★'.repeat(n);
 function setPanel(p, {title, text = '', chips = [], dialOn = false, plate = ''}){
   const kind = KINDS[stage.kind], e = eraOf(p.b);
   $('pName').textContent = plate || `${p.name}님 차례`; $('pState').textContent = plate ? '' : [p.talent && e < 2 ? `${STAT[p.talent]} 재능` : jobName(p), p.cpu ? '누르면 빨라져요' : ''].filter(Boolean).join(' · ');
@@ -1939,7 +1966,7 @@ const slowOf = () => [G.min, G.min + Math.max(1, Math.round((G.max - G.min + 1) 
 // 운명 카드: 원하는 상대를 골라 만난다. 내 직업 등급보다 두 등급 높은 사람까지 만날 수 있고, 등급이 높은 만큼 처음 애정도가 낮다
 async function pickMate(p){
   if (p.wed){ drop(p, 'fate'); await fate(p); return 0; }
-  const t = teen(p), my = t ? Math.max(1, Math.min(3, rankOf(Math.max(p.wi, p.st, p.ch)))) : p.lv, top = t ? 3 : Math.min(5, my + 2), start = f => clamp((t ? 45 : 50) + (p.charm || 0) - PENALTY * Math.max(0, f.g - my), 15, 90), old = p.mate && FOLK[p.mate.k];
+  const t = teen(p), my = t ? Math.max(1, Math.min(3, rankOf(Math.max(p.wi, p.st, p.ch)))) : lvOf(p), top = t ? 3 : Math.min(5, my + 2), start = f => clamp((t ? 45 : 50) + (p.charm || 0) - PENALTY * Math.max(0, f.g - my), 15, 90), old = p.mate && FOLK[p.mate.k];
   const all = FOLK.map((f, k) => ({f, k})).filter(({f, k}) => f.sex !== p.sex && !G.players.some(q => q.mate?.k === k)).sort((a, b) => (a.f.g > top) - (b.f.g > top) || b.f.g - a.f.g), open = all.filter(({f}) => f.g <= top), ai = Math.max(0, open.findIndex(({f}) => f.g <= my + 1));
   const k = await sheet(p, '운명 카드가 빛나요. 누구를 만날까요?', `처음 애정도는 상대의 등급이 나보다 높을수록 낮아요.${old ? ` 새로 만나면 ${josa(old.n, '과', '와')}는 헤어져요.` : ''}`, [el('span', {className: 'purse', textContent: t ? '학생은 별 3개까지 만나요' : `직업 ${my}등급이라 별 ${top}개까지 만나요`})],
     [...all.map(({f}) => ({cls: 'job folk', off: f.g > top, l: '', kids: [cutout(f, ageOf(p.b)), line2(f.n, `${stars(f.g)} ${f.job}`, `월급 ${fmt(FOLK_PAY[f.g])}`, f.g > top ? `직업 ${f.g - 2}등급부터 만나요` : `애정도 ${start(f)}%로 시작`)]})), {cls: 'quit', l: '카드를 넣어 둔다'}], ai);
@@ -1951,6 +1978,85 @@ async function shield(p, title, text, always){
   if (await choose(p, [{l: '부적을 쓴다', d: '아무 일도 없던 일이 돼요', main: 1}, {l: '아껴 둔다', d: always ? '룰렛에 맡겨요' : '그냥 겪어요'}], always || randomInt(2) ? 0 : 1)) return false;
   drop(p, 'charm'); stage = {...stage, prop: 'charm', mood: 'good'}; sfx.good(); await say(p, '부적이 대신 막아 주었다', '주머니 속 부적이 반으로 갈라져 있었다.', [chip('아무것도 잃지 않았어요', 'card')]); return true;
 }
+
+/* ───────────── 대학, 축의금, 자식 ───────────── */
+// 성년 시절에 들어서면 바로 일하거나 대학에 간다. 대학생은 월급 대신 아르바이트비를 받고, 졸업하면 대학 졸업 직업도 고를 수 있다
+const TUITION = 400, PART = 120, MAJORS = {
+  wi: {n: '공과대학', i: 'robot', d: '지력. 실험, 발명'},
+  st: {n: '체육대학', i: 'medal', d: '체력. 훈련, 경기'},
+  ch: {n: '예술대학', i: 'palette', d: '센스. 전시, 공연'},
+};
+const uniTurns = () => clamp(Math.round(G.turns[MAIN.indexOf('m2')] / 3), 1, 3), ableTo = (p, k) => p.deg || !JOBS[k].uni, uniLeft = p => p.uni.left ? `졸업까지 ${p.uni.left + 1}턴` : '마지막 학기';
+const KIDPAY = [30, 75];                            // 자식이 월급날마다 주는 돈: 그 직업 첫 월급의 몇 %인지
+const grownUp = k => k.pay > 0 && k.t >= k.w;
+const MORE5 = {
+  // 고르는 만남: 대학에 다닐 때의 이벤트 칸
+  univ: [
+    ['book', '조별 과제', '다섯 명 중 세 명이 답이 없다.', ['혼자 다 해 버린다', '밤을 새웠더니 모르는 게 없어졌다.', 'wi', '발표 날 파일이 열리지 않았다.', 'wi'], ['끝까지 설득한다', '마지막에는 모두 모여 앉았다.', 'ch', '단체 대화방에 나만 남았다.', 'ch']],
+    ['tent', '대학 축제의 주점', '파전이 뒤집히질 않는다.', ['손목 힘으로 뒤집는다', '공중에서 한 바퀴 돌아 박수를 받았다.', 'st', '파전이 천장에 붙었다.', 'st'], ['손님을 부른다', '줄이 정문까지 이어졌다.', 'm', '외상 장부만 두꺼워졌다.', 'm']],
+    ['moon', '시험 기간의 새벽', '도서관 창밖이 벌써 파랗다.', ['끝까지 본다', '마지막에 본 쪽에서 문제가 나왔다.', 'wi', '답안지에 이름을 두 번 썼다.', 'wi'], ['한숨 자고 온다', '맑은 머리로 다 풀었다.', 'st', '일어나니 시험이 끝났다.', 'lu']],
+    ['bus', '학과 엠티', '짐은 라면 두 상자와 기타 하나다.', ['장기 자랑에 나간다', '모두의 머릿속에 이름이 남았다.', 'ch', '별명까지 남았다.', 'ch'], ['장작을 팬다', '팔뚝이 하루 만에 굵어졌다.', 'st', '장작보다 손가락이 먼저 부었다.', 'st']],
+    ['bento', '학생 식당의 신메뉴', '이름이 "총장님의 비밀"이다.', ['용감하게 먹는다', '기운이 솟는 비밀이었다.', 'st', '비밀은 비밀로 두는 게 나았다.', 'st'], ['후기를 써 붙인다', '학교 신문에 고정 칸이 생겼다.', 'ch', '조리장님이 나를 찾는다.', 'lu']],
+    ['cat', '강의실에 들어온 고양이', '교수님보다 먼저 교탁에 앉았다.', ['살며시 안아 내보낸다', '교수님이 이름을 기억해 주셨다.', 'lu', '고양이가 출석부를 물고 갔다.', 'lu'], ['계속 수업을 듣는다', '고양이도 나도 끝까지 들었다.', 'wi', '고양이만 보다가 끝났다.', 'wi']],
+    ['box', '자취방 이사', '짐은 적은데 책이 무겁다.', ['한 번에 나른다', '계단 네 층을 단숨에 올랐다.', 'st', '세 층째에 상자 밑이 터졌다.', 'st'], ['책을 헌책방에 판다', '한 권이 귀한 초판이었다.', 'm', '차비가 더 들었다.', 'm']],
+    ['flask', '졸업한 선배의 연구실', '버튼 하나에 "누르지 마시오"라고 적혀 있다.', ['무엇인지 묻는다', '선배가 사흘 동안 신나게 설명했다.', 'wi', '선배도 몰라서 물어보려던 참이었다.', 'wi'], ['눌러 본다', '십 년 묵은 기계가 살아났다.', 'lu', '건물의 불이 모두 꺼졌다.', 'lu']],
+    ['ticket', '빈자리 하나 남은 인기 강의', '신청 시작까지 삼 초 남았다.', ['번개처럼 누른다', '전교에서 가장 재미있는 강의를 듣게 됐다.', 'wi', '같은 이름의 다른 강의였다.', 'lu'], ['교수님을 찾아간다', '맨 앞에 의자를 하나 더 놓아 주셨다.', 'ch', '연구실 문에 "외출 중"이 걸려 있다.', 'ch']],
+    ['mic', '교내 방송 디제이 모집', '첫 곡과 첫 마디가 시험이다.', ['농담으로 연다', '심사 위원이 의자에서 떨어졌다.', 'ch', '스튜디오가 조용했다. 아주 조용했다.', 'ch'], ['아끼는 노래를 튼다', '잔디밭의 모두가 고개를 까딱였다.', 'ch', '노래가 거꾸로 나왔다.', 'lu']],
+    ['kite', '강의 없는 오후의 잔디밭', '바람이 딱 좋다.', ['연을 날린다', '뛰다 보니 몸이 가벼워졌다.', 'st', '연이 총장실 창문에 걸렸다.', 'lu'], ['누워서 책을 읽는다', '한 권을 다 읽고 해가 졌다.', 'wi', '책을 덮고 잤더니 얼굴에 글자가 찍혔다.', 'ch']],
+    ['bill', '과외 전단지', '전화번호를 여덟 장 붙였다.', ['초등학생을 가르친다', '성적이 올라 보너스까지 받았다.', 'm', '아이가 나를 가르치고 있다.', 'wi'], ['어르신께 휴대폰을 알려 드린다', '손자 전화를 받고 용돈을 쥐여 주셨다.', 'm', '하루에 서른 통씩 물어보신다.', 'st']],
+  ],
+  // 특수 이벤트 칸: [그림, 제목, 상황, 결과, 오르는 것]
+  univS: [['cap', '전액 장학금', '게시판 앞에 사람들이 몰려 있다.', '맨 위에 내 이름이 있었다.', 'm'], ['news', '학교 신문의 첫 면', '사진 기자가 강의실까지 찾아왔다.', '한동안 매점 빵이 공짜였다.', 'ch'], ['trophy', '대학 대항전', '두 학교가 해마다 배 한 척을 걸고 겨룬다.', '올해의 배는 우리 학교로 왔다.', 'st'],
+    ['robot', '학부생의 발명', '졸업 작품이 저절로 계단을 올랐다.', '회사 세 곳에서 연락이 왔다.', 'wi'], ['globe', '교환 학생', '가방 하나로 바다를 건넜다.', '세 나라 말로 잠꼬대를 하게 됐다.', 'wi'], ['guitar', '대학 가요제', '기숙사 옥상에서 만든 노래를 불렀다.', '온 섬의 라디오에서 그 노래가 나온다.', 'ch']],
+  // 턴마다 듣는 강의
+  lecwi: [['flask', '일반 화학 실험', '비커에서 무지개색 거품이 올라왔다.'], ['robot', '로봇 공학', '내 로봇이 처음으로 손을 흔들었다.'], ['book', '미적분학', '칠판 네 개가 숫자로 가득 찼다.'], ['bridge', '구조 역학', '나무젓가락 다리가 사람 하나를 버텼다.'], ['riddle', '논리학', '교수님의 거짓말을 끝까지 찾아냈다.']],
+  lecst: [['ball', '구기 종목 실습', '공 다섯 개로 하루를 보냈다.'], ['wave', '수영 실기', '바다를 세 번 왕복하고 학점을 땄다.'], ['shoe', '달리기 이론', '이론은 십 분, 달리기는 두 시간이었다.'], ['medal', '코치 실습', '유치원 축구단이 첫 승을 거뒀다.'], ['bento', '운동 영양학', '도시락 싸기도 시험에 나온다.']],
+  lecch: [['palette', '색채학', '파란색만 서른 가지를 구별하게 됐다.'], ['mask', '연기 실습', '나무 역할로 관객을 울렸다.'], ['guitar', '작곡 수업', '고양이 울음을 넣은 곡이 만점을 받았다.'], ['camera', '사진학', '같은 의자를 백 번 찍었다.'], ['crayon', '현대 미술', '실수로 엎지른 물감이 가장 좋은 평을 받았다.']],
+  part: ['편의점 불빛 아래에서 봉투를 열었다.', '접시 이천 장을 닦은 보람이 있다.', '사장님이 귤 한 봉지도 얹어 주셨다.', '인형 옷을 벗으니 바람이 시원하다.'],
+  feast: ['하객이 줄을 서서 봉투를 내민다.', '접수대의 친구가 봉투를 세다 웃는다.', '국수 삼백 그릇이 순식간에 동났다.', '신랑 신부가 하객보다 많이 울었다.'],
+  kidjob: ['첫 월급날, 봉투 하나를 식탁에 올려 두었다.', '출근하는 뒷모습이 어느새 나보다 크다.', '"이제 용돈은 제가 드릴게요."', '첫 명함을 가장 먼저 우리에게 주었다.', '대문 앞에서 온 가족이 사진을 찍었다.'],
+};
+for (const [k, list] of Object.entries(MORE5)) (DECK[k] ??= []).push(...list);
+
+const jobRow = ks => el('span', {className: 'arrive jobrow'}, ...ks.slice(0, 7).map(k => face(JOBS[k].i, 118)), ...(ks.length > 7 ? [el('span', {textContent: `+${ks.length - 7}`})] : []));
+async function growPath(p){                         // 대학에 갈지, 일을 시작할지 고른다
+  const by = ks => ks.sort((a, b) => JOBS[b].pay - JOBS[a].pay), now = by(Object.keys(JOBS).filter(k => !JOBS[k].uni && !lacks(p, k, 1).length)), later = by(Object.keys(JOBS).filter(k => JOBS[k].uni)), n = uniTurns(), best = Math.max(p.wi, p.st, p.ch); stage = {prop: 'sign', kind: ''};
+  setPanel(p, {title: '대학에 갈까요, 일을 할까요?', text: '', chips: STATS.map(s => { const b = chip(`${STAT[s]} ${gradeOf(p[s])}${p.talent === s ? ' ★' : ''}`); b.style.cssText = `background:${STATCOL[s]};color:#fff`; return b; })});
+  const go = await choose(p, [
+    {l: '일을 시작한다', dot: '#1f8a5b', kids: [el('small', {textContent: `첫 월급을 바로 받고 승진도 먼저 해요. 지금 고를 수 있는 직업 ${now.length}가지`}), jobRow(now)]},
+    {l: '대학에 간다', dot: '#4a5bd0', kids: [el('small', {textContent: `등록금 ${fmt(TUITION)}, ${n}턴 뒤 졸업. 전공 능력치가 오르고, 월급이 많은 직업 ${later.length}가지가 열려요`}), jobRow(later)]}], +(randomInt(10) < (best >= 32 ? 5 : 4)));
+  return go ? enrol(p, n) : firstJob(p, 1);
+}
+async function firstJob(p, now){                    // 바로 일하면 첫 월급을 그 자리에서 받는다
+  await pickJob(p); stage = {prop: JOBS[p.job].i, kind: '', mood: 'good'}; heat = 5; p.log.push(`${josa(JOBS[p.job].n, '으로', '로')} 첫 출근`); const n = now ? wageOf(p) : 0; if (n){ earn(p, n, 'pay'); tags(); sfx.coin(); floatAt(p, `첫 월급 ${signed(n)}`, 1); }
+  return say(p, `오늘부터 ${JOBS[p.job].n}!`, '네모난 칸에는 꼭 멈춰요. 월급 칸에서 월급을 받고, 상점 칸에서 건물과 아이템을 사요.', [...(n ? [delta(signed(n)), chip(`첫 월급 ${fmt(n)}`)] : [chip(`월급 ${fmt(wageOf(p))}`)]), el('span', {className: 'chip plain'}, '2등급까지 ', ...needText(p.job, 2, p).flatMap((x, i) => i ? [' ', x] : [x]))]);
+}
+async function enrol(p, n){
+  stage = {prop: 'book', kind: ''}; setPanel(p, {title: '무엇을 전공할까요?', text: '강의를 들을 때마다 전공 능력치가 올라요.', chips: STATS.map(s => { const b = chip(`${STAT[s]} ${gradeOf(p[s])}${p.talent === s ? ' ★' : ''}`); b.style.cssText = `background:${STATCOL[s]};color:#fff`; return b; })});
+  const s = STATS[await choose(p, STATS.map(s => ({l: MAJORS[s].n, d: MAJORS[s].d, dot: STATCOL[s]})), randomInt(10) < 7 ? STATS.indexOf(p.talent) : randomInt(3))]; p.uni = {s, left: n}; earn(p, -TUITION, 'uni'); tags(); stage = {prop: MAJORS[s].i, kind: '', mood: 'good'}; sfx.good(); p.log.push(`${MAJORS[s].n} 입학`);
+  return say(p, `${MAJORS[s].n} 새내기`, `월급 칸에서는 아르바이트비를 받아요. ${n}턴이 지나면 졸업하고 직업을 골라요.${p.m < 0 ? ' 모자란 등록금은 빚으로 남았어요.' : ''}`, [delta(signed(-TUITION), true), chip('등록금', 'bad')]);
+}
+// 대학생의 차례는 강의로 시작한다. 정한 턴을 다 들으면 졸업한다
+async function campus(p){
+  if (!p.uni) return; if (!p.uni.left) return commence(p); const {s} = p.uni, [i, t, x] = draw('lec' + s); p.uni.left--; stage = {prop: i, kind: 'uni', mood: 'good'}; sfx.good(); return say(p, t, x, [...change(p, s, 1), chip(uniLeft(p), 'plain')]);
+}
+async function commence(p){
+  const {s} = p.uni; p.uni = null; p.deg = 1; stage = {prop: 'cap', kind: '', mood: 'good'}; p.log.push(`${MAJORS[s].n} 졸업`); await celebrate(p, '대학을 졸업했어요!', `${p.name}님, ${MAJORS[s].n}`); return firstJob(p);
+}
+/* 축의금: 숫자 룰렛에서 나온 수만큼 모두에게서 받는다 */
+const feastUnit = () => Math.max(10, ten(165 / avgOf()));
+async function feast(p){
+  const u = feastUnit(), all = G.players.filter(q => q !== p); wheel = {}; lit = null; setPanel(p, {title: '축의금 룰렛', text: `${draw('feast')} 나온 수마다 ${all.length > 1 ? '모두에게서' : `${all[0].name}님에게서`} ${fmt(u)}씩 받아요.`, dialOn: true}); armed = !p.cpu;
+  await choose(p, [{l: '룰렛 돌리기', main: 1, own: 1}]); armed = false; const v = await rollNumber(p), n = v * u; for (const q of all) earn(q, -n, 'gift'); earn(p, n * all.length, 'feast'); tags(); floatAt(p, signed(n * all.length), 1); return [delta(signed(n * all.length)), chip(`축의금: ${all.length > 1 ? `${all.length}명에게서` : `${all[0].name}님에게서`} ${fmt(n)}${all.length > 1 ? '씩' : ''}`)];
+}
+/* 자식: 태어나고 2~4턴 뒤 어른이 된다. 그때 직업과 월급날마다 주는 돈이 랜덤하게 정해진다 */
+async function growUp(p){
+  for (const [i, k] of p.kids.entries()){
+    if (grownUp(k) || ++k.t < k.w) continue; const all = Object.keys(JOBS), j = all[randomInt(all.length)], n = JOBS[j].n; k.j = j; k.pay = ten(JOBS[j].pay * between(...KIDPAY) / 100); stage = {prop: JOBS[j].i, kind: '', mood: 'good'}; sfx.good(); heat = Math.max(heat, 4); p.log.push(`${NTH[i]} ${n} 취직`);
+    await say(p, `${NTH[i]}가 ${josa(n, '이', '가')} 되었다`, draw('kidjob'), [delta(`월급날마다 +${fmt(k.pay)}`)]);
+  }
+}
+const kidLine = p => p.kids.map((k, i) => `${NTH[i]} ${grownUp(k) ? `${k.j ? `(${JOBS[k.j].n}) ` : ''}월급날 +${fmt(k.pay)}` : '자라는 중'}`).join(', ');
 
 /* ───────────── 자산, 능력치, 운세 ───────────── */
 const chip = (t, k = '') => el('span', {className: 'chip' + (k ? ` ${k}` : ''), textContent: t}), delta = (t, bad) => el('span', {className: 'delta' + (bad ? ' bad' : ''), textContent: t});
@@ -1985,23 +2091,23 @@ const range = ([a, b]) => a === b ? `${a}` : `${a}~${b}`, cardChip = c => chip(`
 
 /* ───────────── 직업과 월급 ───────────── */
 const needOf = (k, lv) => Object.fromEntries(Object.entries(JOBS[k].need).map(([s, v]) => [s, Math.min(TOPSTAT, v + STEP * (lv - 1))])), lacks = (p, k, lv) => Object.entries(needOf(k, lv)).filter(([s, v]) => p[s] < v);
-const wage = (k, lv) => ten(JOBS[k].pay * WAGE[lv]), wageOf = p => p.job ? wage(p.job, p.lv) : 0, mateWage = p => p.wed ? FOLK_PAY[FOLK[p.mate.k].g] : 0, kidWage = p => p.kids.filter(k => k.t >= GROWN).reduce((s, k) => s + k.pay, 0);
-const payAll = p => wageOf(p) + mateWage(p) + kidWage(p) + rentOf(p);
+const wage = (k, lv) => ten(JOBS[k].pay * WAGE[lv]), wageOf = p => p.job ? wage(p.job, p.lv) : 0, mateWage = p => p.wed ? FOLK_PAY[FOLK[p.mate.k].g] : 0, kidWage = p => p.kids.filter(grownUp).reduce((s, k) => s + k.pay, 0);
+const payAll = p => (p.uni ? PART : wageOf(p)) + mateWage(p) + kidWage(p) + rentOf(p);
 function payday(p){
-  const two = has(p, 'stamp') ? 2 : 1, a = wageOf(p) * two, b = mateWage(p), c = kidWage(p), h = rentOf(p); if (two > 1) drop(p, 'stamp'); earn(p, a, 'pay'); if (b) earn(p, b, 'mate'); if (c) earn(p, c, 'kid'); if (h) earn(p, h, 'rent'); if (p.mate) p.mate.love = Math.min(100, p.mate.love + 10);
-  floatAt(p, `월급 ${signed(a + b + c + h)}`, 1); sfx.coin(); tags(); return [delta(signed(a + b + c + h)), chip(`${JOBS[p.job].n} ${fmt(a)}`), ...(two > 1 ? [chip('도장 덕분에 내 월급 두 배!', 'card')] : []), ...(b ? [chip(`${FOLK[p.mate.k].n} ${fmt(b)}`, 'seed')] : []), ...(c ? [chip(`자식 ${fmt(c)}`, 'card')] : []), ...(h ? [chip(`건물 ${p.homes.length}채 ${fmt(h)}`, 'plain')] : [])];
+  const two = p.job && has(p, 'stamp') ? 2 : 1, a = p.job ? wageOf(p) * two : PART, b = mateWage(p), c = kidWage(p), h = rentOf(p); if (two > 1) drop(p, 'stamp'); earn(p, a, 'pay'); if (b) earn(p, b, 'mate'); if (c) earn(p, c, 'kid'); if (h) earn(p, h, 'rent'); if (p.mate) p.mate.love = Math.min(100, p.mate.love + 10);
+  floatAt(p, `${p.job || b + c + h ? '월급' : '아르바이트비'} ${signed(a + b + c + h)}`, 1); sfx.coin(); tags(); return [delta(signed(a + b + c + h)), chip(`${p.job ? JOBS[p.job].n : '아르바이트'} ${fmt(a)}`), ...(two > 1 ? [chip('도장 덕분에 내 월급 두 배!', 'card')] : []), ...(b ? [chip(`${FOLK[p.mate.k].n} ${fmt(b)}`, 'seed')] : []), ...(c ? [chip(`자식 ${p.kids.filter(grownUp).length}명 ${fmt(c)}`, 'card')] : []), ...(h ? [chip(`건물 ${p.homes.length}채 ${fmt(h)}`, 'plain')] : [])];
 }
 const needText = (k, lv, p) => Object.entries(needOf(k, lv)).filter(([, v]) => v).map(([s, v]) => el('b', {className: p[s] >= v ? 'met' : 'lack', textContent: `${STAT[s]} ${gradeOf(v)}`}));
-async function pickJob(p, now, word){
-  const all = Object.entries(JOBS).filter(([k]) => k !== now).sort(([a, x], [b, y]) => (lacks(p, a, 1).length > 0) - (lacks(p, b, 1).length > 0) || y.pay - x.pay), open = all.filter(([k]) => !lacks(p, k, 1).length);
+async function pickJob(p, now, word){                // 고를 수 있는 직업을 앞에, 능력치가 모자란 직업을 뒤에 놓는다
+  const all = Object.entries(JOBS).filter(([k]) => k !== now && ableTo(p, k)).sort(([a, x], [b, y]) => (lacks(p, a, 1).length > 0) - (lacks(p, b, 1).length > 0) || y.pay - x.pay), open = all.filter(([k]) => !lacks(p, k, 1).length), from = now ? 1 : 0;
   const worth = k => { let r = 1; while (r < (now ? 2 : 3) && !lacks(p, k, r + 1).length) r++; return wage(k, r); }, mineNow = now ? wageOf(p) * 1.1 : 0, best = open.reduce((a, [k], i) => worth(k) > a[0] ? [worth(k), i + (now ? 1 : 0)] : a, [mineNow, 0])[1];
   const btns = [...(now ? [{cls: 'job', l: '', kids: [face(JOBS[now].i, 92), el('span', {}, el('b', {textContent: '지금 일을 계속한다'}), el('small', {textContent: `${JOBS[now].n} ${p.lv}등급, 월급 ${fmt(wageOf(p))}`}))]}] : []),
-    ...all.map(([k, j]) => { const no = lacks(p, k, 1).length > 0, need = needText(k, 1, p); return {cls: 'job', off: no, l: '', kids: [face(j.i, 92), el('span', {}, el('b', {textContent: j.n}), el('small', {textContent: `월급 ${wage(k, 1).toLocaleString('ko-KR')}~${wage(k, TOP).toLocaleString('ko-KR')}만`}), el('small', {className: 'need'}, ...(need.length ? ['필요 ', ...need.flatMap((n, i) => i ? [' ', n] : [n])] : ['누구나 할 수 있어요'])))]}; })];
-  const k = await sheet(p, now ? `${p.name}님, 직업을 바꿀까요?` : `${p.name}님, 어떤 일을 할까요?`, now ? `${word} 바꾸면 1등급부터 다시 시작해요.` : '승진할 때마다 필요한 능력치도 한 등급씩 높아져요. 모자라면 승진하지 못해요.', STATS.map(s => { const b = el('span', {textContent: `${STAT[s]} ${gradeOf(p[s])}`}); b.style.background = STATCOL[s]; return b; }), btns, best);
+    ...all.map(([k, j]) => { const no = lacks(p, k, 1).length > 0, need = needText(k, 1, p); return {cls: 'job', off: no, l: '', kids: [face(j.i, 92), el('span', {}, el('b', {}, j.n, ...(j.uni ? [el('i', {className: 'deg', textContent: '대졸'})] : [])), el('small', {textContent: `월급 ${wage(k, 1).toLocaleString('ko-KR')}~${wage(k, TOP).toLocaleString('ko-KR')}만`}), el('small', {className: 'need'}, ...(need.length ? ['필요 ', ...need.flatMap((n, i) => i ? [' ', n] : [n])] : ['누구나 할 수 있어요'])))]}; })];
+  const k = await sheet(p, now ? `${p.name}님, 직업을 바꿀까요?` : `${p.name}님, 어떤 일을 할까요?`, now ? `${word} 바꾸면 1등급부터 다시 시작해요.` : '승진할 때마다 필요한 능력치도 한 등급씩 높아져요. 모자라면 승진하지 못해요.', STATS.map(s => { const b = el('span', {textContent: `${STAT[s]} ${gradeOf(p[s])}`}); b.style.background = STATCOL[s]; return b; }), btns, best, {heads: open.length < all.length ? [[from, `고를 수 있는 직업 ${open.length}가지`], [from + open.length, '능력치가 모자란 직업']] : []});
   const got = now ? k && all[k - 1][0] : all[k][0]; if (!got) return false; p.job = got; p.lv = 1; tags(); return true;
 }
 // 월급 칸: 꼭 멈춰서 온 가족의 월급을 받고, 승진 심사를 본다
-async function payStop(p){ const got = payday(p); stage = {prop: 'bills', kind: 'pay', mood: 'good'}; await say(p, '월급날', '통장에 찍힌 숫자를 두 번 확인했다.', got); await birth(p); return work(p); }
+async function payStop(p){ const got = payday(p); stage = {prop: 'bills', kind: 'pay', mood: 'good'}; if (!p.job){ await say(p, payAll(p) > PART ? '월급날' : '아르바이트비를 받았다', draw('part'), got); return birth(p); } await say(p, '월급날', '통장에 찍힌 숫자를 두 번 확인했다.', got); await birth(p); return work(p); }
 async function work(p){
   const j = JOBS[p.job]; stage = {prop: j.i, kind: 'pay'};
   if (p.lv >= TOP){ const n = wageOf(p); earn(p, n, 'pay'); tags(); floatAt(p, signed(n), 1); sfx.good(); return say(p, '성과급이 나왔다', draw('peak'), [delta(signed(n))]); }
@@ -2016,10 +2122,10 @@ const loveBar = p => { const b = el('span', {className: 'lovebar'}, el('i'), el(
 const folkChip = f => chip(`${stars(f.g)} ${f.job}, 월급 ${fmt(FOLK_PAY[f.g])}`, 'seed');
 function giftFrom(p, n){ const all = G.players.filter(q => q !== p); for (const q of all) earn(q, -n, 'gift'); earn(p, n * all.length, 'gift'); tags(); return chip(`모두의 축하금 ${signed(n * all.length)}`); }
 // 고등학교에서는 고백에 성공해도 결혼하지 않고 연인이 된다. 결혼은 성년 시절부터 한다
-const teen = p => p.b === 'm6', bond = p => p.wed ? '배우자' : teen(p) && !p.mate.dear ? '친한 친구' : '연인';
+const lvOf = p => p.uni ? 2 : p.lv, teen = p => p.b === 'm6', bond = p => p.wed ? '배우자' : teen(p) && !p.mate.dear ? '친한 친구' : '연인';
 const mateChip = (p, f) => teen(p) ? chip(`장래 희망 ${f.job} ${stars(f.g)}`, 'seed') : folkChip(f);
 function someone(p){                                // 직업 등급에 비례하는 등급의 이성. 학생 때는 가장 높은 능력치를 본다
-  const g = clamp((teen(p) ? Math.min(3, rankOf(Math.max(p.wi, p.st, p.ch))) : p.lv) + [-1, 0, 0, 0, 1][randomInt(5)], 1, teen(p) ? 3 : 5), free = FOLK.map((f, k) => ({f, k})).filter(({f, k}) => f.sex !== p.sex && k !== p.last && !G.players.some(q => q.mate?.k === k)), near = Math.min(...free.map(({f}) => Math.abs(f.g - g))), pool = free.filter(({f}) => Math.abs(f.g - g) === near); return pool[randomInt(pool.length)].k;
+  const g = clamp((teen(p) ? Math.min(3, rankOf(Math.max(p.wi, p.st, p.ch))) : lvOf(p)) + [-1, 0, 0, 0, 1][randomInt(5)], 1, teen(p) ? 3 : 5), free = FOLK.map((f, k) => ({f, k})).filter(({f, k}) => f.sex !== p.sex && k !== p.last && !G.players.some(q => q.mate?.k === k)), near = Math.min(...free.map(({f}) => Math.abs(f.g - g))), pool = free.filter(({f}) => Math.abs(f.g - g) === near); return pool[randomInt(pool.length)].k;
 }
 // 운명 칸: 운명의 상대를 랜덤하게 만난다
 async function fate(p){
@@ -2057,8 +2163,8 @@ async function confess(p){
   const {k, love: pct} = p.mate, f = FOLK[k]; stage = {prop: teen(p) ? 'letter' : 'ring', kind: 'love', mate: k};
   if (await chance(p, `${f.n}에게 고백하는 날`, '애정도가 높을수록 성공 칸이 넓어요.', pct / 100, {label: '고백하기'})){
     if (teen(p)){ p.mate.dear = 1; p.mate.love = Math.min(100, pct + 20); p.log.push(`${josa(f.n, '과', '와')} 첫사랑`); await celebrate(p, '첫사랑이 시작됐어요!', `${p.name} ♥ ${f.n}`, k); stage = {prop: 'heart', kind: 'love', mate: k, mood: 'good'}; return say(p, `${josa(f.n, '과', '와')} 연인이 되었다`, draw('yesm6'), [...(p.mate.love > pct ? [chip(`애정도 +${p.mate.love - pct}`, 'seed')] : []), chip('어른이 되면 결혼할 수 있어요', 'card'), loveBar(p)]); }
-    p.wed = 1; p.mate.love = clamp(p.mate.love, 55, 90); p.log.push(`${josa(f.n, '과', '와')} 결혼`); await celebrate(p, '결혼했어요!', `${p.name} ♥ ${f.n}`, k); stage = {prop: 'ring', kind: 'love', mate: k, mood: 'good'};
-    return say(p, `${josa(f.n, '과', '와')} 부부가 되었다`, draw('yes'), [chip(`월급날마다 +${fmt(FOLK_PAY[f.g])}`, 'seed'), giftFrom(p, 100), loveBar(p)]);
+    p.wed = 1; p.mate.love = clamp(p.mate.love, 55, 90); p.log.push(`${josa(f.n, '과', '와')} 결혼`); await celebrate(p, '결혼했어요!', `${p.name} ♥ ${f.n}`, k); stage = {prop: 'ring', kind: 'love', mate: k, mood: 'good'}; const got = await feast(p);
+    return say(p, `${josa(f.n, '과', '와')} 부부가 되었다`, draw('yes'), [...got, chip(`월급날마다 +${fmt(FOLK_PAY[f.g])}`, 'seed'), loveBar(p)]);
   }
   p.mate.love = Math.max(10, p.mate.love - 10); return say(p, '고백은 다음 기회에', draw(teen(p) ? 'nom6' : 'no'), [chip('애정도 -10', 'bad'), loveBar(p)]);
 }
@@ -2069,12 +2175,9 @@ async function graduate(p){                         // 고등학교를 떠나는
 }
 const NTH = ['첫째', '둘째', '셋째', '넷째', '다섯째'];
 async function birth(p){
-  if (!p.wed || p.mate.love < 100 || p.kids.length >= NTH.length) return; const n = NTH[p.kids.length], pay = ten(between(140, 260) + 30 * p.lv + FOLK_PAY[FOLK[p.mate.k].g] * .25); p.kids.push({t: 0, pay}); p.mate.love = 50; p.log.push(`${n} 탄생`);
+  if (!p.wed || p.mate.love < 100 || p.kids.length >= NTH.length) return; const n = NTH[p.kids.length]; p.kids.push({t: 0, w: between(2, 4), pay: 0}); p.mate.love = 50; p.log.push(`${n} 탄생`);
   stage = {prop: 'stroller', kind: 'love', mate: p.mate.k, mood: 'good'}; await celebrate(p, `${n}가 태어났어요!`, `${p.name}, ${FOLK[p.mate.k].n} 부부`, p.mate.k);
-  await say(p, `${n}가 태어났다`, draw('birth'), [giftFrom(p, 60), chip(`${GROWN}차례 뒤 어른이 되어 월급을 보태요`, 'card')]);
-}
-async function growUp(p){                           // 자식이 어른이 되면 월급에 보탠다
-  for (const [i, k] of p.kids.entries()) if (++k.t === GROWN){ stage = {prop: 'bag', kind: '', mood: 'good'}; sfx.good(); p.log.push(`${NTH[i]} 취직`); await say(p, `${NTH[i]}가 어른이 되었다`, '첫 출근 날, 대문 앞에서 사진을 찍었다.', [chip(`월급날마다 +${fmt(k.pay)}`, 'card')]); }
+  await say(p, `${n}가 태어났다`, draw('birth'), [giftFrom(p, 60), chip('몇 턴 뒤 다 자라면 월급날마다 돈을 줘요', 'card')]);
 }
 
 /* ───────────── 동아리 ───────────── */
@@ -2131,6 +2234,7 @@ async function land(p){
   if (t === 'event'){                               // 어릴 때는 능력치가, 어른이 되면 자산이 자주 오른다
     if (p.later?.some(l => l.t <= G.round)) return returns(p);
     if (p.homes.length && randomInt(10) < 2) return homeDay(p, true);
+    if (p.uni && randomInt(10) < 6) return meetSomeone(p, draw('univ'), MAJORS[p.uni.s].n);
     const C = clubOf(p); if (C && randomInt(10) < 5) return clubDay(p, C);
     const v = randomInt(100); if (v < 45) return meetSomeone(p); if (v < 57) return meetPlayer(p); if (v < 67 && r < 4 && !p.later?.length) return begins(p);
     const n = randomInt(10); if (n < (B.grow ? 8 : r < 2 ? 6 : 3)) return train(STATS[randomInt(3)]);
@@ -2138,11 +2242,12 @@ async function land(p){
   }
   if (t === 'special'){
     if (p.b === 's4') return gamble(p);
-    const better = p.job && Object.keys(JOBS).some(k => k !== p.job && !lacks(p, k, 1).length && wage(k, 2) > wageOf(p));
+    const better = p.job && Object.keys(JOBS).some(k => k !== p.job && ableTo(p, k) && !lacks(p, k, 1).length && wage(k, 2) > wageOf(p));
     if (better && randomInt(2)){ look(JOBS[p.job].i); const go = await pickJob(p, p.job, draw('offer')); look(JOBS[p.job].i, go ? 'good' : ''); if (go){ p.log.push(`${josa(JOBS[p.job].n, '으로', '로')} 이직`); return say(p, `오늘부터 ${JOBS[p.job].n}!`, '새 명함에서 잉크 냄새가 난다.', [chip(`월급 ${fmt(wageOf(p))}`)]); } return; }
     if (p.cards.length < HAND && randomInt(10) < 3){ const [i, a, x] = draw('cards'); return good(i, a, x, 'card', 1); }
     if (p.items.length < BAGMAX && randomInt(10) < 2) return findItem(p);
     const C = clubOf(p); if (C && randomInt(10) < 7){ const [i, a, x, win, f] = draw('clubS' + p.club.k); return good(i, a, `${x} ${win}`, f, 1.8); }
+    if (p.uni && randomInt(10) < 6){ const [i, a, x, win, f] = draw('univS'); return good(i, a, `${x} ${win}`, f, f === 'm' ? 2 : 2.4); }
     if (B.grow && r > 1 && p.lu < 5 && randomInt(10) < 3){ const [i, a, x] = draw('good'); return good(i, a, x, 'lu', 1); }
     if (B.grow){ const s = STATS[randomInt(3)], [i, a, x] = draw(s + Math.min(r, 2)); return good(i, a, x, s, 2.6); }
     const [i, a, x, win, f] = draw(B.deck ? `event${B.deck}` : `event${r}`); return good(i, a, `${x} ${win}`, f, f === 'm' ? 2.2 : 2.6);
@@ -2171,8 +2276,9 @@ async function gamble(p){
 /* ───────────── 시절이 바뀔 때 ───────────── */
 async function enter(p){
   const r = eraOf(p.b), n = BOARDS[p.b].n; stage = {prop: {m0: 'blocks', m1: 'bag', m5: 'book', m6: 'cap', m2: 'bag', m3: 'house', m4: 'light'}[p.b], kind: '', mood: 'good'}; banner(n); sfx.end(); p.log.push(`${n} 시작`);
-  if (r === 1){ giveCard(p); tags(); await say(p, {m1: '초등학생이 되었다', m5: '중학생이 되었다', m6: '고등학생이 되었다'}[p.b], {m1: '커다란 가방을 메고 첫 교문을 지났다.', m5: '새 교복은 아직 소매가 길다.', m6: '이제 운명 칸과 사랑 칸이 나와요. 다음 시절에는 직업을 골라요.'}[p.b], [cardChip(p.cards.at(-1))]); if (p.b !== 'm1') await joinClub(p); return; }
-  if (r === 2){ await sleep(500); await pickJob(p); stage = {prop: JOBS[p.job].i, kind: '', mood: 'good'}; heat = 5; p.log.push(`${josa(JOBS[p.job].n, '으로', '로')} 첫 출근`); return say(p, `오늘부터 ${JOBS[p.job].n}!`, '네모난 칸에는 꼭 멈춰요. 월급 칸에서 월급을 받고, 상점 칸에서 건물과 아이템을 사요.', [chip(`월급 ${fmt(wageOf(p))}`), el('span', {className: 'chip plain'}, '2등급까지 ', ...needText(p.job, 2, p).flatMap((x, i) => i ? [' ', x] : [x]))]); }
+  if (r === 1){ giveCard(p); tags(); await say(p, {m1: '초등학생이 되었다', m5: '중학생이 되었다', m6: '고등학생이 되었다'}[p.b], {m1: '커다란 가방을 메고 첫 교문을 지났다.', m5: '새 교복은 아직 소매가 길다.', m6: '이제 운명 칸과 사랑 칸이 나와요. 다음 시절에는 대학에 갈지 일을 할지 골라요.'}[p.b], [cardChip(p.cards.at(-1))]); if (p.b !== 'm1') await joinClub(p); return; }
+  if (r === 2){ await sleep(500); return growPath(p); }
+  if (p.uni) await commence(p);                     // 성년 시절이 짧아 졸업을 못 했으면 지금 졸업한다
   const got = giveCard(p) ? [cardChip(p.cards.at(-1))] : []; tags();
   if (r === 3){ await say(p, '중년 시절이 시작됐다', '버는 돈도 나가는 돈도 커져요. 마침 월급날이에요.', got); return payStop(p); }
   await say(p, '황혼기가 시작됐다', '배를 타면 한방역전섬에 갈 수 있어요. 먼저 골인하면 모두가 도착할 때까지 룰렛으로 돈을 더 벌어요.', got); return payStop(p);
@@ -2203,13 +2309,13 @@ const TILEV = {event: 2.4, special: 3.4, bad: -2.5, doom: -4, fate: 2.2, love: 2
 const tileV = (p, a) => { const t = nodeAt(a).type; return t === 'fate' && !p.mate ? 3.4 : t === 'love' && p.mate ? 3.2 : t === 'shop' ? (p.items.length < BAGMAX || p.homes.length < HOMEMAX) && p.m > UNIT[eraOf(p.b)] * 2 ? 2.8 : .4 : TILEV[t]; };
 const cardV = (p, a, b) => { let s = 0; for (let v = a; v <= b; v++){ const w = reach(p, v).map(x => tileV(p, x)); s += Math.max(...w); } return s / (b - a + 1); };
 const tileIcons = (list, max = 5) => { const m = new Map(); for (const t of list) m.set(t, (m.get(t) || 0) + 1); return el('span', {className: 'icons'}, ...[...m].slice(0, max).map(([t]) => { const v = icon(t, 10, '#fff', KINDS[t][0]); v.title = KINDS[t][1]; return v; })); };
-const lifeChips = p => [...(clubOf(p) ? [chip(clubOf(p).n, 'plain')] : []), chip(`운세 ${LUCK[p.lu]}`, 'card'), ...(p.job ? [chip(`월급날 +${fmt(payAll(p), '')}`)] : []), ...(p.mate ? [chip(`${FOLK[p.mate.k].n} ♥${p.mate.love}%${p.kids.length ? `, 자식 ${p.kids.length}` : ''}`, 'seed')] : [])];
-const mine = p => ({prop: clubOf(p) ? clubOf(p).i : p.job ? JOBS[p.job].i : p.talent ? GIFT[p.talent][0] : 'blocks', kind: '', ...(p.wed ? {mate: p.mate.k} : {})});
+const lifeChips = p => [...(clubOf(p) ? [chip(clubOf(p).n, 'plain')] : []), chip(`운세 ${LUCK[p.lu]}`, 'card'), ...(p.uni ? [chip(`대학생, ${uniLeft(p)}`, 'plain')] : []), ...(p.job || p.uni ? [chip(`월급날 +${fmt(payAll(p), '')}`)] : []), ...(p.mate ? [chip(`${FOLK[p.mate.k].n} ♥${p.mate.love}%${p.kids.length ? `, 자식 ${p.kids.length}` : ''}`, 'seed')] : [])];
+const mine = p => ({prop: clubOf(p) ? clubOf(p).i : p.uni ? 'cap' : p.job ? JOBS[p.job].i : p.talent ? GIFT[p.talent][0] : 'blocks', kind: '', ...(p.wed ? {mate: p.mate.k} : {})});
 const restOf = () => G.turns[G.era] - G.t;       // 이 시절에 남은 턴(이번 턴도 센다)
 async function turn(p){
   if (p.goal) return bonus(p);
   if (!p.talent){ await talent(p); }
-  await growUp(p); if (clubOf(p) && restOf() === 1) await contest(p, clubOf(p)); stage = mine(p);
+  await growUp(p); await campus(p); if (clubOf(p) && restOf() === 1) await contest(p, clubOf(p)); stage = mine(p);
   // 아이템은 한 차례에 하나, 룰렛을 돌리기 전에 쓴다
   let used = 0, v = 0;
   while (!v){
@@ -2313,17 +2419,17 @@ function eraBar(){
 /* ───────────── 결과 ───────────── */
 function show(id){ for (const s of ['title', 'game', 'end']) $(s).hidden = s !== id; scrollTo(0, 0); }
 function begin(g){
-  shown.length = 0; aim = ahead = null; run++; rush = 1; armed = false; heat = 0; document.querySelectorAll('.hand,.party,.jobs,.eratitle,.float,.spark,.tip,.conf').forEach(e => e.remove()); for (const p of g.players) if (!p.homes){ p.items ||= []; p.homes = []; delete g.done; } replay = g.done || []; delete g.done; gap = 1e9; G = g; G.rng ??= rawInt(2 ** 32) | 0; boards = {}; const p = G.players[G.cur]; MAP = board(p.b); lit = null; wheel = {}; beam = -Math.PI / 2; show('game');
+  shown.length = 0; aim = ahead = null; run++; rush = 1; armed = false; heat = 0; document.querySelectorAll('.hand,.party,.jobs,.eratitle,.float,.spark,.tip,.conf').forEach(e => e.remove()); for (const p of g.players) if (p.uni === undefined){ p.items ||= []; p.homes ||= []; p.uni = null; p.deg = +!!JOBS[p.job]?.uni; for (const k of p.kids) k.w = 3; delete g.done; } replay = g.done || []; delete g.done; gap = 1e9; G = g; G.rng ??= rawInt(2 ** 32) | 0; boards = {}; const p = G.players[G.cur]; MAP = board(p.b); lit = null; wheel = {}; beam = -Math.PI / 2; show('game');
   const n = nodeAt(p); Object.assign(cam, {x: n.x, y: n.y, z: baseZoom()}); redraw(); store.set(); return loop();
 }
 function newGame({players, min, max, len = LENGTHS[1][2], turns = LENGTHS[1][1]}){
-  return {v: 10, seed: rawInt(1e9), rng: rawInt(2 ** 32) | 0, min, max, len, turns: [...turns], era: 0, t: 0, round: 0, phase: 'play', cur: 0, decks: {}, seen: structuredClone(SEEN), players: players.map((q, i) => ({i, name: q.name, cpu: q.cpu, sex: q.sex, b: 'm0', id: 0, m: START, src: {}, wi: 0, st: 0, ch: 0, lu: 3, talent: '', cards: [], items: [], homes: [], job: null, lv: 1, mate: null, wed: 0, kids: [], goal: 0, log: [], shots: []}))};
+  return {v: 10, seed: rawInt(1e9), rng: rawInt(2 ** 32) | 0, min, max, len, turns: [...turns], era: 0, t: 0, round: 0, phase: 'play', cur: 0, decks: {}, seen: structuredClone(SEEN), players: players.map((q, i) => ({i, name: q.name, cpu: q.cpu, sex: q.sex, b: 'm0', id: 0, m: START, src: {}, wi: 0, st: 0, ch: 0, lu: 3, talent: '', cards: [], items: [], homes: [], job: null, lv: 1, uni: null, deg: 0, mate: null, wed: 0, kids: [], goal: 0, log: [], shots: []}))};
 }
-const lifeOf = p => [STATS.map(s => `${STAT[s]} ${gradeOf(p[s])}`).join(' · '), `${STAT[p.talent]} 재능`, p.job && jobName(p), p.wed ? `${josa(FOLK[p.mate.k].n, '과', '와')} 결혼` : p.mate ? `${josa(FOLK[p.mate.k].n, '과', '와')} 오랜 연인` : '', p.kids.length && `자식 ${p.kids.length}명`].filter(Boolean).join(', ');
+const lifeOf = p => [STATS.map(s => `${STAT[s]} ${gradeOf(p[s])}`).join(' · '), `${STAT[p.talent]} 재능`, p.deg && '대학 졸업', p.job && jobName(p), p.wed ? `${josa(FOLK[p.mate.k].n, '과', '와')} 결혼` : p.mate ? `${josa(FOLK[p.mate.k].n, '과', '와')} 오랜 연인` : '', p.kids.length && `자식 ${p.kids.length}명`].filter(Boolean).join(', ');
 async function ending(){
   const ps = G.players, rank = [...ps].sort((a, b) => b.m - a.m), champs = rank.filter(p => p.m === rank[0].m), src = (p, k) => p.src[k] || 0;
   const best = (f, t) => { const top = Math.max(...ps.map(f)); return top > 0 ? ps.filter(p => f(p) === top).map(p => [p, t]) : []; };
-  const names = new Map(); for (const [p, t] of [...best(p => src(p, 'pay'), '월급왕'), ...best(p => src(p, 'gam'), '한방왕'), ...best(p => -src(p, 'shop'), '상점 단골'), ...best(p => src(p, 'rent'), '건물주'), ...best(p => src(p, 'mate') + src(p, 'kid'), '화목한 가족'), ...best(p => p.wi + p.st + p.ch, '팔방미인'), ...ps.filter(p => p.goal === 1).map(p => [p, '가장 빠른 골인'])]) names.set(p, [...(names.get(p) || []), t]);
+  const names = new Map(); for (const [p, t] of [...best(p => src(p, 'pay'), '월급왕'), ...best(p => src(p, 'gam'), '한방왕'), ...best(p => -src(p, 'shop'), '상점 단골'), ...best(p => src(p, 'rent'), '건물주'), ...best(p => src(p, 'mate') + src(p, 'kid'), '화목한 가족'), ...best(p => src(p, 'feast'), '축의금 부자'), ...best(p => p.wi + p.st + p.ch, '팔방미인'), ...ps.filter(p => p.goal === 1).map(p => [p, '가장 빠른 골인'])]) names.set(p, [...(names.get(p) || []), t]);
   // 시상대: 1위가 가운데 오도록 놓고, 꼴찌부터 하나씩 올라온다
   const order = rank.length === 2 ? [0, 1] : rank.length === 3 ? [1, 0, 2] : [3, 1, 0, 2], place = p => 1 + rank.filter(q => q.m > p.m).length, step = new Map(), sums = new Map();
   const podium = el('div', {className: 'podium'}, ...order.map(k => { const p = rank[k], n = place(p), cash = el('span', {className: 'sum', textContent: '?'}), e = el('div', {className: 'step wait'}, cutout(lookOf(p.i), 4), el('div', {className: 'block'}, el('b', {textContent: `${n}위`}), el('span', {textContent: p.name}), cash)); e.style.setProperty('--c', COLORS[p.i]); e.style.setProperty('--n', [0, 1, .78, .62, .5][n]); step.set(p, e); sums.set(p, cash); return e; }));
@@ -2331,7 +2437,7 @@ async function ending(){
   const ledger = el('details', {className: 'ledger', open: true}, el('summary', {textContent: '총자산 계산서'}), ...rank.map(p => { const log = [...new Set(p.log)].filter(t => !/시작|골인|재능/.test(t)).slice(-6);
     return el('article', {}, el('div', {className: 'top'}, el('span', {textContent: `${place(p)}위 ${p.name}님`}), el('span', {className: 'sum', textContent: fmt(p.m)})),
       el('div', {textContent: lifeOf(p)}), ...(names.has(p) ? [el('div', {textContent: `별명: ${names.get(p).join(', ')}`})] : []),
-      el('dl', {}, row('시작 자산', fmt(START)), ...[['pay', '내 월급'], ['mate', '배우자 월급'], ['kid', '자식 월급'], ['event', '살면서 생긴 일'], ['gift', '주고받은 돈'], ['gam', '한방역전섬'], ['shop', '아이템 산 돈'], ['rent', '건물에서 번 돈'], ['home', '건물 사고판 돈'], ['goal', '골인 룰렛']].filter(([k]) => src(p, k)).map(([k, n]) => row(n, signed(src(p, k))))),
+      el('dl', {}, row('시작 자산', fmt(START)), ...[['pay', '내 월급'], ['mate', '배우자 월급'], ['kid', '자식이 준 돈'], ['feast', '받은 축의금'], ['uni', '대학 등록금'], ['event', '살면서 생긴 일'], ['gift', '주고받은 돈'], ['gam', '한방역전섬'], ['shop', '아이템 산 돈'], ['rent', '건물에서 번 돈'], ['home', '건물 사고판 돈'], ['goal', '골인 룰렛']].filter(([k]) => src(p, k)).map(([k, n]) => row(n, signed(src(p, k))))),
       ...(log.length ? [el('div', {textContent: `기억에 남은 순간: ${log.join(', ')}`})] : [])); }));
   const album = el('div', {className: 'album'}, el('h3', {textContent: '사진첩'}), ...rank.map(p => { const e = el('section', {}, el('b', {textContent: `${p.name}님의 한평생`}), el('p', {textContent: lifeOf(p)}), el('div', {className: 'shots'}, ...MAIN.map((_, r) => r).filter(r => p.shots[r]).map(r => photo(p, r)))); e.style.setProperty('--c', COLORS[p.i]); return e; }));
   const head = el('h2', {textContent: '모두 골인! 총자산을 계산해요'}), wrap = el('div', {className: 'wrap soon'}, head, podium,
@@ -2353,8 +2459,8 @@ function openDlg(title, body, btns = [['닫기', () => {}]]){
 function notes(p){
   const next = p.job && p.lv < TOP ? needOf(p.job, p.lv + 1) : {};
   const bars = el('div', {className: 'bars'}, ...STATS.flatMap(s => { const b = el('i'); b.style.setProperty('--p', Math.min(100, p[s] / TOPSTAT * 100) + '%'); b.style.setProperty('--k', STATCOL[s]); if (next[s]){ const m = el('u'); m.style.left = next[s] / TOPSTAT * 100 + '%'; b.append(m); } return [el('b', {textContent: STAT[s] + (p.talent === s ? ' ★' : '')}), b, el('span', {textContent: gradeOf(p[s])})]; }));
-  const f = p.mate && FOLK[p.mate.k], grown = p.kids.filter(k => k.t >= GROWN).length;
-  return [bars, ...[`운세: ${LUCK[p.lu]}`, p.job && `직업: ${jobName(p)}, 월급 ${fmt(wageOf(p))}`, p.job && (p.lv < TOP ? `다음 등급: ${Object.entries(next).filter(([, v]) => v).map(([s, v]) => `${STAT[s]} ${gradeOf(v)}`).join(', ')} 필요` : '최고 등급이에요'), clubOf(p) && `동아리: ${clubOf(p).n}${p.club.y > 1 ? ' 2년째' : ''}`, f && `${bond(p)}: ${f.n} (${teen(p) ? '장래 희망 ' : ''}${f.job}), 애정도 ${p.mate.love}%${p.wed ? `, 월급 ${fmt(mateWage(p))}` : ''}`, p.kids.length && `자식: ${p.kids.length}명${grown ? `, 어른 ${grown}명이 월급 ${fmt(kidWage(p))}` : ''}`, p.cards.length && `숫자 카드: ${p.cards.map(range).join(', ')}`, p.items.length && `아이템: ${p.items.map(k => ITEMS[k].n).join(', ')}`, p.homes.length && `건물: ${p.homes.map(k => HOMES[k].n).join(', ')}, 임대료 ${fmt(rentOf(p))}`].filter(Boolean).map(textContent => el('p', {textContent}))];
+  const f = p.mate && FOLK[p.mate.k];
+  return [bars, ...[`운세: ${LUCK[p.lu]}`, p.uni && `대학: ${MAJORS[p.uni.s].n}, ${uniLeft(p)}`, p.job && `직업: ${jobName(p)}, 월급 ${fmt(wageOf(p))}${p.deg ? ', 대학 졸업' : ''}`, p.job && (p.lv < TOP ? `다음 등급: ${Object.entries(next).filter(([, v]) => v).map(([s, v]) => `${STAT[s]} ${gradeOf(v)}`).join(', ')} 필요` : '최고 등급이에요'), clubOf(p) && `동아리: ${clubOf(p).n}${p.club.y > 1 ? ' 2년째' : ''}`, f && `${bond(p)}: ${f.n} (${teen(p) ? '장래 희망 ' : ''}${f.job}), 애정도 ${p.mate.love}%${p.wed ? `, 월급 ${fmt(mateWage(p))}` : ''}`, p.kids.length && `자식: ${kidLine(p)}`, p.cards.length && `숫자 카드: ${p.cards.map(range).join(', ')}`, p.items.length && `아이템: ${p.items.map(k => ITEMS[k].n).join(', ')}`, p.homes.length && `건물: ${p.homes.map(k => HOMES[k].n).join(', ')}, 임대료 ${fmt(rentOf(p))}`].filter(Boolean).map(textContent => el('p', {textContent}))];
 }
 // 넓은 화면에서 자리가 남으면 안내판 아래에 수첩을 펼쳐 둔다
 function showNote(p){
@@ -2376,9 +2482,10 @@ function help(){
     ...h('아이템', '룰렛을 돌리기 전에 한 차례에 하나씩 써요. 쓴 다음에 룰렛을 돌려요. 특수 이벤트에서 줍기도 해요.'),
     el('ul', {className: 'goods'}, ...Object.values(ITEMS).map(t => el('li', {}, el('b', {textContent: t.n}), ` ${t.d}`))),
     ...h('능력치 등급', '지력, 체력, 센스는 F, E, D, C, B, A, S 순서로 올라요. 높은 등급일수록 천천히 올라요. 막대가 가득 차면 한 등급이 올라가고, 직업을 고르거나 승진할 때 이 등급을 봐요.'),
-    ...h('재능과 직업', '돌잡이로 받은 재능의 능력치는 훨씬 많이 올라요. 성년 시절이 되면 직업을 골라요. 능력치가 모자란 직업은 고를 수 없고, 월급 칸에서 승진할 때도 능력치가 필요해요.'),
+    ...h('재능과 직업', '돌잡이로 받은 재능의 능력치는 훨씬 많이 올라요. 능력치가 모자란 직업은 고를 수 없고, 월급 칸에서 승진할 때도 능력치가 필요해요.'),
+    ...h('대학과 일', `성년 시절이 되면 바로 일할지 대학에 갈지 골라요. 대학은 등록금 ${fmt(TUITION)}이 들고 월급 대신 아르바이트비 ${fmt(PART)}을 받지만, 강의마다 전공 능력치가 올라요. 졸업하면 의사나 변호사처럼 월급이 더 많은 직업도 고를 수 있어요.`),
     ...h('동아리', '중학교에 들어가면 운동부, 문예창작부, 공부 동아리 중 하나를 고르고, 고등학교에서 다시 골라요. 이벤트 칸과 특수 이벤트 칸에서 동아리 활동으로 능력치가 올라요. 학교마다 마지막 턴에 전국체전, 문예창작 대회, 모의고사 같은 대회가 열려요. 관련 능력치가 높을수록 상을 받기 쉬워요.'),
-    ...h('연애와 가족', '고등학교 때부터 연애할 수 있어요. 결혼은 성년 시절부터 해요. 운명 칸에서 상대를 만나요. 직업 등급이 높을수록 상대의 등급도 높아요. 사랑 칸에서 데이트로 애정도를 올리고 고백해요. 애정도가 곧 성공 확률이에요. 결혼한 뒤 애정도가 100%가 되면 아이가 태어나고, 배우자와 다 큰 자식의 월급도 내 자산이 돼요.'),
+    ...h('연애와 가족', '고등학교 때부터 연애할 수 있어요. 결혼은 성년 시절부터 해요. 운명 칸에서 상대를 만나요. 직업 등급이 높을수록 상대의 등급도 높아요. 사랑 칸에서 데이트로 애정도를 올리고 고백해요. 애정도가 곧 성공 확률이에요. 결혼하면 룰렛에서 나온 수만큼 모두에게서 축의금을 받고, 월급날마다 배우자의 월급도 받아요.', '결혼한 뒤 애정도가 100%가 되면 아이가 태어나요. 아이는 2~4턴 뒤에 다 자라 랜덤하게 직업을 얻고, 그때 정해진 돈을 월급날마다 줘요.'),
     ...h('갈림길과 배', '일에 집중할지 사랑에 집중할지, 배를 타고 다른 섬에 다녀올지 골라요. 황혼기에는 한방역전섬이 있어요.'),
     ...h('골인', '먼저 골인하면 모두가 도착할 때까지 차례마다 룰렛으로 자산을 늘려요.'),
     el('h3', {textContent: '칸의 종류'}), g, el('p', {textContent: '지도는 끌어서 움직이고, 칸을 누르면 무슨 칸인지 알려 줘요. 밝게 칠한 길은 이번에 갈 수 있는 곳이에요. 위쪽 이름표를 누르면 수첩이 나와요. 고를 때마다 저장돼요. 컴퓨터 차례에는 화면을 누르면 빨라져요.'})]);
