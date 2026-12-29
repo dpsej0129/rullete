@@ -383,7 +383,7 @@ dialog{background:#161c26;box-shadow:0 20px 50px rgba(0,0,0,.5)}dialog::backdrop
       </fieldset>
       </details>
       <p class="err" id="err" role="alert" hidden></p>
-      <button class="btn main" id="go">새로 시작하기</button>
+      <button type="button" class="btn main" id="go">새로 시작하기</button>
     </form>
 </section>
 
@@ -2581,8 +2581,10 @@ $('count').onchange = () => { const on = picked('len'); syncRows(); lenSeg(picke
 function home(){ run++; G = null; MAP = null; $('resume').hidden = !store.get(); show('title'); drawTitle(clock); }
 addEventListener('resize', () => { if (!$('title').hidden) drawTitle(clock); });
 $('resume').onclick = () => { const g = store.get(); g ? begin(g) : home(); };
-$('setup').onsubmit = e => {
-  e.preventDefault();
+// 앱의 미리보기 창은 폼 제출을 막으므로, 제출에 기대지 않고 버튼과 엔터로 시작한다
+$('setup').onsubmit = e => e.preventDefault();
+$('setup').onkeydown = e => { if (e.key === 'Enter' && !e.isComposing && e.target.matches('input')){ e.preventDefault(); $('go').click(); } };
+$('go').onclick = () => {
   const min = $('min').valueAsNumber, max = $('max').valueAsNumber, rows = [...$('rows').children].slice(0, picked('count'));
   const players = rows.map((r, i) => ({name: r.querySelector('input').value.trim() || NAMES[i], cpu: !!r.querySelector('select').value, sex: sexOf[i]}));
   const err = ![min, max].every(v => Number.isInteger(v) && v >= 1 && v <= 20) ? '룰렛 숫자는 1부터 20 사이의 정수로 정해 주세요.' : min >= max ? '최대는 최소보다 커야 해요.'
